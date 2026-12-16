@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Lock, ArrowRight, Mail } from "lucide-react";
 import { hasSupabase, createClient } from "@/lib/supabase/client";
 import { hydrateFromSupabase } from "@/lib/admin-store";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -54,7 +55,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#fbf7f9] flex items-center justify-center px-4 sm:px-5 py-10 sm:py-16">
+    <div className="login-page min-h-screen relative overflow-hidden bg-[#fbf7f9] flex items-center justify-center px-4 sm:px-5 py-10 sm:py-16">
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
+        <ThemeToggle />
+      </div>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-28 -right-24 w-[440px] h-[440px] rounded-full bg-[#f0e2e7]/70 blur-3xl" />
         <div className="absolute -bottom-32 -left-24 w-[400px] h-[400px] rounded-full bg-[#f7e9ee]/80 blur-3xl" />
@@ -64,7 +68,7 @@ export default function AdminLoginPage() {
       <div className="relative w-full max-w-md">
         <div className="text-center mb-6 sm:mb-7">
           <Link href="/" className="inline-flex flex-col items-center gap-2.5 sm:gap-3">
-            <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white shadow-[0_22px_45px_-22px_rgba(134,37,67,0.45)] border border-[#f3e8ed] flex items-center justify-center">
+            <span className="login-logo w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white shadow-[0_22px_45px_-22px_rgba(134,37,67,0.45)] border border-[#f3e8ed] flex items-center justify-center">
               <Image src="/logo.png" alt="Logo ACUK" width={54} height={55} priority className="h-11 sm:h-14 w-auto" />
             </span>
             <span className="font-display text-3xl sm:text-4xl tracking-[0.18em] text-[#29272c] font-semibold">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -64,6 +65,7 @@ export default function Navbar() {
             >
               Lacak Pesanan
             </Link>
+            <ThemeToggle />
             <a
               href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
               target="_blank"
@@ -74,13 +76,17 @@ export default function Navbar() {
             </a>
           </div>
 
-          <button
-            className="xl:hidden w-11 h-11 rounded-full flex items-center justify-center text-[#29272c] bg-[#fbf3f6] hover:bg-[#f7e9ee] transition-colors"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="xl:hidden flex items-center gap-2">
+            <ThemeToggle className="theme-toggle-compact" />
+            <button
+              className="w-11 h-11 rounded-full flex items-center justify-center text-[#29272c] bg-[#fbf3f6] hover:bg-[#f7e9ee] transition-colors"
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Menu"
+              aria-expanded={open}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {open && (
@@ -108,11 +114,15 @@ export default function Navbar() {
               >
                 Lacak Pesanan
               </Link>
+              <div className="mt-2 pt-3 border-t border-[#f1e4e9] flex items-center justify-between gap-3 px-4 py-2">
+                <span className="text-[11px] tracking-[0.12em] uppercase text-[#8b8288]">Tema Tampilan</span>
+                <ThemeToggle />
+              </div>
               <a
                 href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary w-full mt-3"
+                className="btn-primary w-full mt-2"
               >
                 Order via WA
               </a>

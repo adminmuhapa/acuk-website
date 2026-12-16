@@ -34,7 +34,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${display.variable} ${body.variable} h-full`}>
+    <html lang="id" suppressHydrationWarning className={`${display.variable} ${body.variable} h-full`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{if(localStorage.getItem("acuk_theme")==="full"){document.documentElement.setAttribute("data-theme","full");}}catch(e){}})();',
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

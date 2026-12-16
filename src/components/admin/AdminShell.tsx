@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { hasSupabase, createClient } from "@/lib/supabase/client";
 import { hydrateFromSupabase } from "@/lib/admin-store";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -95,7 +96,7 @@ export default function AdminShell({ children, title, action }: { children: Reac
 
   if (!ready) {
     return (
-      <div className="min-h-screen bg-[#fbf7f9] flex flex-col items-center justify-center gap-3 text-[#6a6368]">
+      <div className="admin-loading min-h-screen bg-[#fbf7f9] flex flex-col items-center justify-center gap-3 text-[#6a6368]">
         <Image src="/logo.png" alt="ACUK" width={56} height={57} className="h-14 w-auto drop-shadow-[0_8px_16px_rgba(134,37,67,0.2)]" />
         <span className="text-sm">Memuat dashboard...</span>
       </div>
@@ -178,7 +179,10 @@ export default function AdminShell({ children, title, action }: { children: Reac
               <h1 className="font-display text-base sm:text-2xl text-[#29272c] leading-none truncate">{title}</h1>
             </div>
           </div>
-          <div className="admin-topbar-actions flex items-center gap-2 shrink-0">{action}</div>
+          <div className="admin-topbar-actions flex items-center gap-2 shrink-0">
+            <ThemeToggle className="theme-toggle-compact" />
+            {action}
+          </div>
         </div>
         <div className="admin-content">{children}</div>
       </div>
