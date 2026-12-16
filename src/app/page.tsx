@@ -36,7 +36,7 @@ export default function Home() {
               <span className="block text-[#6d4f82] italic">crafted for you.</span>
             </h1>
             <p className="mt-7 text-base md:text-lg leading-8 text-[#6e6475] max-w-lg">
-              ACUK menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan â€”
+              ACUK menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan —
               untuk setiap momen berharga Anda.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -76,7 +76,7 @@ export default function Home() {
             </div>
             <div className="absolute -left-6 bottom-10 bg-white/95 backdrop-blur border border-[#e7e1ec] p-5 shadow-sm max-w-[240px] hidden md:block">
               <p className="font-display text-xl text-[#2b2433] leading-snug">"Busana yang mencerminkan dirimu."</p>
-              <p className="text-xs tracking-[0.14em] uppercase text-[#6d4f82] mt-3">â€” ACUK</p>
+              <p className="text-xs tracking-[0.14em] uppercase text-[#6d4f82] mt-3">— ACUK</p>
             </div>
           </div>
         </div>
@@ -109,8 +109,8 @@ export default function Home() {
               {defaultSettings.about_short}
             </p>
             <p className="mt-4 text-base leading-8 text-[#6e6475]">
-              Setiap karya dibuat melalui proses yang personal â€” dari konsultasi, pemilihan bahan, hingga
-              jahitan akhir â€” supaya kamu mendapatkan busana yang nyaman, pas, dan percaya diri memakainya.
+              Setiap karya dibuat melalui proses yang personal — dari konsultasi, pemilihan bahan, hingga
+              jahitan akhir — supaya kamu mendapatkan busana yang nyaman, pas, dan percaya diri memakainya.
             </p>
             <Link href="/about" className="btn-outline mt-9">
               Kenali ACUK lebih dekat <ArrowRight size={16} />
@@ -200,7 +200,7 @@ export default function Home() {
             <p className="mt-6 text-[#6d4f82] font-semibold">{show.title}</p>
             <p className="mt-2 text-base leading-8 text-[#6e6475]">{show.description}</p>
             <div className="mt-6 flex flex-col gap-3 text-sm text-[#6e6475]">
-              <span className="flex items-center gap-3"><MapPin size={16} className="text-[#9a86ab]" /> {show.event} â€” {show.location}</span>
+              <span className="flex items-center gap-3"><MapPin size={16} className="text-[#9a86ab]" /> {show.event} — {show.location}</span>
               <span className="flex items-center gap-3"><Clock size={16} className="text-[#9a86ab]" /> {new Date(show.date).toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span>
             </div>
             <Link href="/fashion-show" className="btn-outline mt-9">
