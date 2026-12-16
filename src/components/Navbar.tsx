@@ -31,21 +31,21 @@ export default function Navbar() {
               width={40}
               height={41}
               priority
-              className="h-9 md:h-10 w-auto drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
+              className="h-9 w-auto drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
             />
-            <span className="font-display text-[22px] md:text-[24px] tracking-[0.16em] text-[#29272c] font-semibold leading-none">
+            <span className="font-display text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none">
               ACUK<span className="text-[#862543]">.</span>
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden xl:flex items-center gap-0.5">
             {links.map((l) => {
               const active = pathname === l.href;
               return (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`px-3 xl:px-3.5 py-2 rounded-full text-[12px] tracking-[0.08em] uppercase transition-all whitespace-nowrap ${
+                  className={`px-3 py-2 rounded-full text-[12px] tracking-[0.06em] uppercase transition-all whitespace-nowrap ${
                     active
                       ? "bg-[#f7e9ee] text-[#862543] font-semibold shadow-[inset_0_0_0_1px_#f3dde5]"
                       : "text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543]"
@@ -57,10 +57,10 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-1.5">
+          <div className="hidden xl:flex items-center gap-1">
             <Link
               href="/track"
-              className="px-4 py-2.5 rounded-full text-[12px] tracking-[0.08em] uppercase text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543] transition-colors whitespace-nowrap"
+              className="px-3.5 py-2.5 rounded-full text-[12px] tracking-[0.06em] uppercase text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543] transition-colors whitespace-nowrap"
             >
               Lacak Pesanan
             </Link>
@@ -68,14 +68,14 @@ export default function Navbar() {
               href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
               target="_blank"
               rel="noreferrer"
-              className="btn-primary !py-3 !px-5 !text-[12px] whitespace-nowrap"
+              className="btn-primary !py-3 !px-4 !text-[12px] !tracking-[0.06em] whitespace-nowrap"
             >
               Order via WA
             </a>
           </div>
 
           <button
-            className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-[#29272c] bg-[#fbf3f6] hover:bg-[#f7e9ee] transition-colors"
+            className="xl:hidden w-11 h-11 rounded-full flex items-center justify-center text-[#29272c] bg-[#fbf3f6] hover:bg-[#f7e9ee] transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -84,7 +84,7 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <div className="lg:hidden mt-3 rounded-[32px] bg-white/95 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_26px_55px_-26px_rgba(134,37,67,0.4)] p-5">
+          <div className="xl:hidden mt-3 rounded-[32px] bg-white/95 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_26px_55px_-26px_rgba(134,37,67,0.4)] p-5">
             <nav className="flex flex-col gap-1.5">
               {links.map((l) => {
                 const active = pathname === l.href;
