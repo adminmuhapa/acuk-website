@@ -95,18 +95,18 @@ export default function AdminInvoices() {
     <AdminShell title="Invoices" action={<button onClick={startAdd} className="btn-primary !py-2.5 !px-4 text-xs"><Plus size={15} /> Buat Invoice</button>}>
       <div className="card">
         <div className="table-wrap">
-          <table>
+          <table className="table-stack">
             <thead><tr><th>No. Invoice</th><th>Order</th><th>Customer</th><th>Total</th><th>Dibayar</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>
               {items.map((inv) => (
                 <tr key={inv.id}>
-                  <td className="font-medium text-[#29272c]">{inv.invoice_no}</td>
-                  <td className="text-[#6a6368]">{inv.order_code}</td>
-                  <td>{inv.customer_name}</td>
-                  <td>{formatRupiah(inv.total)}</td>
-                  <td>{formatRupiah(inv.paid)}</td>
-                  <td><span className={`badge ${inv.status === "Lunas" ? "badge-green" : "badge-gold"}`}>{inv.status}</span></td>
-                  <td>
+                  <td data-label="No. Invoice" className="font-medium text-[#29272c]">{inv.invoice_no}</td>
+                  <td data-label="Order" className="text-[#6a6368]">{inv.order_code}</td>
+                  <td data-label="Customer">{inv.customer_name}</td>
+                  <td data-label="Total">{formatRupiah(inv.total)}</td>
+                  <td data-label="Dibayar">{formatRupiah(inv.paid)}</td>
+                  <td data-label="Status"><span className={`badge ${inv.status === "Lunas" ? "badge-green" : "badge-gold"}`}>{inv.status}</span></td>
+                  <td data-label="Aksi">
                     <div className="flex items-center gap-1">
                       <button onClick={() => setView(inv)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]" title="Lihat/Cetak"><Printer size={16} /></button>
                       <button onClick={() => downloadPdf(inv)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]" title="Download PDF"><Download size={16} /></button>
@@ -124,9 +124,9 @@ export default function AdminInvoices() {
 
       {/* FORM MODAL */}
       {open && (
-        <div className="fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[94dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between">
+        <div className="admin-modal fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
+          <div className="admin-modal-panel bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[94dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between gap-3">
               <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{editing ? "Edit Invoice" : "Buat Invoice"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
@@ -175,9 +175,9 @@ export default function AdminInvoices() {
 
       {/* PRINT/VIEW MODAL */}
       {view && (
-        <div className="fixed inset-0 z-50 bg-[#29272c]/35 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setView(null)}>
-          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[94dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-[#eadfe4] flex items-center justify-between no-print">
+        <div className="admin-modal fixed inset-0 z-50 bg-[#29272c]/35 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setView(null)}>
+          <div className="admin-modal-panel bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[94dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-[#eadfe4] flex flex-wrap items-center justify-between gap-2 no-print">
               <h3 className="font-semibold text-[#29272c] whitespace-nowrap">Preview Invoice</h3>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button onClick={() => downloadPdf(view)} className="btn-outline !py-2 !px-3 sm:!px-4 text-xs"><Download size={14} /> PDF</button>

@@ -48,21 +48,20 @@ export default function AdminReports() {
 
   return (
     <AdminShell title="Laporan & Pemasukan">
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
             <div key={s.label} className="card p-4 sm:p-5">
-              <div className="flex items-start justify-between gap-3 sm:gap-4">
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm text-[#6a6368]">{s.label}</p>
-                  <p className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-semibold text-[#29272c] font-display break-words">{s.value}</p>
-                  <p className="mt-1 text-[11px] sm:text-xs text-[#8b8288]">{s.note}</p>
-                </div>
-                <div className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">
-                  <Icon size={19} />
+              <div className="flex items-center justify-between gap-2 sm:gap-3">
+                <p className="text-[11px] sm:text-sm text-[#6a6368] leading-snug">{s.label}</p>
+                <div className="w-8 h-8 sm:w-11 sm:h-11 shrink-0 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">
+                  <Icon size={16} className="sm:hidden" />
+                  <Icon size={20} className="hidden sm:block" />
                 </div>
               </div>
+              <p className="mt-1.5 sm:mt-2 text-base sm:text-2xl font-semibold text-[#29272c] font-display leading-snug break-words">{s.value}</p>
+              <p className="mt-1 text-[11px] sm:text-xs text-[#8b8288]">{s.note}</p>
             </div>
           );
         })}
@@ -95,14 +94,14 @@ export default function AdminReports() {
             <p className="text-sm text-[#8b8288] mt-1">Ringkasan transaksi per bulan</p>
           </div>
           <div className="table-wrap">
-            <table>
+            <table className="table-stack">
               <thead><tr><th>Bulan</th><th>Transaksi</th><th>Pemasukan</th></tr></thead>
               <tbody>
                 {months.map((m) => (
                   <tr key={m.month}>
-                    <td className="font-medium text-[#29272c]">{monthLabel(m.month)}</td>
-                    <td>{m.count}</td>
-                    <td className="font-medium text-[#862543]">{formatRupiah(m.received)}</td>
+                    <td data-label="Bulan" className="font-medium text-[#29272c]">{monthLabel(m.month)}</td>
+                    <td data-label="Transaksi">{m.count}</td>
+                    <td data-label="Pemasukan" className="font-medium text-[#862543]">{formatRupiah(m.received)}</td>
                   </tr>
                 ))}
                 {months.length === 0 && <tr><td colSpan={3} className="text-center py-10 text-[#8b8288]">Belum ada data.</td></tr>}

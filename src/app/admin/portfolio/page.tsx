@@ -35,24 +35,29 @@ export default function AdminPortfolio() {
     <AdminShell title="Portfolio" action={<button onClick={startAdd} className="btn-primary !py-2.5 !px-4 text-xs"><Plus size={15} /> Tambah</button>}>
       <div className="card">
         <div className="table-wrap">
-          <table>
+          <table className="table-stack">
             <thead><tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Tahun</th><th>Featured</th><th>Aksi</th></tr></thead>
             <tbody>
               {items.map((item) => (
                 <tr key={item.id}>
-                  <td>
-                    <div className="relative w-14 h-16 rounded-2xl bg-[#f7eaef] overflow-hidden border border-[#e7dce1]">
+                  <td data-label="">
+                    <div className="relative w-16 h-[72px] rounded-[18px] bg-[#f7eaef] overflow-hidden border border-[#e7dce1]">
                       {item.image_url && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={item.image_url} alt={item.name} className="absolute inset-0 w-full h-full object-cover" />
                       )}
                     </div>
                   </td>
-                  <td className="font-medium text-[#29272c]">{item.name}<div className="text-xs text-[#8b8288] mt-1 line-clamp-1 max-w-[260px]">{item.description}</div></td>
-                  <td><span className="badge badge-pink">{item.category || "-"}</span></td>
-                  <td>{item.year || "-"}</td>
-                  <td>{item.featured ? <span className="badge badge-green">Ya</span> : <span className="text-[#b3adb1] text-xs">Tidak</span>}</td>
-                  <td>
+                  <td data-label="Nama" className="font-medium text-[#29272c]">
+                    <div className="min-w-0">
+                      <div>{item.name}</div>
+                      <div className="text-xs text-[#8b8288] mt-1 line-clamp-1 max-w-[260px]">{item.description}</div>
+                    </div>
+                  </td>
+                  <td data-label="Kategori"><span className="badge badge-pink">{item.category || "-"}</span></td>
+                  <td data-label="Tahun">{item.year || "-"}</td>
+                  <td data-label="Featured">{item.featured ? <span className="badge badge-green">Ya</span> : <span className="text-[#b3adb1] text-xs">Tidak</span>}</td>
+                  <td data-label="Aksi">
                     <div className="flex items-center gap-2">
                       <button onClick={() => startEdit(item)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368] hover:text-[#862543]"><Pencil size={16} /></button>
                       <button onClick={() => remove(item.id)} className="p-2 rounded-2xl hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
@@ -67,9 +72,9 @@ export default function AdminPortfolio() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between">
+        <div className="admin-modal fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
+          <div className="admin-modal-panel bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between gap-3">
               <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{editing ? "Edit Karya" : "Tambah Karya"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368] hover:text-[#29272c]"><X size={18} /></button>
             </div>

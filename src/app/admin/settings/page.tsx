@@ -37,7 +37,7 @@ export default function AdminSettings() {
   return (
     <AdminShell title="Pengaturan Website" action={
       <div className="flex items-center gap-2">
-        <button onClick={handleReset} className="btn-outline !py-2.5 !px-4 text-xs"><RotateCcw size={14} /> <span className="hidden md:inline">{connected ? "Muat Ulang Data" : "Reset Data Demo"}</span><span className="md:hidden">{connected ? "Muat Ulang" : "Reset"}</span></button>
+        <button onClick={handleReset} aria-label={connected ? "Muat Ulang Data" : "Reset Data Demo"} title={connected ? "Muat Ulang Data" : "Reset Data Demo"} className="btn-outline !py-2.5 !px-4 text-xs"><RotateCcw size={14} /> <span className="hidden md:inline">{connected ? "Muat Ulang Data" : "Reset Data Demo"}</span></button>
         <button onClick={save} className="btn-primary !py-2.5 !px-4 text-xs"><Save size={14} /> Simpan</button>
       </div>
     }>

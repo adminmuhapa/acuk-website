@@ -251,13 +251,35 @@ tr:hover td { background: #fef8fa; }
 }
 .admin-content { padding: 0 4px 36px; }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023.98px) {
   .admin-layout { padding: 12px; gap: 0; }
   .admin-sidebar { display: none; }
-  .admin-sidebar.open { display: flex; position: fixed; z-index: 50; left: 12px; top: 12px; bottom: 12px; height: auto; box-shadow: 0 30px 70px rgba(41, 39, 44, 0.2); }
-  .admin-topbar { top: 12px; height: auto; min-height: 62px; padding: 10px 14px 10px 20px; margin-bottom: 20px; flex-wrap: wrap; row-gap: 8px; }
+  .admin-topbar { top: 12px; height: auto; min-height: 62px; padding: 10px 14px 10px 18px; margin-bottom: 20px; gap: 8px; }
   .admin-content { padding: 0 0 24px; }
   .table-wrap { -webkit-overflow-scrolling: touch; }
+}
+
+@keyframes admin-drawer-in {
+  from { opacity: 0; transform: translateX(-18px) scale(0.98); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.admin-drawer { animation: admin-drawer-in .22s ease-out; }
+
+/* ===== Admin mobile: tables become stacked cards ===== */
+@media (max-width: 767px) {
+  .table-wrap:has(.table-stack) { overflow-x: visible; }
+  .table-stack thead { display: none; }
+  .table-stack, .table-stack tbody, .table-stack tr, .table-stack td { display: block; width: 100%; }
+  .table-stack tr { padding: 12px 16px; border-bottom: 1px solid #f3e8ed; }
+  .table-stack tbody tr:last-child { border-bottom: none; }
+  .table-stack tr:hover td { background: transparent; }
+  .table-stack td { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: none; font-size: 13px; text-align: right; max-width: none !important; }
+  .table-stack td::before { content: attr(data-label); flex: 0 0 auto; max-width: 45%; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #8b8288; font-weight: 700; text-align: left; white-space: normal; }
+  .table-stack td[data-label=""]::before, .table-stack td:not([data-label])::before { display: none; }
+  .table-stack td[data-label=""] { justify-content: flex-start; }
+  .table-stack td[colspan] { display: block; text-align: center; padding: 24px 0; }
+  .table-stack td[colspan]::before { display: none; }
+  .table-stack td > * { min-width: 0; }
 }
 
 /* ===== Mobile polish ===== */
@@ -274,9 +296,34 @@ tr:hover td { background: #fef8fa; }
   td { font-size: 13px; }
   .table-wrap { border-radius: 20px; }
   .card { border-radius: 28px; }
+
+  /* Admin shell */
   .admin-layout { padding: 10px; }
-  .admin-topbar { top: 10px; min-height: 58px; border-radius: 28px; padding: 10px 12px 10px 16px; margin-bottom: 16px; }
-  .admin-content { padding: 0 0 24px; }
+  .admin-topbar { top: 10px; min-height: 58px; border-radius: 28px; padding: 8px 10px 8px 12px; margin-bottom: 14px; flex-wrap: nowrap; gap: 8px; }
+  .admin-topbar-actions { gap: 6px; flex-wrap: nowrap; }
+  .admin-topbar-actions .btn-primary, .admin-topbar-actions .btn-outline { min-height: 44px; letter-spacing: .04em; white-space: nowrap; }
+  .admin-content { padding: 0 0 28px; }
+  .admin-content button.p-2 { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* Admin modals slide up as bottom sheets */
+  .admin-modal { align-items: flex-end !important; padding: 0 !important; }
+  .admin-modal-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    border-radius: 28px 28px 0 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .admin-modal-panel::before { content: ""; display: block; width: 42px; height: 5px; border-radius: 999px; background: #eadfe4; margin: 10px auto 2px; flex-shrink: 0; }
+  .admin-modal-panel > .border-b { position: sticky; top: 0; z-index: 6; background: #fff; }
+  .admin-modal-panel > .border-t { position: sticky; bottom: 0; z-index: 6; background: #fff; box-shadow: 0 -10px 24px -20px rgba(41, 39, 44, 0.28); }
+  .admin-modal-panel > .border-t > button { flex: 1; min-height: 46px; }
+  .admin-modal-panel h3 { min-width: 0; overflow-wrap: anywhere; }
+  .admin-modal-panel > .border-b { gap: 10px; }
+  .admin-modal-panel > .border-b > button, .admin-modal-panel > .border-b > div { flex-shrink: 0; }
 }
 
 @media print {

@@ -85,19 +85,19 @@ export default function AdminReceipts() {
     <AdminShell title="Kwitansi" action={<button onClick={startAdd} className="btn-primary !py-2.5 !px-4 text-xs"><Plus size={15} /> Buat Kwitansi</button>}>
       <div className="card">
         <div className="table-wrap">
-          <table>
+          <table className="table-stack">
             <thead><tr><th>No. Kwitansi</th><th>Invoice</th><th>Order</th><th>Customer</th><th>Jumlah</th><th>Metode</th><th>Tanggal</th><th>Aksi</th></tr></thead>
             <tbody>
               {items.map((r) => (
                 <tr key={r.id}>
-                  <td className="font-medium text-[#29272c]">{r.receipt_no}</td>
-                  <td className="text-[#6a6368]">{r.invoice_no || "-"}</td>
-                  <td className="text-[#6a6368]">{r.order_code || "-"}</td>
-                  <td>{r.customer_name}</td>
-                  <td className="font-medium">{formatRupiah(r.amount)}</td>
-                  <td><span className="badge badge-gray">{r.method}</span></td>
-                  <td className="text-[#6a6368]">{formatDate(r.paid_at)}</td>
-                  <td>
+                  <td data-label="No. Kwitansi" className="font-medium text-[#29272c]">{r.receipt_no}</td>
+                  <td data-label="Invoice" className="text-[#6a6368]">{r.invoice_no || "-"}</td>
+                  <td data-label="Order" className="text-[#6a6368]">{r.order_code || "-"}</td>
+                  <td data-label="Customer">{r.customer_name}</td>
+                  <td data-label="Jumlah" className="font-medium">{formatRupiah(r.amount)}</td>
+                  <td data-label="Metode"><span className="badge badge-gray">{r.method}</span></td>
+                  <td data-label="Tanggal" className="text-[#6a6368]">{formatDate(r.paid_at)}</td>
+                  <td data-label="Aksi">
                     <div className="flex items-center gap-1">
                       <button onClick={() => setView(r)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]"><Printer size={16} /></button>
                       <button onClick={() => downloadPdf(r)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]"><Download size={16} /></button>
@@ -114,9 +114,9 @@ export default function AdminReceipts() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between">
+        <div className="admin-modal fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
+          <div className="admin-modal-panel bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between gap-3">
               <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{editing ? "Edit Kwitansi" : "Buat Kwitansi"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
@@ -155,9 +155,9 @@ export default function AdminReceipts() {
       )}
 
       {view && (
-        <div className="fixed inset-0 z-50 bg-[#29272c]/35 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setView(null)}>
-          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[94dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-[#eadfe4] flex items-center justify-between no-print">
+        <div className="admin-modal fixed inset-0 z-50 bg-[#29272c]/35 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setView(null)}>
+          <div className="admin-modal-panel bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[94dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-[#eadfe4] flex flex-wrap items-center justify-between gap-2 no-print">
               <h3 className="font-semibold text-[#29272c] whitespace-nowrap">Preview Kwitansi</h3>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button onClick={() => downloadPdf(view)} className="btn-outline !py-2 !px-3 sm:!px-4 text-xs"><Download size={14} /> PDF</button>
