@@ -26,7 +26,7 @@ export default async function AboutPage() {
               {settings.about_short}
             </p>
           </div>
-          <div className="relative aspect-[4/5] rounded-t-[200px] rounded-b-[4px] overflow-hidden border border-[#e7dce1]">
+          <div className="relative aspect-[4/5] rounded-[56px] overflow-hidden border-[6px] border-white bg-[#f0e2e7] shadow-[0_36px_70px_-30px_rgba(134,37,67,0.45)]">
             <Image
               src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1200&auto=format&fit=crop"
               alt="Detail karya ACUK"
@@ -41,7 +41,7 @@ export default async function AboutPage() {
 
       <section className="section-pad bg-white">
         <div className="container-shell grid lg:grid-cols-2 gap-14 items-start">
-          <div className="relative aspect-[4/5] rounded-[4px] overflow-hidden bg-[#f7eaef]">
+          <div className="relative aspect-[4/5] rounded-[44px] overflow-hidden border-[6px] border-white bg-[#f7eaef] shadow-[0_30px_60px_-30px_rgba(134,37,67,0.4)]">
             <Image
               src="https://images.unsplash.com/photo-1528459061998-56fd57ad86e3?q=80&w=1200&auto=format&fit=crop"
               alt="Kain dan proses desain"
@@ -66,7 +66,7 @@ export default async function AboutPage() {
                 { icon: <Ruler size={20} />, title: "Presisi", desc: "Ukuran dan detail dikerjakan dengan teliti." },
                 { icon: <Sparkles size={20} />, title: "Elegan", desc: "Hasil akhir yang rapi, anggun, dan berkelas." },
               ].map((v) => (
-                <div key={v.title}>
+                <div key={v.title} className="rounded-[28px] bg-[#fbf7f9] border border-[#f3e8ed] p-5 shadow-[0_16px_36px_-26px_rgba(134,37,67,0.3)]">
                   <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">{v.icon}</div>
                   <h3 className="font-semibold mt-4 text-[#29272c]">{v.title}</h3>
                   <p className="text-sm leading-7 text-[#6a6368] mt-2">{v.desc}</p>
@@ -91,9 +91,9 @@ export default async function AboutPage() {
               { no: "03", title: "Pengukuran & Jahit", desc: "Proses jahit dilakukan dengan detail dan presisi." },
               { no: "04", title: "Fitting & Selesai", desc: "Pastikan semuanya pas sebelum busana diserahkan." },
             ].map((s) => (
-              <div key={s.no} className="card p-6">
-                <p className="font-display text-3xl text-[#dcc2cc]">{s.no}</p>
-                <h3 className="font-display text-xl mt-3 text-[#29272c]">{s.title}</h3>
+              <div key={s.no} className="card card-hover p-6">
+                <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#f7e9ee] text-[#862543] font-display text-lg">{s.no}</span>
+                <h3 className="font-display text-xl mt-4 text-[#29272c]">{s.title}</h3>
                 <p className="text-sm leading-7 text-[#6a6368] mt-2">{s.desc}</p>
               </div>
             ))}

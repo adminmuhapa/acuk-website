@@ -70,7 +70,7 @@ export default async function Home() {
           </div>
 
           <div className="relative">
-            <div className="relative aspect-[4/5] rounded-t-[220px] rounded-b-[8px] overflow-hidden border border-[#e7dce1] bg-[#f0e2e7]">
+            <div className="relative aspect-[4/5] rounded-[56px] overflow-hidden border-[6px] border-white bg-[#f0e2e7] shadow-[0_36px_70px_-30px_rgba(134,37,67,0.45)]">
               <Image
                 src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1400&auto=format&fit=crop"
                 alt="ACUK fashion"
@@ -80,7 +80,7 @@ export default async function Home() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            <div className="absolute -left-6 bottom-10 bg-white/95 backdrop-blur border border-[#e7dce1] p-5 shadow-sm max-w-[240px] hidden md:block">
+            <div className="absolute -left-6 bottom-10 bg-white/95 backdrop-blur rounded-[28px] border border-[#f1e4e9] p-5 shadow-[0_24px_50px_-24px_rgba(134,37,67,0.4)] max-w-[240px] hidden md:block">
               <p className="font-display text-xl text-[#29272c] leading-snug">"Busana yang mencerminkan dirimu."</p>
               <p className="text-xs tracking-[0.14em] uppercase text-[#862543] mt-3">— ACUK</p>
             </div>
@@ -92,7 +92,7 @@ export default async function Home() {
       <section className="section-pad bg-white">
         <div className="container-shell grid lg:grid-cols-2 gap-14 items-center">
           <div className="relative">
-            <div className="aspect-[4/5] relative rounded-[4px] overflow-hidden bg-[#f7eaef]">
+            <div className="aspect-[4/5] relative rounded-[40px] overflow-hidden border-[6px] border-white bg-[#f7eaef] shadow-[0_30px_60px_-30px_rgba(134,37,67,0.4)]">
               <Image
                 src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1200&auto=format&fit=crop"
                 alt="Proses desain ACUK"
@@ -101,7 +101,7 @@ export default async function Home() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            <div className="absolute -bottom-6 -right-4 md:right-8 bg-[#f9f3f5] border border-[#e7dce1] px-8 py-6">
+            <div className="absolute -bottom-6 -right-4 md:right-8 bg-white rounded-[28px] border border-[#f1e4e9] px-8 py-6 shadow-[0_24px_50px_-24px_rgba(134,37,67,0.38)]">
               <p className="font-display text-2xl text-[#862543]">Made with love</p>
               <p className="text-xs tracking-[0.14em] uppercase text-[#6a6368] mt-1">& attention to detail</p>
             </div>
@@ -140,7 +140,7 @@ export default async function Home() {
           <div className="grid md:grid-cols-3 gap-7">
             {featured.map((item) => (
               <Link key={item.id} href="/portfolio" className="group block">
-                <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[4px]">
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[36px] border-[5px] border-white shadow-[0_26px_55px_-28px_rgba(134,37,67,0.42)]">
                   <Image
                     src={item.image_url}
                     alt={item.name}
@@ -168,7 +168,7 @@ export default async function Home() {
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
             {services.map((s) => (
-              <div key={s.id} className="card p-7 hover:-translate-y-1 transition-transform duration-300">
+              <div key={s.id} className="card card-hover p-7">
                 <div className="w-12 h-12 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">
                   {iconMap[s.icon] || <Sparkles size={22} />}
                 </div>
@@ -190,7 +190,7 @@ export default async function Home() {
       {show && (
         <section className="section-pad bg-[#f9f3f5]">
           <div className="container-shell grid lg:grid-cols-2 gap-12 items-center">
-            <div className="relative aspect-[5/4] rounded-[4px] overflow-hidden bg-[#f0e2e7]">
+            <div className="relative aspect-[5/4] rounded-[40px] overflow-hidden border-[6px] border-white bg-[#f0e2e7] shadow-[0_30px_60px_-30px_rgba(134,37,67,0.4)]">
               <Image
                 src={show.image_url}
                 alt={show.title}
@@ -221,23 +221,27 @@ export default async function Home() {
       )}
 
       {/* CTA */}
-      <section className="relative py-24 bg-[#29272c] overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{backgroundImage: "radial-gradient(circle at 20% 50%, #a77bce 0, transparent 35%), radial-gradient(circle at 80% 30%, #a77bce 0, transparent 30%)"}} />
-        <div className="container-shell relative text-center max-w-3xl mx-auto">
-          <p className="eyebrow !text-[#f0e2e7]">Mulai dari ide kecil</p>
-          <h2 className="font-display text-4xl md:text-5xl leading-tight mt-5 text-white">
-            Punya ide busana impian? <span className="italic text-[#e8c6d1]">Mari wujudkan.</span>
-          </h2>
-          <p className="mt-6 text-[#ded7da] leading-8">
-            Ceritakan kebutuhanmu lewat WhatsApp. ACUK akan bantu dari konsultasi desain sampai busana siap dipakai.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary !bg-[#a77bce] !border-[#a77bce] !text-[#29272c] hover:!bg-[#c9829b]">
-              Chat WhatsApp <ArrowRight size={16} />
-            </a>
-            <Link href="/track" className="btn-outline !border-[#8a6f78] !text-[#f4eff1] hover:!border-[#e8c6d1] hover:!text-white">
-              Lacak pesanan
-            </Link>
+      <section className="pb-24 pt-2 bg-transparent">
+        <div className="container-shell">
+          <div className="relative bg-[#29272c] rounded-[44px] md:rounded-[56px] overflow-hidden px-6 py-20 md:py-24 shadow-[0_32px_65px_-32px_rgba(41,39,44,0.6)]">
+            <div className="absolute inset-0 opacity-25" style={{backgroundImage: "radial-gradient(circle at 18% 45%, #862543 0, transparent 40%), radial-gradient(circle at 82% 25%, #a77bce 0, transparent 35%)"}} />
+            <div className="relative text-center max-w-3xl mx-auto">
+              <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1]">Mulai dari ide kecil</p>
+              <h2 className="font-display text-4xl md:text-5xl leading-tight mt-5 text-white">
+                Punya ide busana impian? <span className="italic text-[#e8c6d1]">Mari wujudkan.</span>
+              </h2>
+              <p className="mt-6 text-[#ded7da] leading-8">
+                Ceritakan kebutuhanmu lewat WhatsApp. ACUK akan bantu dari konsultasi desain sampai busana siap dipakai.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary !bg-[#c9829b] !border-[#c9829b] !text-[#29272c] hover:!bg-[#e0a3b7] !shadow-[0_16px_32px_-14px_rgba(201,130,155,0.65)]">
+                  Chat WhatsApp <ArrowRight size={16} />
+                </a>
+                <Link href="/track" className="btn-outline !bg-white/5 !border-white/20 !text-[#f4eff1] hover:!border-[#e8c6d1] hover:!text-white hover:!bg-white/10">
+                  Lacak pesanan
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

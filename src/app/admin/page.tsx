@@ -113,7 +113,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-[#fbf7f9] rounded border border-[#eadfe4]">
+          <div className="mt-6 p-4 bg-[#fbf7f9] rounded-2xl border border-[#eadfe4]">
             <p className="text-sm font-medium text-[#29272c] flex items-center gap-2"><Package size={16} className="text-[#b07a8c]" /> Tips</p>
             <p className="text-xs text-[#6a6368] mt-2 leading-6">
               Gunakan menu <b>Orders</b> untuk update progres, lalu customer bisa melacak pesanan lewat halaman <b>/track</b>.

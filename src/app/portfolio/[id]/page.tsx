@@ -34,7 +34,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
             <ArrowLeft size={16} /> Kembali ke Portfolio
           </Link>
           <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="relative aspect-[3/4] rounded-[4px] overflow-hidden bg-[#f0e2e7] border border-[#e7dce1]">
+            <div className="relative aspect-[3/4] rounded-[44px] overflow-hidden bg-[#f0e2e7] border-[6px] border-white shadow-[0_34px_65px_-30px_rgba(134,37,67,0.42)]">
               <Image
                 src={item.image_url}
                 alt={item.name}
@@ -89,7 +89,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {others.map((p) => (
                 <Link key={p.id} href={`/portfolio/${p.id}`} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[4px] border border-[#e7dce1]">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[32px] border-[5px] border-white shadow-[0_24px_50px_-28px_rgba(134,37,67,0.38)]">
                     <Image src={p.image_url} alt={p.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 640px) 100vw, 33vw" />
                   </div>
                   <p className="text-[11px] tracking-[0.2em] uppercase text-[#862543] font-semibold mt-4">{p.category}</p>

@@ -108,10 +108,10 @@ export default function AdminInvoices() {
                   <td><span className={`badge ${inv.status === "Lunas" ? "badge-green" : "badge-gold"}`}>{inv.status}</span></td>
                   <td>
                     <div className="flex items-center gap-1">
-                      <button onClick={() => setView(inv)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]" title="Lihat/Cetak"><Printer size={16} /></button>
-                      <button onClick={() => downloadPdf(inv)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]" title="Download PDF"><Download size={16} /></button>
-                      <button onClick={() => startEdit(inv)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Pencil size={16} /></button>
-                      <button onClick={() => remove(inv.id)} className="p-2 rounded hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
+                      <button onClick={() => setView(inv)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]" title="Lihat/Cetak"><Printer size={16} /></button>
+                      <button onClick={() => downloadPdf(inv)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]" title="Download PDF"><Download size={16} /></button>
+                      <button onClick={() => startEdit(inv)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]"><Pencil size={16} /></button>
+                      <button onClick={() => remove(inv.id)} className="p-2 rounded-2xl hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
@@ -125,7 +125,7 @@ export default function AdminInvoices() {
       {/* FORM MODAL */}
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
               <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Invoice" : "Buat Invoice"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
@@ -154,7 +154,7 @@ export default function AdminInvoices() {
                       <input className="input col-span-6" placeholder="Nama item" value={it.name} onChange={(e) => setItem(idx, "name", e.target.value)} />
                       <input className="input col-span-2" type="number" placeholder="Qty" value={it.qty} onChange={(e) => setItem(idx, "qty", Number(e.target.value))} />
                       <input className="input col-span-3" type="number" placeholder="Harga" value={it.price} onChange={(e) => setItem(idx, "price", Number(e.target.value))} />
-                      <button className="col-span-1 text-[#9b5165] hover:bg-[#fbf1f4] rounded" onClick={() => setForm({ ...form, items: form.items.filter((_, i) => i !== idx) })} disabled={form.items.length === 1}>×</button>
+                      <button className="col-span-1 text-[#9b5165] hover:bg-[#fbf1f4] rounded-2xl" onClick={() => setForm({ ...form, items: form.items.filter((_, i) => i !== idx) })} disabled={form.items.length === 1}>×</button>
                     </div>
                   ))}
                 </div>
@@ -176,7 +176,7 @@ export default function AdminInvoices() {
       {/* PRINT/VIEW MODAL */}
       {view && (
         <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4" onClick={() => setView(null)}>
-          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="px-6 py-4 border-b border-[#eadfe4] flex items-center justify-between no-print">
               <h3 className="font-semibold text-[#29272c]">Preview Invoice</h3>
               <div className="flex items-center gap-2">

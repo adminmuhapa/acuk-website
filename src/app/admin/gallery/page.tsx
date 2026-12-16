@@ -40,8 +40,8 @@ export default function AdminGallery() {
               <p className="text-[10px] tracking-[0.16em] uppercase text-[#862543] font-semibold">{item.category}</p>
               <p className="font-medium text-[#29272c] mt-1">{item.title}</p>
               <div className="flex gap-2 mt-4">
-                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded border border-[#e7dce1] hover:border-[#d9bcc6] text-[#6a6368] inline-flex items-center gap-1"><Pencil size={13} /> Edit</button>
-                <button onClick={() => remove(item.id)} className="text-xs px-3 py-1.5 rounded border border-[#e7dce1] hover:border-[#ecd4dd] text-[#9b5165] inline-flex items-center gap-1"><Trash2 size={13} /> Hapus</button>
+                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded-2xl border border-[#e7dce1] hover:border-[#d9bcc6] text-[#6a6368] inline-flex items-center gap-1"><Pencil size={13} /> Edit</button>
+                <button onClick={() => remove(item.id)} className="text-xs px-3 py-1.5 rounded-2xl border border-[#e7dce1] hover:border-[#ecd4dd] text-[#9b5165] inline-flex items-center gap-1"><Trash2 size={13} /> Hapus</button>
               </div>
             </div>
           </div>
@@ -51,7 +51,7 @@ export default function AdminGallery() {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
             <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
               <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Foto" : "Tambah Foto"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>

@@ -83,7 +83,7 @@ export default function ImageUpload({
 
       {value ? (
         <div className="space-y-3">
-          <div className={`relative w-full max-w-[240px] ${aspect} rounded-[4px] overflow-hidden border border-[#e7dce1] bg-[#f7eaef]`}>
+          <div className={`relative w-full max-w-[240px] ${aspect} rounded-[32px] overflow-hidden border border-[#e7dce1] bg-[#f7eaef]`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={value} alt="Preview" className="w-full h-full object-cover" />
             {uploading && (
@@ -97,7 +97,7 @@ export default function ImageUpload({
               type="button"
               disabled={uploading}
               onClick={() => inputRef.current?.click()}
-              className="text-xs px-3 py-2 rounded border border-[#e7dce1] text-[#6a6368] hover:border-[#c9829b] hover:text-[#862543] inline-flex items-center gap-1.5 disabled:opacity-50"
+              className="text-xs px-4 py-2 rounded-full border border-[#e7dce1] text-[#6a6368] hover:border-[#c9829b] hover:text-[#862543] inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               {uploading ? <Loader2 size={13} className="animate-spin" /> : <UploadCloud size={13} />} Ganti Foto
             </button>
@@ -105,7 +105,7 @@ export default function ImageUpload({
               type="button"
               disabled={uploading}
               onClick={() => onChange("")}
-              className="text-xs px-3 py-2 rounded border border-[#e7dce1] text-[#9b5165] hover:border-[#c9829b] inline-flex items-center gap-1.5 disabled:opacity-50"
+              className="text-xs px-4 py-2 rounded-full border border-[#e7dce1] text-[#9b5165] hover:border-[#c9829b] inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               <Trash2 size={13} /> Hapus Foto
             </button>
@@ -123,7 +123,7 @@ export default function ImageUpload({
             setDragging(false);
             void handleFile(e.dataTransfer.files?.[0]);
           }}
-          className={`w-full min-h-[170px] rounded-[4px] border border-dashed flex flex-col items-center justify-center gap-2 px-6 py-8 text-center transition-colors ${
+          className={`w-full min-h-[170px] rounded-[32px] border border-dashed flex flex-col items-center justify-center gap-2 px-6 py-8 text-center transition-colors ${
             dragging ? "border-[#862543] bg-[#f9edf2]" : "border-[#dcc9d0] bg-[#fdfafb] hover:border-[#c9829b] hover:bg-[#fbf1f4]"
           } disabled:opacity-60`}
         >

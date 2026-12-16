@@ -48,7 +48,7 @@ export default async function PortfolioPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {portfolioItems.map((item) => (
                 <Link key={item.id} href={`/portfolio/${item.id}`} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[4px] border border-[#e7dce1]">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[36px] border-[5px] border-white shadow-[0_26px_55px_-28px_rgba(134,37,67,0.4)]">
                     <Image
                       src={item.image_url}
                       alt={item.name}

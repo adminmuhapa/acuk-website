@@ -41,7 +41,7 @@ export default async function ServicesPage() {
       <section className="section-pad bg-white">
         <div className="container-shell grid md:grid-cols-2 gap-7">
           {services.map((s) => (
-            <div key={s.id} className="card p-8 md:p-9 flex gap-6 hover:-translate-y-1 transition-transform duration-300">
+            <div key={s.id} className="card card-hover p-8 md:p-9 flex gap-6">
               <div className="w-14 h-14 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0">
                 {iconMap[s.icon] || <Sparkles size={24} />}
               </div>
@@ -78,9 +78,11 @@ export default async function ServicesPage() {
               "Proses pengerjaan dengan update progres yang bisa dilacak.",
               "Fitting, pelunasan, dan pesanan siap diserahkan.",
             ].map((step, i) => (
-              <div key={i} className="flex gap-4 items-start">
-                <CheckCircle2 size={20} className="text-[#b07a8c] mt-0.5 shrink-0" />
-                <p className="text-[#575257] leading-7"><span className="font-semibold text-[#29272c]">Langkah {i + 1}.</span> {step}</p>
+              <div key={i} className="card flex gap-4 items-start p-5">
+                <span className="w-9 h-9 rounded-full bg-[#f7e9ee] flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={18} className="text-[#862543]" />
+                </span>
+                <p className="text-[#575257] leading-7 pt-0.5"><span className="font-semibold text-[#29272c]">Langkah {i + 1}.</span> {step}</p>
               </div>
             ))}
           </div>

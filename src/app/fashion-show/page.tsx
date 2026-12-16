@@ -29,7 +29,7 @@ export default async function FashionShowPage() {
       <section className="section-pad bg-white">
         <div className="container-shell space-y-10">
           {fashionShows.map((item, idx) => (
-            <article key={item.id} className={`grid lg:grid-cols-2 gap-0 border border-[#e7dce1] rounded-[4px] overflow-hidden bg-[#fefbfc] ${idx % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+            <article key={item.id} className={`grid lg:grid-cols-2 gap-0 border border-[#f1e4e9] rounded-[40px] overflow-hidden bg-[#fefbfc] shadow-[0_26px_55px_-30px_rgba(134,37,67,0.35)] ${idx % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""}`}>
               <div className="relative min-h-[340px] lg:min-h-[460px] bg-[#f0e2e7]">
                 <Image
                   src={item.image_url}

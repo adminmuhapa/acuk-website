@@ -99,19 +99,19 @@ export default function TrackPage() {
                 </div>
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
-                  <div className="bg-[#fbf7f9] border border-[#eadfe4] rounded p-4">
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
                     <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Tanggal Pesan</p>
                     <p className="mt-2 font-medium text-[#29272c]">{formatDate(order.created_at)}</p>
                   </div>
-                  <div className="bg-[#fbf7f9] border border-[#eadfe4] rounded p-4">
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
                     <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Estimasi Selesai</p>
                     <p className="mt-2 font-medium text-[#29272c]">{order.estimated_done ? formatDate(order.estimated_done) : "-"}</p>
                   </div>
-                  <div className="bg-[#fbf7f9] border border-[#eadfe4] rounded p-4">
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
                     <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Total</p>
                     <p className="mt-2 font-medium text-[#29272c]">{formatRupiah(order.total)}</p>
                   </div>
-                  <div className="bg-[#fbf7f9] border border-[#eadfe4] rounded p-4">
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
                     <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Sisa Pembayaran</p>
                     <p className="mt-2 font-medium text-[#29272c]">{formatRupiah(Math.max(0, order.total - order.paid))}</p>
                   </div>
@@ -127,7 +127,7 @@ export default function TrackPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 p-4 bg-[#fdfafb] border border-[#eadfe4] rounded text-sm text-[#6a6368]">
+                <div className="mt-6 p-4 bg-[#fdfafb] border border-[#f1e4e9] rounded-[24px] text-sm text-[#6a6368]">
                   <span className="font-semibold text-[#29272c]">Catatan pesanan:</span> {order.description}
                 </div>
               </div>

@@ -75,7 +75,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-10 p-6 bg-[#fbf7f9] border border-[#e7dce1] rounded-[4px]">
+            <div className="mt-10 p-6 bg-[#fbf7f9] border border-[#f1e4e9] rounded-[32px] shadow-[0_18px_40px_-26px_rgba(134,37,67,0.3)]">
               <p className="font-display text-xl text-[#29272c]">Jam respons</p>
               <p className="text-sm text-[#6a6368] mt-2 leading-7">Senin – Sabtu, 09.00 – 17.00 WIB. Pesan di luar jam kerja akan dibalas secepatnya.</p>
             </div>

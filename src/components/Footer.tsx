@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { defaultSettings } from "@/lib/data";
@@ -16,60 +17,71 @@ export default function Footer() {
   const s = defaultSettings;
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || s.whatsapp;
   return (
-    <footer className="bg-[#29272c] text-[#f4eff1] mt-auto">
-      <div className="container-shell py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-1">
-          <div className="font-display text-3xl tracking-[0.18em] text-white">
-            ACUK<span className="text-[#a77bce]">.</span>
-          </div>
-          <p className="mt-4 text-sm leading-7 text-[#ded7da] max-w-xs">
-            {s.tagline}. Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
-          </p>
-        </div>
-
-        <div>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#d9bcc6] font-semibold mb-4">Menu</p>
-          <div className="flex flex-col gap-3 text-sm">
-            <Link href="/about" className="hover:text-white transition-colors">About</Link>
-            <Link href="/portfolio" className="hover:text-white transition-colors">Portfolio</Link>
-            <Link href="/gallery" className="hover:text-white transition-colors">Gallery</Link>
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
-            <Link href="/track" className="hover:text-white transition-colors">Lacak Pesanan</Link>
-          </div>
-        </div>
-
-        <div>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#d9bcc6] font-semibold mb-4">Layanan</p>
-          <div className="flex flex-col gap-3 text-sm text-[#ded7da]">
-            <span>Custom Design</span>
-            <span>Tailoring / Jahit</span>
-            <span>Kebaya & Busana Tradisional</span>
-            <span>Bridal & Party Dress</span>
-          </div>
-        </div>
-
-        <div>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#d9bcc6] font-semibold mb-4">Kontak</p>
-          <div className="flex flex-col gap-3 text-sm text-[#ded7da]">
-            <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white">
-              <Phone size={15} className="text-[#a77bce]" /> +{wa}
-            </a>
-            <a href={`mailto:${s.email}`} className="flex items-center gap-3 hover:text-white">
-              <Mail size={15} className="text-[#a77bce]" /> {s.email}
-            </a>
-            <a href={`https://instagram.com/${s.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white">
-              <InstagramIcon size={15} className="text-[#a77bce]" /> {s.instagram}
-            </a>
+    <footer className="mt-auto px-3 pb-3 md:px-5 md:pb-5">
+      <div className="bg-[#29272c] text-[#f4eff1] rounded-[36px] md:rounded-[48px] overflow-hidden relative">
+        <div
+          className="absolute inset-0 opacity-25 pointer-events-none"
+          style={{ backgroundImage: "radial-gradient(circle at 12% 15%, #862543 0, transparent 38%), radial-gradient(circle at 88% 10%, #a77bce 0, transparent 32%)" }}
+        />
+        <div className="container-shell py-14 md:py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 relative">
+          <div className="lg:col-span-1">
             <div className="flex items-center gap-3">
-              <MapPin size={15} className="text-[#a77bce]" /> {s.address}
+              <span className="w-12 h-12 rounded-full bg-white/95 flex items-center justify-center shadow-lg shadow-black/20 shrink-0">
+                <Image src="/logo.png" alt="Logo ACUK" width={34} height={35} className="w-8 h-auto" />
+              </span>
+              <div className="font-display text-3xl tracking-[0.18em] text-white">
+                ACUK<span className="text-[#c9829b]">.</span>
+              </div>
+            </div>
+            <p className="mt-5 text-sm leading-7 text-[#ded7da] max-w-xs">
+              {s.tagline}. Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Menu</p>
+            <div className="flex flex-col gap-1.5 text-sm">
+              <Link href="/about" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">About</Link>
+              <Link href="/portfolio" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Portfolio</Link>
+              <Link href="/gallery" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Gallery</Link>
+              <Link href="/services" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Services</Link>
+              <Link href="/track" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Lacak Pesanan</Link>
+            </div>
+          </div>
+
+          <div>
+            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Layanan</p>
+            <div className="flex flex-col gap-2 text-sm text-[#ded7da]">
+              <span>Custom Design</span>
+              <span>Tailoring / Jahit</span>
+              <span>Kebaya & Busana Tradisional</span>
+              <span>Bridal & Party Dress</span>
+            </div>
+          </div>
+
+          <div>
+            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Kontak</p>
+            <div className="flex flex-col gap-3 text-sm text-[#ded7da]">
+              <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
+                <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"><Phone size={14} className="text-[#e8c6d1]" /></span> +{wa}
+              </a>
+              <a href={`mailto:${s.email}`} className="flex items-center gap-3 hover:text-white transition-colors break-all">
+                <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"><Mail size={14} className="text-[#e8c6d1]" /></span> {s.email}
+              </a>
+              <a href={`https://instagram.com/${s.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
+                <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"><InstagramIcon size={14} className="text-[#e8c6d1]" /></span> {s.instagram}
+              </a>
+              <div className="flex items-start gap-3">
+                <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"><MapPin size={14} className="text-[#e8c6d1]" /></span> <span className="pt-1.5">{s.address}</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="border-t border-[#3f3b42]">
-        <div className="container-shell py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d6cfd2]">
-          <p>© {new Date().getFullYear()} ACUK. All rights reserved.</p>
-          <Link href="/admin/login" className="hover:text-white transition-colors">Admin</Link>
+        <div className="relative border-t border-white/10">
+          <div className="container-shell py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d6cfd2]">
+            <p>© {new Date().getFullYear()} ACUK. All rights reserved.</p>
+            <Link href="/admin/login" className="px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Admin</Link>
+          </div>
         </div>
       </div>
     </footer>

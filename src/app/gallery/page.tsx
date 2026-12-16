@@ -28,7 +28,7 @@ export default async function GalleryPage() {
         <div className="container-shell columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
           {galleryItems.map((item, idx) => (
             <div key={item.id} className="mb-5 break-inside-avoid group">
-              <div className={`relative overflow-hidden rounded-[4px] border border-[#e7dce1] bg-[#f7eaef] ${idx % 3 === 0 ? "aspect-[3/4]" : idx % 3 === 1 ? "aspect-[4/5]" : "aspect-square"}`}>
+              <div className={`relative overflow-hidden rounded-[36px] border-[5px] border-white bg-[#f7eaef] shadow-[0_24px_50px_-28px_rgba(134,37,67,0.38)] ${idx % 3 === 0 ? "aspect-[3/4]" : idx % 3 === 1 ? "aspect-[4/5]" : "aspect-square"}`}>
                 <Image
                   src={item.image_url}
                   alt={item.title}

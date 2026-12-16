@@ -99,10 +99,10 @@ export default function AdminReceipts() {
                   <td className="text-[#6a6368]">{formatDate(r.paid_at)}</td>
                   <td>
                     <div className="flex items-center gap-1">
-                      <button onClick={() => setView(r)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Printer size={16} /></button>
-                      <button onClick={() => downloadPdf(r)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Download size={16} /></button>
-                      <button onClick={() => startEdit(r)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Pencil size={16} /></button>
-                      <button onClick={() => remove(r.id)} className="p-2 rounded hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
+                      <button onClick={() => setView(r)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]"><Printer size={16} /></button>
+                      <button onClick={() => downloadPdf(r)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]"><Download size={16} /></button>
+                      <button onClick={() => startEdit(r)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]"><Pencil size={16} /></button>
+                      <button onClick={() => remove(r.id)} className="p-2 rounded-2xl hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
@@ -115,7 +115,7 @@ export default function AdminReceipts() {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
               <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Kwitansi" : "Buat Kwitansi"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
@@ -156,7 +156,7 @@ export default function AdminReceipts() {
 
       {view && (
         <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4" onClick={() => setView(null)}>
-          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="px-6 py-4 border-b border-[#eadfe4] flex items-center justify-between no-print">
               <h3 className="font-semibold text-[#29272c]">Preview Kwitansi</h3>
               <div className="flex items-center gap-2">
@@ -194,7 +194,7 @@ export default function AdminReceipts() {
                   </div>
                   {view.notes && <p className="mt-6 text-sm text-[#6a6368]"><span className="font-medium text-[#29272c]">Catatan:</span> {view.notes}</p>}
                   <div className="mt-10 flex items-end justify-between gap-6">
-                    <div className="bg-[#fbf7f9] border border-[#e7dce1] px-6 py-4 rounded">
+                    <div className="bg-[#fbf7f9] border border-[#e7dce1] px-6 py-4 rounded-2xl">
                       <p className="text-xs uppercase tracking-[0.12em] text-[#8b8288]">Jumlah diterima</p>
                       <p className="font-display text-2xl text-[#862543] mt-1">{formatRupiah(view.amount)}</p>
                     </div>

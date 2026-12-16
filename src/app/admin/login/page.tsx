@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -53,17 +54,28 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbf7f9] flex items-center justify-center px-6 py-16">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="font-display text-4xl tracking-[0.18em] text-[#29272c] font-semibold inline-block">
-            ACUK<span className="text-[#a77bce]">.</span>
+    <div className="min-h-screen relative overflow-hidden bg-[#fbf7f9] flex items-center justify-center px-5 py-16">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-28 -right-24 w-[440px] h-[440px] rounded-full bg-[#f0e2e7]/70 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 w-[400px] h-[400px] rounded-full bg-[#f7e9ee]/80 blur-3xl" />
+        <div className="absolute top-1/3 left-1/4 w-[240px] h-[240px] rounded-full bg-[#efe2f5]/50 blur-3xl" />
+      </div>
+
+      <div className="relative w-full max-w-md">
+        <div className="text-center mb-7">
+          <Link href="/" className="inline-flex flex-col items-center gap-3">
+            <span className="w-20 h-20 rounded-full bg-white shadow-[0_22px_45px_-22px_rgba(134,37,67,0.45)] border border-[#f3e8ed] flex items-center justify-center">
+              <Image src="/logo.png" alt="Logo ACUK" width={54} height={55} priority className="h-14 w-auto" />
+            </span>
+            <span className="font-display text-4xl tracking-[0.18em] text-[#29272c] font-semibold">
+              ACUK<span className="text-[#862543]">.</span>
+            </span>
           </Link>
-          <p className="mt-3 text-sm text-[#6a6368]">Masuk ke dashboard admin</p>
+          <p className="mt-2.5 text-sm text-[#6a6368]">Masuk ke dashboard admin</p>
         </div>
 
-        <div className="card p-8">
-          <div className="w-12 h-12 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center mx-auto">
+        <div className="card !rounded-[40px] p-8 md:p-9">
+          <div className="w-12 h-12 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center mx-auto shadow-[0_10px_20px_-12px_rgba(134,37,67,0.45)]">
             <Lock size={20} />
           </div>
           <h1 className="font-display text-2xl text-[#29272c] text-center mt-5">Admin Login</h1>
@@ -78,10 +90,10 @@ export default function AdminLoginPage() {
               <div>
                 <label className="label">Email</label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9a9298]" />
+                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#b07a8c]" />
                   <input
                     type="email"
-                    className="input !pl-10"
+                    className="input !pl-11"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="acukcolection@gmail.com"
@@ -93,17 +105,20 @@ export default function AdminLoginPage() {
             )}
             <div>
               <label className="label">Password</label>
-              <input
-                type="password"
-                className="input"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Masukkan password"
-                autoComplete="current-password"
-                required
-              />
+              <div className="relative">
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#b07a8c]" />
+                <input
+                  type="password"
+                  className="input !pl-11"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan password"
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
             </div>
-            {error && <p className="text-sm text-[#9b5165] bg-[#fbf1f4] border border-[#ecd7df] px-3 py-2 rounded">{error}</p>}
+            {error && <p className="text-sm text-[#9b5165] bg-[#fbf1f4] border border-[#ecd7df] px-4 py-2.5 rounded-full">{error}</p>}
             <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
               {loading ? "Memproses..." : "Masuk"} <ArrowRight size={16} />
             </button>
@@ -117,7 +132,9 @@ export default function AdminLoginPage() {
         </div>
 
         <p className="text-center mt-6">
-          <Link href="/" className="text-sm text-[#6a6368] hover:text-[#862543]">← Kembali ke website</Link>
+          <Link href="/" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 border border-[#f1e4e9] text-sm text-[#6a6368] hover:text-[#862543] hover:border-[#e3cbd4] transition-colors shadow-[0_10px_24px_-18px_rgba(134,37,67,0.35)]">
+            ← Kembali ke website
+          </Link>
         </p>
       </div>
     </div>

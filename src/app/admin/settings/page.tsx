@@ -41,7 +41,7 @@ export default function AdminSettings() {
         <button onClick={save} className="btn-primary !py-2.5 !px-4 text-xs"><Save size={14} /> Simpan</button>
       </div>
     }>
-      {saved && <div className="mb-5 px-4 py-3 rounded bg-[#edf7f1] border border-[#d7eadf] text-sm text-[#4f8a6a]">Pengaturan disimpan.</div>}
+      {saved && <div className="mb-5 px-4 py-3 rounded-2xl bg-[#edf7f1] border border-[#d7eadf] text-sm text-[#4f8a6a]">Pengaturan disimpan.</div>}
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="card p-6">
@@ -88,9 +88,9 @@ export default function AdminSettings() {
                 </p>
                 <ol className="mt-4 space-y-2 text-sm text-[#575257] list-decimal list-inside leading-7">
                   <li>Buat project di Supabase</li>
-                  <li>Jalankan SQL dari file <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded text-xs">supabase/schema.sql</code></li>
-                  <li>Copy <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded text-xs">.env.example</code> menjadi <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded text-xs">.env.local</code></li>
-                  <li>Isi <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded text-xs">NEXT_PUBLIC_SUPABASE_URL</code> dan <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code></li>
+                  <li>Jalankan SQL dari file <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded-2xl text-xs">supabase/schema.sql</code></li>
+                  <li>Copy <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded-2xl text-xs">.env.example</code> menjadi <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded-2xl text-xs">.env.local</code></li>
+                  <li>Isi <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded-2xl text-xs">NEXT_PUBLIC_SUPABASE_URL</code> dan <code className="bg-[#f8ecf1] px-1.5 py-0.5 rounded-2xl text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code></li>
                   <li>Restart dev server / redeploy</li>
                 </ol>
               </>
