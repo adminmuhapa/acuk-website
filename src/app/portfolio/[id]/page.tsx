@@ -30,11 +30,11 @@ export default async function PortfolioDetailPage({ params }: Props) {
     <PublicShell>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
-          <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm text-[#6a6368] hover:text-[#862543] mb-8">
+          <Link href="/portfolio" className="inline-flex items-center gap-2 px-4 py-2 -ml-1 rounded-full text-xs sm:text-sm text-[#6a6368] hover:text-[#862543] hover:bg-white/70 mb-5 sm:mb-8 transition-colors">
             <ArrowLeft size={16} /> Kembali ke Portfolio
           </Link>
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="relative aspect-[3/4] rounded-[44px] overflow-hidden bg-[#f0e2e7] border-[6px] border-white shadow-[0_34px_65px_-30px_rgba(134,37,67,0.42)]">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+            <div className="relative aspect-[3/4] max-h-[520px] sm:max-h-none rounded-[36px] sm:rounded-[44px] overflow-hidden bg-[#f0e2e7] border-[5px] sm:border-[6px] border-white shadow-[0_34px_65px_-30px_rgba(134,37,67,0.42)]">
               <Image
                 src={item.image_url}
                 alt={item.name}
@@ -46,27 +46,27 @@ export default async function PortfolioDetailPage({ params }: Props) {
             </div>
             <div className="lg:py-6">
               <p className="eyebrow">{item.category}{item.year ? ` · ${item.year}` : ""}</p>
-              <h1 className="font-display text-5xl md:text-6xl leading-tight mt-4 text-[#29272c]">{item.name}</h1>
-              <p className="mt-7 text-base leading-8 text-[#6a6368] max-w-xl">{item.description}</p>
+              <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c]">{item.name}</h1>
+              <p className="mt-5 sm:mt-7 text-sm sm:text-base leading-7 sm:leading-8 text-[#6a6368] max-w-xl">{item.description}</p>
 
-              <div className="mt-10 border-t border-[#e7dce1] pt-8 space-y-4">
-                <div className="flex gap-6 text-sm">
-                  <span className="text-[#8b8288] w-28">Kategori</span>
+              <div className="mt-7 sm:mt-10 border-t border-[#e7dce1] pt-6 sm:pt-8 space-y-3 sm:space-y-4">
+                <div className="flex gap-4 sm:gap-6 text-xs sm:text-sm">
+                  <span className="text-[#8b8288] w-24 sm:w-28 shrink-0">Kategori</span>
                   <span className="text-[#29272c] font-medium">{item.category}</span>
                 </div>
                 {item.year && (
-                  <div className="flex gap-6 text-sm">
-                    <span className="text-[#8b8288] w-28">Tahun</span>
+                  <div className="flex gap-4 sm:gap-6 text-xs sm:text-sm">
+                    <span className="text-[#8b8288] w-24 sm:w-28 shrink-0">Tahun</span>
                     <span className="text-[#29272c] font-medium">{item.year}</span>
                   </div>
                 )}
-                <div className="flex gap-6 text-sm">
-                  <span className="text-[#8b8288] w-28">Dibuat oleh</span>
+                <div className="flex gap-4 sm:gap-6 text-xs sm:text-sm">
+                  <span className="text-[#8b8288] w-24 sm:w-28 shrink-0">Dibuat oleh</span>
                   <span className="text-[#29272c] font-medium">ACUK</span>
                 </div>
               </div>
 
-              <div className="mt-10 flex flex-wrap gap-4">
+              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary">
                   Pesan desain serupa <ArrowRight size={16} />
                 </a>
@@ -80,20 +80,20 @@ export default async function PortfolioDetailPage({ params }: Props) {
       {others.length > 0 && (
         <section className="section-pad bg-white border-t border-[#eadfe4]">
           <div className="container-shell">
-            <div className="flex items-end justify-between gap-6 mb-10">
+            <div className="flex items-end justify-between gap-6 mb-6 sm:mb-10">
               <div>
                 <p className="eyebrow">Karya lainnya</p>
-                <h2 className="font-display text-3xl md:text-4xl mt-3 text-[#29272c]">Lihat karya lain</h2>
+                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl mt-3 text-[#29272c]">Lihat karya lain</h2>
               </div>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {others.map((p) => (
                 <Link key={p.id} href={`/portfolio/${p.id}`} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[32px] border-[5px] border-white shadow-[0_24px_50px_-28px_rgba(134,37,67,0.38)]">
-                    <Image src={p.image_url} alt={p.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 640px) 100vw, 33vw" />
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[24px] sm:rounded-[32px] border-[3px] sm:border-[5px] border-white shadow-[0_24px_50px_-28px_rgba(134,37,67,0.38)]">
+                    <Image src={p.image_url} alt={p.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 640px) 50vw, 33vw" />
                   </div>
-                  <p className="text-[11px] tracking-[0.2em] uppercase text-[#862543] font-semibold mt-4">{p.category}</p>
-                  <h3 className="font-display text-2xl mt-2 text-[#29272c] group-hover:text-[#862543] transition-colors">{p.name}</h3>
+                  <p className="text-[10px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#862543] font-semibold mt-3 sm:mt-4">{p.category}</p>
+                  <h3 className="font-display text-base sm:text-2xl mt-1.5 sm:mt-2 text-[#29272c] group-hover:text-[#862543] transition-colors">{p.name}</h3>
                 </Link>
               ))}
             </div>

@@ -57,20 +57,20 @@ export default function AdminCustomers() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Customer" : "Tambah Customer"}</h3>
+        <div className="fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
+          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{editing ? "Edit Customer" : "Tambah Customer"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-6 space-y-4">
               <div><label className="label">Nama</label><input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
               <div><label className="label">No. HP / WhatsApp</label><input className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
               <div><label className="label">Email</label><input className="input" value={form.email || ""} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
               <div><label className="label">Alamat</label><input className="input" value={form.address || ""} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
               <div><label className="label">Catatan</label><textarea className="input min-h-[90px]" value={form.notes || ""} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             </div>
-            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-t border-[#eadfe4] flex justify-end gap-2 sm:gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>

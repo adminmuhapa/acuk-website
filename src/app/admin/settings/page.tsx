@@ -37,16 +37,16 @@ export default function AdminSettings() {
   return (
     <AdminShell title="Pengaturan Website" action={
       <div className="flex items-center gap-2">
-        <button onClick={handleReset} className="btn-outline !py-2.5 !px-4 text-xs"><RotateCcw size={14} /> {connected ? "Muat Ulang Data" : "Reset Data Demo"}</button>
+        <button onClick={handleReset} className="btn-outline !py-2.5 !px-4 text-xs"><RotateCcw size={14} /> <span className="hidden md:inline">{connected ? "Muat Ulang Data" : "Reset Data Demo"}</span><span className="md:hidden">{connected ? "Muat Ulang" : "Reset"}</span></button>
         <button onClick={save} className="btn-primary !py-2.5 !px-4 text-xs"><Save size={14} /> Simpan</button>
       </div>
     }>
-      {saved && <div className="mb-5 px-4 py-3 rounded-2xl bg-[#edf7f1] border border-[#d7eadf] text-sm text-[#4f8a6a]">Pengaturan disimpan.</div>}
+      {saved && <div className="mb-5 px-4 py-3 rounded-[22px] bg-[#edf7f1] border border-[#d7eadf] text-sm text-[#4f8a6a]">Pengaturan disimpan.</div>}
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="card p-6">
+      <div className="grid lg:grid-cols-2 gap-5 sm:gap-6">
+        <div className="card p-5 sm:p-6">
           <h2 className="font-display text-xl text-[#29272c]">Profil Brand</h2>
-          <p className="text-sm text-[#8b8288] mt-1 mb-6">Informasi utama yang tampil di website.</p>
+          <p className="text-sm text-[#8b8288] mt-1 mb-5 sm:mb-6">Informasi utama yang tampil di website.</p>
           <div className="space-y-4">
             <div><label className="label">Nama Brand</label><input className="input" value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} /></div>
             <div><label className="label">Tagline</label><input className="input" value={form.tagline} onChange={(e) => setForm({ ...form, tagline: e.target.value })} /></div>
@@ -55,10 +55,10 @@ export default function AdminSettings() {
           </div>
         </div>
 
-        <div className="space-y-6">
-          <div className="card p-6">
+        <div className="space-y-5 sm:space-y-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="font-display text-xl text-[#29272c]">Kontak</h2>
-            <p className="text-sm text-[#8b8288] mt-1 mb-6">Informasi kontak & sosial media.</p>
+            <p className="text-sm text-[#8b8288] mt-1 mb-5 sm:mb-6">Informasi kontak & sosial media.</p>
             <div className="space-y-4">
               <div><label className="label">Nomor WhatsApp (format 628...)</label><input className="input" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} /></div>
               <div><label className="label">Email</label><input className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
@@ -67,7 +67,7 @@ export default function AdminSettings() {
             </div>
           </div>
 
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="font-display text-xl text-[#29272c]">Koneksi Supabase</h2>
             {connected ? (
               <>

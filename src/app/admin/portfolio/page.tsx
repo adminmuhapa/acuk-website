@@ -67,21 +67,21 @@ export default function AdminPortfolio() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Karya" : "Tambah Karya"}</h3>
+        <div className="fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
+          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{editing ? "Edit Karya" : "Tambah Karya"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368] hover:text-[#29272c]"><X size={18} /></button>
             </div>
-            <div className="p-6 grid sm:grid-cols-2 gap-5">
+            <div className="p-5 sm:p-6 grid sm:grid-cols-2 gap-4 sm:gap-5">
               <div className="sm:col-span-2"><label className="label">Nama Karya</label><input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
               <div><label className="label">Kategori</label><input className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Evening Wear / Bridal / Casual" /></div>
               <div><label className="label">Tahun</label><input className="input" value={form.year || ""} onChange={(e) => setForm({ ...form, year: e.target.value })} placeholder="2026" /></div>
               <div className="sm:col-span-2"><ImageUpload value={form.image_url} onChange={(url) => setForm({ ...form, image_url: url })} label="Foto Karya" /></div>
               <div className="sm:col-span-2"><label className="label">Deskripsi</label><textarea className="input min-h-[110px]" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
-              <label className="flex items-center gap-3 text-sm text-[#3f3b42]"><input type="checkbox" checked={!!form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /> Tampilkan sebagai featured di homepage</label>
+              <label className="sm:col-span-2 flex items-start gap-3 text-sm text-[#3f3b42] leading-6"><input type="checkbox" className="mt-1 w-4 h-4 accent-[#862543] shrink-0" checked={!!form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /> <span>Tampilkan sebagai featured di homepage</span></label>
             </div>
-            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-t border-[#eadfe4] flex justify-end gap-2 sm:gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>

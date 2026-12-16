@@ -27,57 +27,57 @@ export default async function ContactPage() {
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
           <p className="eyebrow">Contact</p>
-          <h1 className="font-display text-5xl md:text-6xl leading-tight mt-4 text-[#29272c]">
+          <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c]">
             Mari mulai <span className="italic text-[#862543]">percakapan.</span>
           </h1>
-          <p className="mt-5 text-[#6a6368] max-w-xl leading-7">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] max-w-xl leading-7">
             Punya ide busana atau ingin konsultasi? Hubungi ACUK lewat WhatsApp atau kirim pesan di sini.
           </p>
         </div>
       </section>
 
       <section className="section-pad bg-white">
-        <div className="container-shell grid lg:grid-cols-2 gap-12 items-start">
+        <div className="container-shell grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           <div>
-            <h2 className="font-display text-3xl text-[#29272c]">Informasi Kontak</h2>
-            <p className="mt-4 text-[#6a6368] leading-7 max-w-md">
+            <h2 className="font-display text-2xl sm:text-3xl text-[#29272c]">Informasi Kontak</h2>
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[#6a6368] leading-7 max-w-md">
               Respon lebih cepat melalui WhatsApp. Jangan ragu untuk tanya dulu — konsultasi gratis.
             </p>
 
-            <div className="mt-8 space-y-5">
-              <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><Phone size={18} /></div>
-                <div>
+            <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
+              <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center gap-3.5 sm:gap-4 group">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><Phone size={18} /></div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#29272c]">WhatsApp</p>
-                  <p className="text-sm text-[#6a6368] group-hover:text-[#862543]">+{wa}</p>
+                  <p className="text-sm text-[#6a6368] group-hover:text-[#862543] break-all">+{wa}</p>
                 </div>
               </a>
-              <a href={`mailto:${s.email}`} className="flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><Mail size={18} /></div>
-                <div>
+              <a href={`mailto:${s.email}`} className="flex items-center gap-3.5 sm:gap-4 group">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><Mail size={18} /></div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#29272c]">Email</p>
-                  <p className="text-sm text-[#6a6368] group-hover:text-[#862543]">{s.email}</p>
+                  <p className="text-sm text-[#6a6368] group-hover:text-[#862543] break-all">{s.email}</p>
                 </div>
               </a>
-              <a href={`https://instagram.com/${s.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><InstagramIcon size={18} /></div>
-                <div>
+              <a href={`https://instagram.com/${s.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="flex items-center gap-3.5 sm:gap-4 group">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><InstagramIcon size={18} /></div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#29272c]">Instagram</p>
                   <p className="text-sm text-[#6a6368] group-hover:text-[#862543]">{s.instagram}</p>
                 </div>
               </a>
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><MapPin size={18} /></div>
-                <div>
+              <div className="flex items-start gap-3.5 sm:gap-4">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center shrink-0"><MapPin size={18} /></div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#29272c]">Lokasi</p>
                   <p className="text-sm text-[#6a6368]">{s.address}</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-10 p-6 bg-[#fbf7f9] border border-[#f1e4e9] rounded-[32px] shadow-[0_18px_40px_-26px_rgba(134,37,67,0.3)]">
-              <p className="font-display text-xl text-[#29272c]">Jam respons</p>
-              <p className="text-sm text-[#6a6368] mt-2 leading-7">Senin – Sabtu, 09.00 – 17.00 WIB. Pesan di luar jam kerja akan dibalas secepatnya.</p>
+            <div className="mt-8 sm:mt-10 p-5 sm:p-6 bg-[#fbf7f9] border border-[#f1e4e9] rounded-[28px] sm:rounded-[32px] shadow-[0_18px_40px_-26px_rgba(134,37,67,0.3)]">
+              <p className="font-display text-lg sm:text-xl text-[#29272c]">Jam respons</p>
+              <p className="text-sm text-[#6a6368] mt-1.5 sm:mt-2 leading-7">Senin – Sabtu, 09.00 – 17.00 WIB. Pesan di luar jam kerja akan dibalas secepatnya.</p>
             </div>
           </div>
 

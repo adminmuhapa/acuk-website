@@ -23,8 +23,8 @@ export default function Footer() {
           className="absolute inset-0 opacity-25 pointer-events-none"
           style={{ backgroundImage: "radial-gradient(circle at 12% 15%, #862543 0, transparent 38%), radial-gradient(circle at 88% 10%, #a77bce 0, transparent 32%)" }}
         />
-        <div className="container-shell py-14 md:py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 relative">
-          <div className="lg:col-span-1">
+        <div className="container-shell py-11 sm:py-14 md:py-16 grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-2 lg:grid-cols-4 lg:gap-10 relative">
+          <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <span className="w-12 h-12 rounded-full bg-white/95 flex items-center justify-center shadow-lg shadow-black/20 shrink-0">
                 <Image src="/logo.png" alt="Logo ACUK" width={34} height={35} className="w-8 h-auto" />
@@ -59,7 +59,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Kontak</p>
             <div className="flex flex-col gap-3 text-sm text-[#ded7da]">
               <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
@@ -78,7 +78,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="relative border-t border-white/10">
-          <div className="container-shell py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d6cfd2]">
+          <div className="container-shell py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#d6cfd2]">
             <p>© {new Date().getFullYear()} ACUK. All rights reserved.</p>
             <Link href="/admin/login" className="px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Admin</Link>
           </div>

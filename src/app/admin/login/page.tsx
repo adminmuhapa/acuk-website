@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#fbf7f9] flex items-center justify-center px-5 py-16">
+    <div className="min-h-screen relative overflow-hidden bg-[#fbf7f9] flex items-center justify-center px-4 sm:px-5 py-10 sm:py-16">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-28 -right-24 w-[440px] h-[440px] rounded-full bg-[#f0e2e7]/70 blur-3xl" />
         <div className="absolute -bottom-32 -left-24 w-[400px] h-[400px] rounded-full bg-[#f7e9ee]/80 blur-3xl" />
@@ -62,30 +62,30 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="relative w-full max-w-md">
-        <div className="text-center mb-7">
-          <Link href="/" className="inline-flex flex-col items-center gap-3">
-            <span className="w-20 h-20 rounded-full bg-white shadow-[0_22px_45px_-22px_rgba(134,37,67,0.45)] border border-[#f3e8ed] flex items-center justify-center">
-              <Image src="/logo.png" alt="Logo ACUK" width={54} height={55} priority className="h-14 w-auto" />
+        <div className="text-center mb-6 sm:mb-7">
+          <Link href="/" className="inline-flex flex-col items-center gap-2.5 sm:gap-3">
+            <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white shadow-[0_22px_45px_-22px_rgba(134,37,67,0.45)] border border-[#f3e8ed] flex items-center justify-center">
+              <Image src="/logo.png" alt="Logo ACUK" width={54} height={55} priority className="h-11 sm:h-14 w-auto" />
             </span>
-            <span className="font-display text-4xl tracking-[0.18em] text-[#29272c] font-semibold">
+            <span className="font-display text-3xl sm:text-4xl tracking-[0.18em] text-[#29272c] font-semibold">
               ACUK<span className="text-[#862543]">.</span>
             </span>
           </Link>
-          <p className="mt-2.5 text-sm text-[#6a6368]">Masuk ke dashboard admin</p>
+          <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm text-[#6a6368]">Masuk ke dashboard admin</p>
         </div>
 
-        <div className="card !rounded-[40px] p-8 md:p-9">
-          <div className="w-12 h-12 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center mx-auto shadow-[0_10px_20px_-12px_rgba(134,37,67,0.45)]">
+        <div className="card !rounded-[32px] sm:!rounded-[40px] p-6 sm:p-8 md:p-9">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center mx-auto shadow-[0_10px_20px_-12px_rgba(134,37,67,0.45)]">
             <Lock size={20} />
           </div>
-          <h1 className="font-display text-2xl text-[#29272c] text-center mt-5">Admin Login</h1>
-          <p className="text-sm text-[#6a6368] text-center mt-2 leading-6">
+          <h1 className="font-display text-xl sm:text-2xl text-[#29272c] text-center mt-4 sm:mt-5">Admin Login</h1>
+          <p className="text-xs sm:text-sm text-[#6a6368] text-center mt-2 leading-6">
             {supabaseMode
               ? "Masuk menggunakan akun admin yang terdaftar di Supabase Auth."
               : "Gunakan password demo untuk preview. Nanti bisa dihubungkan ke Supabase Auth."}
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+          <form onSubmit={handleSubmit} className="mt-6 sm:mt-7 space-y-4 sm:space-y-5">
             {supabaseMode && (
               <div>
                 <label className="label">Email</label>

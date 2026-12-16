@@ -79,7 +79,7 @@ export default function AdminOrders() {
           const isOpen = expanded === o.id;
           return (
             <div key={o.id} className="card overflow-hidden">
-              <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="font-semibold text-[#29272c]">{o.order_code}</p>
@@ -93,8 +93,8 @@ export default function AdminOrders() {
                     <span className="text-xs text-[#6a6368] font-medium">{o.progress}%</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 text-sm">
-                  <div className="text-right">
+                <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 text-sm">
+                  <div className="sm:text-right">
                     <p className="font-medium text-[#29272c]">{formatRupiah(o.total)}</p>
                     <p className="text-xs text-[#8b8288]">Sisa {formatRupiah(Math.max(0, o.total - o.paid))}</p>
                   </div>
@@ -107,7 +107,7 @@ export default function AdminOrders() {
               </div>
 
               {isOpen && (
-                <div className="border-t border-[#eadfe4] p-5 bg-[#fefbfc] grid lg:grid-cols-2 gap-6">
+                <div className="border-t border-[#eadfe4] p-4 sm:p-5 bg-[#fefbfc] grid lg:grid-cols-2 gap-5 sm:gap-6">
                   <div>
                     <p className="text-sm font-semibold text-[#29272c] mb-3">Update Progres</p>
                     <div className="space-y-3">
@@ -162,13 +162,13 @@ export default function AdminOrders() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[32px] border border-[#e7dce1] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Pesanan" : "Tambah Pesanan"}</h3>
+        <div className="fixed inset-0 z-50 bg-[#29272c]/30 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onClick={() => setOpen(false)}>
+          <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#f1e4e9] shadow-2xl shadow-[#862543]/10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{editing ? "Edit Pesanan" : "Tambah Pesanan"}</h3>
               <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
-            <div className="p-6 grid sm:grid-cols-2 gap-5">
+            <div className="p-5 sm:p-6 grid sm:grid-cols-2 gap-4 sm:gap-5">
               <div><label className="label">Kode Order</label><input className="input" value={form.order_code} onChange={(e) => setForm({ ...form, order_code: e.target.value })} /></div>
               <div><label className="label">Tanggal</label><input type="date" className="input" value={form.created_at?.slice(0,10) || ""} onChange={(e) => setForm({ ...form, created_at: e.target.value })} /></div>
               <div>
@@ -193,7 +193,7 @@ export default function AdminOrders() {
               <div><label className="label">Estimasi Selesai</label><input type="date" className="input" value={form.estimated_done || ""} onChange={(e) => setForm({ ...form, estimated_done: e.target.value })} /></div>
               <div className="sm:col-span-2"><label className="label">Deskripsi Pesanan</label><textarea className="input min-h-[100px]" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
             </div>
-            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
+            <div className="px-5 py-4 sm:px-6 sm:py-5 border-t border-[#eadfe4] flex justify-end gap-2 sm:gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>

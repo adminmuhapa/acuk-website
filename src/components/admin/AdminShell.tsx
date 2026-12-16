@@ -93,7 +93,7 @@ export default function AdminShell({ children, title, action }: { children: Reac
       <div className="h-[84px] px-5 flex items-center gap-2 border-b border-[#f3e8ed]">
         <Link href="/" className="flex items-center gap-2.5 min-w-0">
           <Image src="/logo.png" alt="Logo ACUK" width={36} height={37} className="h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.16)]" />
-          <span className="font-display text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none whitespace-nowrap">
+          <span className="font-display text-[20px] sm:text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none whitespace-nowrap">
             ACUK<span className="text-[#862543]">.</span>
           </span>
         </Link>
@@ -154,10 +154,10 @@ export default function AdminShell({ children, title, action }: { children: Reac
               <Menu size={20} />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display text-2xl text-[#29272c] leading-none truncate">{title}</h1>
+              <h1 className="font-display text-lg sm:text-2xl text-[#29272c] leading-none truncate">{title}</h1>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">{action}</div>
+          <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">{action}</div>
         </div>
         <div className="admin-content">{children}</div>
       </div>

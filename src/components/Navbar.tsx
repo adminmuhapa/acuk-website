@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 pt-3 md:pt-4">
       <div className="container-shell">
-        <div className="h-[68px] md:h-[72px] rounded-full bg-white/85 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_16px_38px_-24px_rgba(134,37,67,0.4),0_2px_6px_rgba(41,39,44,0.03)] pl-4 pr-3 sm:pl-5 sm:pr-4 flex items-center justify-between gap-4">
+        <div className="h-[64px] md:h-[72px] rounded-full bg-white/85 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_16px_38px_-24px_rgba(134,37,67,0.4),0_2px_6px_rgba(41,39,44,0.03)] pl-4 pr-2.5 sm:pl-5 sm:pr-4 flex items-center justify-between gap-3 sm:gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="ACUK — Home">
             <Image
               src="/logo.png"
@@ -33,7 +33,7 @@ export default function Navbar() {
               priority
               className="h-9 w-auto drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
             />
-            <span className="font-display text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none">
+            <span className="font-display text-[20px] sm:text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none">
               ACUK<span className="text-[#862543]">.</span>
             </span>
           </Link>
@@ -84,7 +84,7 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <div className="xl:hidden mt-3 rounded-[32px] bg-white/95 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_26px_55px_-26px_rgba(134,37,67,0.4)] p-5">
+          <div className="xl:hidden mt-2.5 rounded-[28px] sm:rounded-[32px] bg-white/95 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_26px_55px_-26px_rgba(134,37,67,0.4)] p-4 sm:p-5 max-h-[calc(100dvh-110px)] overflow-y-auto">
             <nav className="flex flex-col gap-1.5">
               {links.map((l) => {
                 const active = pathname === l.href;

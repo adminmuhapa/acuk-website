@@ -26,19 +26,19 @@ export default function AdminDashboard() {
 
   return (
     <AdminShell title="Dashboard">
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
-            <div key={s.label} className="card p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-sm text-[#6a6368]">{s.label}</p>
-                  <p className="mt-2 text-2xl font-semibold text-[#29272c] font-display tracking-tight">{s.value}</p>
-                  <p className="mt-1 text-xs text-[#9a9298]">{s.note}</p>
+            <div key={s.label} className="card p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm text-[#6a6368]">{s.label}</p>
+                  <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-semibold text-[#29272c] font-display tracking-tight break-words">{s.value}</p>
+                  <p className="mt-1 text-[11px] sm:text-xs text-[#9a9298]">{s.note}</p>
                 </div>
-                <div className={`w-11 h-11 rounded-full flex items-center justify-center ${s.color}`}>
-                  <Icon size={20} />
+                <div className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full flex items-center justify-center ${s.color}`}>
+                  <Icon size={19} />
                 </div>
               </div>
             </div>
@@ -46,9 +46,9 @@ export default function AdminDashboard() {
         })}
       </div>
 
-      <div className="grid xl:grid-cols-3 gap-6 mt-6">
+      <div className="grid xl:grid-cols-3 gap-5 sm:gap-6 mt-5 sm:mt-6">
         <div className="card xl:col-span-2">
-          <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between gap-4">
+          <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex items-center justify-between gap-4">
             <div>
               <h2 className="font-display text-xl text-[#29272c]">Pesanan Terbaru</h2>
               <p className="text-sm text-[#8b8288] mt-1">Pantau pesanan yang masuk</p>
@@ -90,7 +90,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="card p-6">
+        <div className="card p-5 sm:p-6">
           <h2 className="font-display text-xl text-[#29272c]">Ringkasan</h2>
           <p className="text-sm text-[#8b8288] mt-1">Snapshot bisnis ACUK</p>
 
@@ -113,7 +113,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-[#fbf7f9] rounded-2xl border border-[#eadfe4]">
+          <div className="mt-6 p-4 bg-[#fbf7f9] rounded-[22px] border border-[#eadfe4]">
             <p className="text-sm font-medium text-[#29272c] flex items-center gap-2"><Package size={16} className="text-[#b07a8c]" /> Tips</p>
             <p className="text-xs text-[#6a6368] mt-2 leading-6">
               Gunakan menu <b>Orders</b> untuk update progres, lalu customer bisa melacak pesanan lewat halaman <b>/track</b>.

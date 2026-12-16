@@ -9,7 +9,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat WhatsApp"
-      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#862543] text-white flex items-center justify-center shadow-lg shadow-[#862543]/25 hover:scale-105 hover:bg-[#6b1d35] transition-all"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#862543] text-white flex items-center justify-center shadow-lg shadow-[#862543]/30 hover:scale-105 hover:bg-[#6b1d35] transition-all"
     >
       <MessageCircle size={24} />
     </a>

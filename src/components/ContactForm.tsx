@@ -15,10 +15,10 @@ export default function ContactForm({ wa }: { wa: string }) {
   }
 
   return (
-    <div className="card p-7 md:p-9">
-      <h2 className="font-display text-3xl text-[#29272c]">Kirim Pesan</h2>
+    <div className="card p-5 sm:p-7 md:p-9">
+      <h2 className="font-display text-2xl sm:text-3xl text-[#29272c]">Kirim Pesan</h2>
       <p className="mt-2 text-sm text-[#6a6368]">Form ini akan langsung meneruskan pesanmu ke WhatsApp ACUK.</p>
-      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 sm:mt-7 space-y-4 sm:space-y-5">
         <div>
           <label className="label">Nama</label>
           <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama kamu" required />

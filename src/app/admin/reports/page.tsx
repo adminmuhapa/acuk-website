@@ -48,19 +48,19 @@ export default function AdminReports() {
 
   return (
     <AdminShell title="Laporan & Pemasukan">
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
-            <div key={s.label} className="card p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-sm text-[#6a6368]">{s.label}</p>
-                  <p className="mt-2 text-2xl font-semibold text-[#29272c] font-display">{s.value}</p>
-                  <p className="mt-1 text-xs text-[#8b8288]">{s.note}</p>
+            <div key={s.label} className="card p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm text-[#6a6368]">{s.label}</p>
+                  <p className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-semibold text-[#29272c] font-display break-words">{s.value}</p>
+                  <p className="mt-1 text-[11px] sm:text-xs text-[#8b8288]">{s.note}</p>
                 </div>
-                <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">
-                  <Icon size={20} />
+                <div className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">
+                  <Icon size={19} />
                 </div>
               </div>
             </div>
@@ -68,8 +68,8 @@ export default function AdminReports() {
         })}
       </div>
 
-      <div className="grid xl:grid-cols-2 gap-6 mt-6">
-        <div className="card p-6">
+      <div className="grid xl:grid-cols-2 gap-5 sm:gap-6 mt-5 sm:mt-6">
+        <div className="card p-5 sm:p-6">
           <h2 className="font-display text-xl text-[#29272c]">Pemasukan per Bulan</h2>
           <p className="text-sm text-[#8b8288] mt-1">Berdasarkan data kwitansi</p>
           <div className="mt-6 space-y-4">
@@ -90,7 +90,7 @@ export default function AdminReports() {
         </div>
 
         <div className="card">
-          <div className="px-6 py-5 border-b border-[#eadfe4]">
+          <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4]">
             <h2 className="font-display text-xl text-[#29272c]">Rekap Bulanan</h2>
             <p className="text-sm text-[#8b8288] mt-1">Ringkasan transaksi per bulan</p>
           </div>

@@ -43,28 +43,28 @@ export default function TrackPage() {
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell max-w-3xl">
           <p className="eyebrow">Lacak Pesanan</p>
-          <h1 className="font-display text-5xl md:text-6xl leading-tight mt-4 text-[#29272c]">
+          <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c]">
             Cek progres <span className="italic text-[#862543]">pesananmu.</span>
           </h1>
-          <p className="mt-5 text-[#6a6368] leading-7 max-w-xl">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] leading-7 max-w-xl">
             Masukkan kode pesanan (contoh: <span className="font-medium text-[#29272c]">ACK-2026-001</span>) untuk melihat status pengerjaan.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 flex flex-col sm:flex-row gap-3">
+          <form onSubmit={handleSubmit} className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9a9298]" />
               <input
-                className="input !pl-11 !py-4"
+                className="input !pl-11 !py-3.5 sm:!py-4"
                 placeholder="Masukkan Order ID, mis. ACK-2026-001"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
               />
             </div>
-            <button type="submit" disabled={loading} className="btn-primary justify-center !py-4">
+            <button type="submit" disabled={loading} className="btn-primary justify-center !py-3.5 sm:!py-4">
               {loading ? <Loader2 size={16} className="animate-spin" /> : null} {loading ? "Mencari..." : "Lacak"}
             </button>
           </form>
-          <p className="mt-3 text-xs text-[#8b8288]">Coba demo: ACK-2026-001, ACK-2026-002, ACK-2026-003</p>
+          <p className="mt-3 text-[11px] sm:text-xs text-[#8b8288]">Coba demo: ACK-2026-001, ACK-2026-002, ACK-2026-003</p>
         </div>
       </section>
 
@@ -85,39 +85,39 @@ export default function TrackPage() {
           )}
 
           {order && !loading && (
-            <div className="space-y-8">
-              <div className="card p-7 md:p-8">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-                  <div>
+            <div className="space-y-5 sm:space-y-8">
+              <div className="card p-5 sm:p-7 md:p-8">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 sm:gap-6">
+                  <div className="min-w-0">
                     <p className="eyebrow">Detail Pesanan</p>
-                    <h2 className="font-display text-3xl mt-3 text-[#29272c]">{order.order_code}</h2>
-                    <p className="mt-2 text-[#6a6368]">{order.service} — {order.customer_name}</p>
+                    <h2 className="font-display text-2xl sm:text-3xl mt-2.5 sm:mt-3 text-[#29272c] break-words">{order.order_code}</h2>
+                    <p className="mt-1.5 sm:mt-2 text-sm sm:text-base text-[#6a6368]">{order.service} — {order.customer_name}</p>
                   </div>
                   <span className={`badge ${order.progress === 100 ? "badge-green" : "badge-pink"} self-start`}>
                     {order.status}
                   </span>
                 </div>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
-                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Tanggal Pesan</p>
-                    <p className="mt-2 font-medium text-[#29272c]">{formatDate(order.created_at)}</p>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6 sm:mt-8">
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Tanggal Pesan</p>
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c]">{formatDate(order.created_at)}</p>
                   </div>
-                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Estimasi Selesai</p>
-                    <p className="mt-2 font-medium text-[#29272c]">{order.estimated_done ? formatDate(order.estimated_done) : "-"}</p>
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Estimasi Selesai</p>
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c]">{order.estimated_done ? formatDate(order.estimated_done) : "-"}</p>
                   </div>
-                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Total</p>
-                    <p className="mt-2 font-medium text-[#29272c]">{formatRupiah(order.total)}</p>
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Total</p>
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c] break-words">{formatRupiah(order.total)}</p>
                   </div>
-                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[24px] p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-xs uppercase tracking-[0.1em] text-[#8b8288]">Sisa Pembayaran</p>
-                    <p className="mt-2 font-medium text-[#29272c]">{formatRupiah(Math.max(0, order.total - order.paid))}</p>
+                  <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Sisa Pembayaran</p>
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c] break-words">{formatRupiah(Math.max(0, order.total - order.paid))}</p>
                   </div>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-6 sm:mt-8">
                   <div className="flex items-center justify-between gap-4 mb-3">
                     <p className="text-sm font-semibold text-[#29272c] flex items-center gap-2"><Package size={16} className="text-[#b07a8c]" /> Progres pengerjaan</p>
                     <p className="text-sm font-semibold text-[#862543]">{order.progress}%</p>
@@ -127,15 +127,15 @@ export default function TrackPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 p-4 bg-[#fdfafb] border border-[#f1e4e9] rounded-[24px] text-sm text-[#6a6368]">
+                <div className="mt-5 sm:mt-6 p-3.5 sm:p-4 bg-[#fdfafb] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] text-xs sm:text-sm text-[#6a6368]">
                   <span className="font-semibold text-[#29272c]">Catatan pesanan:</span> {order.description}
                 </div>
               </div>
 
-              <div className="grid lg:grid-cols-2 gap-8">
-                <div className="card p-7">
-                  <h3 className="font-display text-2xl text-[#29272c]">Tahapan</h3>
-                  <div className="mt-6 space-y-0">
+              <div className="grid lg:grid-cols-2 gap-5 sm:gap-8">
+                <div className="card p-5 sm:p-7">
+                  <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">Tahapan</h3>
+                  <div className="mt-5 sm:mt-6 space-y-0">
                     {ORDER_STATUSES.map((s, idx) => {
                       const done = idx <= currentIndex;
                       const current = idx === currentIndex;
@@ -156,9 +156,9 @@ export default function TrackPage() {
                   </div>
                 </div>
 
-                <div className="card p-7">
-                  <h3 className="font-display text-2xl text-[#29272c]">Riwayat Update</h3>
-                  <div className="mt-6 space-y-5">
+                <div className="card p-5 sm:p-7">
+                  <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">Riwayat Update</h3>
+                  <div className="mt-5 sm:mt-6 space-y-4 sm:space-y-5">
                     {timeline.length === 0 && <p className="text-sm text-[#8b8288]">Belum ada riwayat.</p>}
                     {timeline.map((t) => (
                       <div key={t.id} className="flex gap-4">
