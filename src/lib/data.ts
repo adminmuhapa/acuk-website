@@ -15,7 +15,7 @@ export const defaultSettings: SiteSettings = {
   brand: "ACUK",
   tagline: "Show Your Personality Your Fashion Choice",
   whatsapp: "6289655375984",
-  email: "hello@acuk.id",
+  email: "acukcolection@gmail.com",
   instagram: "@acuk.studio",
   address: "Indonesia",
   about_short:

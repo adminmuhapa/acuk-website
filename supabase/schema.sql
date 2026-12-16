@@ -273,7 +273,7 @@ grant execute on function public.track_order(text) to anon, authenticated;
 -- SEED DATA (demo awal, tidak menimpa data yang sudah ada)
 -- =========================
 insert into public.site_settings (id, brand, tagline, whatsapp, email, instagram, address, about_short, about_story)
-values ('default', 'ACUK', 'Show Your Personality Your Fashion Choice', '6289655375984', 'hello@acuk.id', '@acuk.studio', 'Indonesia',
+values ('default', 'ACUK', 'Show Your Personality Your Fashion Choice', '6289655375984', 'acukcolection@gmail.com', '@acuk.studio', 'Indonesia',
 'ACUK adalah fashion designer yang menghadirkan busana custom dengan sentuhan elegan, berkarakter, dan mewah untuk setiap momen berharga Anda.',
 'Berawal dari kecintaan pada detail dan keindahan kain, ACUK hadir untuk mewujudkan busana yang bukan hanya indah dipandang, tetapi juga mencerminkan karakter pemakainya.
 
