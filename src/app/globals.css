@@ -327,7 +327,7 @@ tr:hover td { background: #fef8fa; }
 }
 
 @media print {
-  .no-print { display: none !important; }
+  .no-print, .theme-toggle { display: none !important; }
   body { background: #fff; }
   .print-area { box-shadow: none !important; border: none !important; margin: 0 !important; border-radius: 0 !important; }
 }
