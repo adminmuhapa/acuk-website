@@ -7,6 +7,8 @@ import {
   LayoutDashboard, Images, FolderHeart, Sparkles, Scissors, Users, ShoppingBag,
   FileText, ReceiptText, BarChart3, Settings, LogOut, Menu, X, Shirt, Eye
 } from "lucide-react";
+import { hasSupabase, createClient } from "@/lib/supabase/client";
+import { hydrateFromSupabase } from "@/lib/admin-store";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -29,14 +31,51 @@ export default function AdminShell({ children, title, action }: { children: Reac
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const ok = typeof window !== "undefined" && localStorage.getItem("acuk_admin_auth") === "1";
-    if (!ok) router.replace("/admin/login");
-    else setReady(true);
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+
+    async function check() {
+      if (hasSupabase()) {
+        try {
+          const sb = createClient();
+          const { data } = await sb.auth.getSession();
+          if (!data.session) {
+            if (active) router.replace("/admin/login");
+            return;
+          }
+          await hydrateFromSupabase();
+          if (active) setReady(true);
+          const { data: sub } = sb.auth.onAuthStateChange((_event, session) => {
+            if (!session) router.replace("/admin/login");
+          });
+          unsubscribe = () => sub.subscription.unsubscribe();
+        } catch {
+          if (active) router.replace("/admin/login");
+        }
+      } else {
+        const ok = typeof window !== "undefined" && localStorage.getItem("acuk_admin_auth") === "1";
+        if (!ok) router.replace("/admin/login");
+        else setReady(true);
+      }
+    }
+
+    void check();
+    return () => {
+      active = false;
+      if (unsubscribe) unsubscribe();
+    };
   }, [router]);
 
-  function logout() {
+  async function logout() {
     localStorage.removeItem("acuk_admin_auth");
+    if (hasSupabase()) {
+      try {
+        const sb = createClient();
+        await sb.auth.signOut();
+      } catch { /* ignore */ }
+    }
     router.push("/admin/login");
+    router.refresh();
   }
 
   if (!ready) {

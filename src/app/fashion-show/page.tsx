@@ -1,7 +1,7 @@
 ﻿import Image from "next/image";
 import { MapPin, Calendar } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
-import { fashionShows } from "@/lib/data";
+import { getFashionShows } from "@/lib/content";
 import { formatDate } from "@/lib/data";
 import type { Metadata } from "next";
 
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   description: "Dokumentasi fashion show dan kompetisi yang pernah diikuti ACUK.",
 };
 
-export default function FashionShowPage() {
+export default async function FashionShowPage() {
+  const fashionShows = await getFashionShows();
   return (
     <PublicShell>
       <section className="section-pad bg-[#f5f1f8]">

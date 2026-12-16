@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Scissors, Sparkles, Heart, Ruler, MessageCircle, Flower2, MapPin, Clock } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
 import SectionHeading from "@/components/SectionHeading";
-import { portfolioItems, services, fashionShows, defaultSettings } from "@/lib/data";
+import { getPortfolio, getServices, getFashionShows, getSettings } from "@/lib/content";
 
 const iconMap: Record<string, React.ReactNode> = {
   sparkles: <Sparkles size={22} />,
@@ -14,10 +14,16 @@ const iconMap: Record<string, React.ReactNode> = {
   message: <MessageCircle size={22} />,
 };
 
-export default function Home() {
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || defaultSettings.whatsapp;
+export default async function Home() {
+  const [portfolioItems, services, fashionShows, settings] = await Promise.all([
+    getPortfolio(),
+    getServices(),
+    getFashionShows(),
+    getSettings(),
+  ]);
+  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
   const waHref = `https://wa.me/${wa}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi/pesan busana custom.")}`;
-  const featured = portfolioItems.filter((p) => p.featured).slice(0, 3);
+  const featured = (portfolioItems.filter((p) => p.featured).length ? portfolioItems.filter((p) => p.featured) : portfolioItems).slice(0, 3);
   const show = fashionShows[0];
 
   return (
@@ -106,7 +112,7 @@ export default function Home() {
               Lebih dari sekadar busana, ini tentang <span className="italic text-[#6d4f82]">karaktermu.</span>
             </h2>
             <p className="mt-6 text-base leading-8 text-[#6e6475]">
-              {defaultSettings.about_short}
+              {settings.about_short}
             </p>
             <p className="mt-4 text-base leading-8 text-[#6e6475]">
               Setiap karya dibuat melalui proses yang personal — dari konsultasi, pemilihan bahan, hingga
@@ -181,34 +187,38 @@ export default function Home() {
       </section>
 
       {/* FASHION SHOW HIGHLIGHT */}
-      <section className="section-pad bg-[#f5f1f8]">
-        <div className="container-shell grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative aspect-[5/4] rounded-[4px] overflow-hidden bg-[#e6dcef]">
-            <Image
-              src={show.image_url}
-              alt={show.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
-          <div>
-            <p className="eyebrow">Fashion Show & Kompetisi</p>
-            <h2 className="font-display text-4xl md:text-5xl leading-tight mt-4 text-[#2b2433]">
-              Karya yang pernah tampil di panggung.
-            </h2>
-            <p className="mt-6 text-[#6d4f82] font-semibold">{show.title}</p>
-            <p className="mt-2 text-base leading-8 text-[#6e6475]">{show.description}</p>
-            <div className="mt-6 flex flex-col gap-3 text-sm text-[#6e6475]">
-              <span className="flex items-center gap-3"><MapPin size={16} className="text-[#9a86ab]" /> {show.event} — {show.location}</span>
-              <span className="flex items-center gap-3"><Clock size={16} className="text-[#9a86ab]" /> {new Date(show.date).toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span>
+      {show && (
+        <section className="section-pad bg-[#f5f1f8]">
+          <div className="container-shell grid lg:grid-cols-2 gap-12 items-center">
+            <div className="relative aspect-[5/4] rounded-[4px] overflow-hidden bg-[#e6dcef]">
+              <Image
+                src={show.image_url}
+                alt={show.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
             </div>
-            <Link href="/fashion-show" className="btn-outline mt-9">
-              Lihat dokumentasi <ArrowRight size={16} />
-            </Link>
+            <div>
+              <p className="eyebrow">Fashion Show & Kompetisi</p>
+              <h2 className="font-display text-4xl md:text-5xl leading-tight mt-4 text-[#2b2433]">
+                Karya yang pernah tampil di panggung.
+              </h2>
+              <p className="mt-6 text-[#6d4f82] font-semibold">{show.title}</p>
+              <p className="mt-2 text-base leading-8 text-[#6e6475]">{show.description}</p>
+              <div className="mt-6 flex flex-col gap-3 text-sm text-[#6e6475]">
+                <span className="flex items-center gap-3"><MapPin size={16} className="text-[#9a86ab]" /> {show.event} — {show.location}</span>
+                {show.date && (
+                  <span className="flex items-center gap-3"><Clock size={16} className="text-[#9a86ab]" /> {new Date(show.date).toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span>
+                )}
+              </div>
+              <Link href="/fashion-show" className="btn-outline mt-9">
+                Lihat dokumentasi <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="relative py-24 bg-[#2b2433] overflow-hidden">

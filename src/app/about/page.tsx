@@ -3,15 +3,16 @@ import Link from "next/link";
 import { ArrowRight, Heart, Sparkles, Ruler } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
 import SectionHeading from "@/components/SectionHeading";
-import { defaultSettings } from "@/lib/data";
+import { getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Kenali ACUK, fashion designer yang menghadirkan busana custom elegan dan feminin.",
+  description: "Kenali ACUK, fashion designer yang menghadirkan busana custom elegan dan berkarakter.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const settings = await getSettings();
   return (
     <PublicShell>
       <section className="section-pad bg-[#f5f1f8]">
@@ -22,7 +23,7 @@ export default function AboutPage() {
               Dibuat dengan hati, <span className="italic text-[#6d4f82]">untukmu.</span>
             </h1>
             <p className="mt-7 text-base leading-8 text-[#6e6475] max-w-xl">
-              {defaultSettings.about_short}
+              {settings.about_short}
             </p>
           </div>
           <div className="relative aspect-[4/5] rounded-t-[200px] rounded-b-[4px] overflow-hidden border border-[#e7e1ec]">
@@ -55,7 +56,7 @@ export default function AboutPage() {
               Setiap jahitan punya cerita.
             </h2>
             <div className="mt-7 space-y-5 text-base leading-8 text-[#6e6475]">
-              {defaultSettings.about_story.split("\n\n").map((p, i) => (
+              {settings.about_story.split("\n\n").map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>

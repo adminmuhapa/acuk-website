@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
-import { galleryItems } from "@/lib/data";
+import { getGallery } from "@/lib/content";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   description: "Galeri foto karya, proses, dan detail busana ACUK.",
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const galleryItems = await getGallery();
   return (
     <PublicShell>
       <section className="section-pad bg-[#f5f1f8]">

@@ -1,9 +1,13 @@
-"use client";
-
-import { useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
-import { defaultSettings } from "@/lib/data";
+import ContactForm from "@/components/ContactForm";
+import { getSettings } from "@/lib/content";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Hubungi ACUK untuk konsultasi busana custom, pemesanan, dan pertanyaan lainnya.",
+};
 
 function InstagramIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
   return (
@@ -15,19 +19,9 @@ function InstagramIcon({ size = 18, className = "" }: { size?: number; className
   );
 }
 
-export default function ContactPage() {
-  const s = defaultSettings;
+export default async function ContactPage() {
+  const s = await getSettings();
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || s.whatsapp;
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const text = `Halo ACUK, saya ${name || "-"} (${phone || "-"}).\n\n${message || "Saya ingin konsultasi pesanan."}`;
-    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank");
-  }
-
   return (
     <PublicShell>
       <section className="section-pad bg-[#f5f1f8]">
@@ -65,7 +59,7 @@ export default function ContactPage() {
                   <p className="text-sm text-[#6e6475] group-hover:text-[#6d4f82]">{s.email}</p>
                 </div>
               </a>
-              <a href={`https://instagram.com/${s.instagram.replace("@","")}`} target="_blank" rel="noreferrer" className="flex items-start gap-4 group">
+              <a href={`https://instagram.com/${s.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="flex items-start gap-4 group">
                 <div className="w-11 h-11 rounded-full bg-[#f1ecf6] text-[#6d4f82] flex items-center justify-center shrink-0"><InstagramIcon size={18} /></div>
                 <div>
                   <p className="text-sm font-semibold text-[#2b2433]">Instagram</p>
@@ -87,27 +81,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="card p-7 md:p-9">
-            <h2 className="font-display text-3xl text-[#2b2433]">Kirim Pesan</h2>
-            <p className="mt-2 text-sm text-[#6e6475]">Form ini akan langsung meneruskan pesanmu ke WhatsApp ACUK.</p>
-            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-              <div>
-                <label className="label">Nama</label>
-                <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama kamu" required />
-              </div>
-              <div>
-                <label className="label">No. WhatsApp / HP</label>
-                <input className="input" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="08xxxxxxxxxx" />
-              </div>
-              <div>
-                <label className="label">Pesan / Kebutuhan</label>
-                <textarea className="input min-h-[140px] resize-y" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Ceritakan busana yang kamu inginkan..." required />
-              </div>
-              <button type="submit" className="btn-primary w-full justify-center">
-                Kirim via WhatsApp <Send size={15} />
-              </button>
-            </form>
-          </div>
+          <ContactForm wa={wa} />
         </div>
       </section>
     </PublicShell>

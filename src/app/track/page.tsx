@@ -1,27 +1,39 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { Search, Package, Clock, CheckCircle2, Circle } from "lucide-react";
+import { Search, Package, Clock, CheckCircle2, Circle, Loader2 } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
-import { orders, orderProgress, formatDate, formatDateShort, formatRupiah } from "@/lib/data";
-import { ORDER_STATUSES } from "@/lib/types";
+import { formatDate, formatDateShort, formatRupiah } from "@/lib/data";
+import { ORDER_STATUSES, type Order, type OrderProgress } from "@/lib/types";
+import { lookupOrder } from "@/lib/track";
 
 export default function TrackPage() {
   const [code, setCode] = useState("");
-  const [queried, setQueried] = useState("");
+  const [order, setOrder] = useState<Order | null>(null);
+  const [timeline, setTimeline] = useState<OrderProgress[]>([]);
   const [notFound, setNotFound] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false);
 
-  const order = orders.find((o) => o.order_code.toLowerCase() === queried.toLowerCase());
-  const timeline = orderProgress
-    .filter((p) => p.order_code.toLowerCase() === queried.toLowerCase())
-    .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
-
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const q = code.trim();
-    setQueried(q);
-    const found = orders.find((o) => o.order_code.toLowerCase() === q.toLowerCase());
-    setNotFound(!!q && !found);
+    if (!q) return;
+    setLoading(true);
+    setNotFound(false);
+    setOrder(null);
+    setTimeline([]);
+    setSearched(true);
+    const result = await lookupOrder(q);
+    if (result) {
+      setOrder(result.order);
+      setTimeline(
+        [...result.progress].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+      );
+    } else {
+      setNotFound(true);
+    }
+    setLoading(false);
   }
 
   const currentIndex = order ? ORDER_STATUSES.indexOf(order.status) : -1;
@@ -48,7 +60,9 @@ export default function TrackPage() {
                 onChange={(e) => setCode(e.target.value)}
               />
             </div>
-            <button type="submit" className="btn-primary justify-center !py-4">Lacak</button>
+            <button type="submit" disabled={loading} className="btn-primary justify-center !py-4">
+              {loading ? <Loader2 size={16} className="animate-spin" /> : null} {loading ? "Mencari..." : "Lacak"}
+            </button>
           </form>
           <p className="mt-3 text-xs text-[#8a8291]">Coba demo: ACK-2026-001, ACK-2026-002, ACK-2026-003</p>
         </div>
@@ -56,21 +70,28 @@ export default function TrackPage() {
 
       <section className="section-pad bg-white min-h-[320px]">
         <div className="container-shell max-w-4xl">
-          {notFound && (
+          {loading && (
+            <div className="text-center py-10 text-[#8a8291]">
+              <Loader2 size={36} className="mx-auto text-[#b79ac8] mb-4 animate-spin" />
+              <p>Mencari data pesanan...</p>
+            </div>
+          )}
+
+          {notFound && !loading && (
             <div className="card p-8 text-center">
               <p className="font-display text-2xl text-[#2b2433]">Pesanan tidak ditemukan</p>
               <p className="mt-2 text-[#6e6475]">Pastikan kode pesanan benar. Jika butuh bantuan, hubungi ACUK via WhatsApp.</p>
             </div>
           )}
 
-          {order && (
+          {order && !loading && (
             <div className="space-y-8">
               <div className="card p-7 md:p-8">
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
                   <div>
                     <p className="eyebrow">Detail Pesanan</p>
                     <h2 className="font-display text-3xl mt-3 text-[#2b2433]">{order.order_code}</h2>
-                    <p className="mt-2 text-[#6e6475]">{order.service} â€” {order.customer_name}</p>
+                    <p className="mt-2 text-[#6e6475]">{order.service} — {order.customer_name}</p>
                   </div>
                   <span className={`badge ${order.progress === 100 ? "badge-green" : "badge-pink"} self-start`}>
                     {order.status}
@@ -157,7 +178,7 @@ export default function TrackPage() {
             </div>
           )}
 
-          {!order && !notFound && (
+          {!order && !notFound && !loading && !searched && (
             <div className="text-center py-10 text-[#8a8291]">
               <Package size={40} className="mx-auto text-[#d8d0df] mb-4" />
               <p>Masukkan kode pesanan untuk melihat progres.</p>
@@ -168,4 +189,3 @@ export default function TrackPage() {
     </PublicShell>
   );
 }
-

@@ -1,7 +1,7 @@
 ﻿import { ArrowRight, Scissors, Sparkles, Heart, Ruler, MessageCircle, Flower2, CheckCircle2 } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
 import SectionHeading from "@/components/SectionHeading";
-import { services, defaultSettings } from "@/lib/data";
+import { getServices, getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -18,8 +18,9 @@ const iconMap: Record<string, React.ReactNode> = {
   message: <MessageCircle size={24} />,
 };
 
-export default function ServicesPage() {
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || defaultSettings.whatsapp;
+export default async function ServicesPage() {
+  const [services, settings] = await Promise.all([getServices(), getSettings()]);
+  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
   const waHref = `https://wa.me/${wa}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi layanan.")}`;
 
   return (
@@ -31,7 +32,7 @@ export default function ServicesPage() {
             Layanan yang dibuat <span className="italic text-[#6d4f82]">untukmu.</span>
           </h1>
           <p className="mt-6 text-base leading-8 text-[#6e6475] max-w-2xl">
-            Apapun kebutuhan busanamu â€” dari desain custom, jahit, kebaya, hingga gaun spesial â€”
+            Apapun kebutuhan busanamu — dari desain custom, jahit, kebaya, hingga gaun spesial —
             ACUK siap membantu mewujudkannya dengan hasil yang rapi dan elegan.
           </p>
         </div>
