@@ -29,16 +29,16 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
     <header className="sticky top-0 z-40 pt-3 md:pt-4">
       <div className="container-shell">
         <div className="h-[64px] md:h-[72px] rounded-full bg-white/85 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_16px_38px_-24px_rgba(134,37,67,0.4),0_2px_6px_rgba(41,39,44,0.03)] pl-4 pr-2.5 sm:pl-5 sm:pr-4 flex items-center justify-between gap-3 sm:gap-4">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0" aria-label={`${brand} — Home`}>
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0" aria-label={`${brand} — Home`}>
             <Image
               src="/logo.png"
               alt={`Logo ${brand}`}
               width={40}
               height={41}
               priority
-              className="h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
+              className="h-8 sm:h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
             />
-            <span className="font-display text-[17px] sm:text-[20px] xl:text-[22px] tracking-[0.08em] sm:tracking-[0.14em] text-[#29272c] font-semibold leading-none truncate max-w-[140px] sm:max-w-[240px] xl:max-w-none">
+            <span className="font-display text-[14px] min-[380px]:text-[15px] sm:text-[20px] xl:text-[22px] tracking-[0.02em] sm:tracking-[0.14em] text-[#29272c] font-semibold leading-none truncate max-w-[155px] sm:max-w-[260px] xl:max-w-none">
               {brand}<span className="text-[#862543]">.</span>
             </span>
           </Link>
@@ -80,7 +80,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
             </a>
           </div>
 
-          <div className="xl:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-1.5 sm:gap-2">
             <ThemeToggle className="theme-toggle-compact" />
             <button
               className="w-11 h-11 rounded-full flex items-center justify-center text-[#29272c] bg-[#fbf3f6] hover:bg-[#f7e9ee] transition-colors"
