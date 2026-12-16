@@ -16,7 +16,7 @@ export const defaultSettings: SiteSettings = {
   tagline: "Show Your Personality Your Fashion Choice",
   whatsapp: "6289655375984",
   email: "acukcolection@gmail.com",
-  instagram: "@acuk.studio",
+  instagram: "@acukcollection",
   address: "Indonesia",
   about_short:
     "ACUK adalah fashion designer yang menghadirkan busana custom dengan sentuhan elegan, berkarakter, dan mewah untuk setiap momen berharga Anda.",
