@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Plus, Pencil, Trash2, X } from "lucide-react";
 import AdminShell from "@/components/admin/AdminShell";
+import ImageUpload from "@/components/admin/ImageUpload";
 import { useStore, setStore, uid } from "@/lib/admin-store";
 import type { GalleryItem } from "@/lib/types";
 
@@ -30,35 +30,38 @@ export default function AdminGallery() {
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {items.map((item) => (
           <div key={item.id} className="card overflow-hidden group">
-            <div className="relative aspect-[4/5] bg-[#f1ecf5]">
-              {item.image_url && <Image src={item.image_url} alt={item.title} fill className="object-cover" sizes="(max-width: 768px) 50vw, 25vw" />}
+            <div className="relative aspect-[4/5] bg-[#f7eaef]">
+              {item.image_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={item.image_url} alt={item.title} className="absolute inset-0 w-full h-full object-cover" />
+              )}
             </div>
             <div className="p-4">
-              <p className="text-[10px] tracking-[0.16em] uppercase text-[#6d4f82] font-semibold">{item.category}</p>
-              <p className="font-medium text-[#2b2433] mt-1">{item.title}</p>
+              <p className="text-[10px] tracking-[0.16em] uppercase text-[#862543] font-semibold">{item.category}</p>
+              <p className="font-medium text-[#29272c] mt-1">{item.title}</p>
               <div className="flex gap-2 mt-4">
-                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded border border-[#e7e1ec] hover:border-[#cfc2da] text-[#6e6475] inline-flex items-center gap-1"><Pencil size={13} /> Edit</button>
-                <button onClick={() => remove(item.id)} className="text-xs px-3 py-1.5 rounded border border-[#e7e1ec] hover:border-[#e0d4ea] text-[#7a6288] inline-flex items-center gap-1"><Trash2 size={13} /> Hapus</button>
+                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded border border-[#e7dce1] hover:border-[#d9bcc6] text-[#6a6368] inline-flex items-center gap-1"><Pencil size={13} /> Edit</button>
+                <button onClick={() => remove(item.id)} className="text-xs px-3 py-1.5 rounded border border-[#e7dce1] hover:border-[#ecd4dd] text-[#9b5165] inline-flex items-center gap-1"><Trash2 size={13} /> Hapus</button>
               </div>
             </div>
           </div>
         ))}
       </div>
-      {items.length === 0 && <div className="card p-10 text-center text-[#8a8291]">Belum ada foto.</div>}
+      {items.length === 0 && <div className="card p-10 text-center text-[#8b8288]">Belum ada foto.</div>}
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#2b2433]">{editing ? "Edit Foto" : "Tambah Foto"}</h3>
-              <button onClick={() => setOpen(false)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Foto" : "Tambah Foto"}</h3>
+              <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-4">
               <div><label className="label">Judul</label><input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
               <div><label className="label">Kategori</label><input className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Behind the Scene / Collection / Detail" /></div>
-              <div><label className="label">URL Gambar</label><input className="input" value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} placeholder="https://..." /></div>
+              <ImageUpload value={form.image_url} onChange={(url) => setForm({ ...form, image_url: url })} label="Foto Galeri" />
             </div>
-            <div className="px-6 py-5 border-t border-[#ece7f0] flex justify-end gap-3">
+            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>

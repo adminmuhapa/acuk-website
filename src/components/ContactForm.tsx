@@ -16,8 +16,8 @@ export default function ContactForm({ wa }: { wa: string }) {
 
   return (
     <div className="card p-7 md:p-9">
-      <h2 className="font-display text-3xl text-[#2b2433]">Kirim Pesan</h2>
-      <p className="mt-2 text-sm text-[#6e6475]">Form ini akan langsung meneruskan pesanmu ke WhatsApp ACUK.</p>
+      <h2 className="font-display text-3xl text-[#29272c]">Kirim Pesan</h2>
+      <p className="mt-2 text-sm text-[#6a6368]">Form ini akan langsung meneruskan pesanmu ke WhatsApp ACUK.</p>
       <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
           <label className="label">Nama</label>

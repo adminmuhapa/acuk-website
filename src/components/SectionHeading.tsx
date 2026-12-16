@@ -1,4 +1,4 @@
-﻿export default function SectionHeading({
+export default function SectionHeading({
   eyebrow,
   title,
   desc,
@@ -13,11 +13,11 @@
 }) {
   return (
     <div className={align === "center" ? "text-center max-w-2xl mx-auto" : "max-w-2xl"}>
-      <p className={`eyebrow ${light ? "!text-[#e6dcef]" : ""}`}>{eyebrow}</p>
-      <h2 className={`font-display text-4xl md:text-5xl leading-tight mt-4 ${light ? "text-white" : "text-[#2b2433]"}`}>
+      <p className={`eyebrow ${light ? "!text-[#f0e2e7]" : ""}`}>{eyebrow}</p>
+      <h2 className={`font-display text-4xl md:text-5xl leading-tight mt-4 ${light ? "text-white" : "text-[#29272c]"}`}>
         {title}
       </h2>
-      {desc && <p className={`mt-5 text-base leading-8 ${light ? "text-[#e7e1ec]" : "text-[#6e6475]"}`}>{desc}</p>}
+      {desc && <p className={`mt-5 text-base leading-8 ${light ? "text-[#e7dce1]" : "text-[#6a6368]"}`}>{desc}</p>}
     </div>
   );
 }

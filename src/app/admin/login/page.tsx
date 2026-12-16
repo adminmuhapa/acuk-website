@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -53,21 +53,21 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f6fa] flex items-center justify-center px-6 py-16">
+    <div className="min-h-screen bg-[#fbf7f9] flex items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="font-display text-4xl tracking-[0.18em] text-[#2b2433] font-semibold inline-block">
-            ACUK<span className="text-[#8e74a3]">.</span>
+          <Link href="/" className="font-display text-4xl tracking-[0.18em] text-[#29272c] font-semibold inline-block">
+            ACUK<span className="text-[#a77bce]">.</span>
           </Link>
-          <p className="mt-3 text-sm text-[#6e6475]">Masuk ke dashboard admin</p>
+          <p className="mt-3 text-sm text-[#6a6368]">Masuk ke dashboard admin</p>
         </div>
 
         <div className="card p-8">
-          <div className="w-12 h-12 rounded-full bg-[#f1ecf6] text-[#6d4f82] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center mx-auto">
             <Lock size={20} />
           </div>
-          <h1 className="font-display text-2xl text-[#2b2433] text-center mt-5">Admin Login</h1>
-          <p className="text-sm text-[#6e6475] text-center mt-2 leading-6">
+          <h1 className="font-display text-2xl text-[#29272c] text-center mt-5">Admin Login</h1>
+          <p className="text-sm text-[#6a6368] text-center mt-2 leading-6">
             {supabaseMode
               ? "Masuk menggunakan akun admin yang terdaftar di Supabase Auth."
               : "Gunakan password demo untuk preview. Nanti bisa dihubungkan ke Supabase Auth."}
@@ -78,13 +78,13 @@ export default function AdminLoginPage() {
               <div>
                 <label className="label">Email</label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9a93a0]" />
+                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9a9298]" />
                   <input
                     type="email"
                     className="input !pl-10"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@acuk.id"
+                    placeholder="acukcolection@gmail.com"
                     autoComplete="email"
                     required
                   />
@@ -103,21 +103,21 @@ export default function AdminLoginPage() {
                 required
               />
             </div>
-            {error && <p className="text-sm text-[#9a5c7a] bg-[#f8f4fa] border border-[#e6d9ee] px-3 py-2 rounded">{error}</p>}
+            {error && <p className="text-sm text-[#9b5165] bg-[#fbf1f4] border border-[#ecd7df] px-3 py-2 rounded">{error}</p>}
             <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
               {loading ? "Memproses..." : "Masuk"} <ArrowRight size={16} />
             </button>
           </form>
 
           {!supabaseMode && (
-            <p className="mt-6 text-xs text-[#9a93a0] text-center leading-6">
-              Password demo default: <span className="font-mono text-[#6e6475]">acuk2026</span>
+            <p className="mt-6 text-xs text-[#9a9298] text-center leading-6">
+              Password demo default: <span className="font-mono text-[#6a6368]">acuk2026</span>
             </p>
           )}
         </div>
 
         <p className="text-center mt-6">
-          <Link href="/" className="text-sm text-[#6e6475] hover:text-[#6d4f82]">← Kembali ke website</Link>
+          <Link href="/" className="text-sm text-[#6a6368] hover:text-[#862543]">← Kembali ke website</Link>
         </p>
       </div>
     </div>

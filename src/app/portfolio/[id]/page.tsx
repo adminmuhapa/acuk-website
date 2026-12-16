@@ -28,13 +28,13 @@ export default async function PortfolioDetailPage({ params }: Props) {
 
   return (
     <PublicShell>
-      <section className="section-pad bg-[#f5f1f8]">
+      <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
-          <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm text-[#6e6475] hover:text-[#6d4f82] mb-8">
+          <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm text-[#6a6368] hover:text-[#862543] mb-8">
             <ArrowLeft size={16} /> Kembali ke Portfolio
           </Link>
           <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="relative aspect-[3/4] rounded-[4px] overflow-hidden bg-[#e6dcef] border border-[#e7e1ec]">
+            <div className="relative aspect-[3/4] rounded-[4px] overflow-hidden bg-[#f0e2e7] border border-[#e7dce1]">
               <Image
                 src={item.image_url}
                 alt={item.name}
@@ -46,23 +46,23 @@ export default async function PortfolioDetailPage({ params }: Props) {
             </div>
             <div className="lg:py-6">
               <p className="eyebrow">{item.category}{item.year ? ` · ${item.year}` : ""}</p>
-              <h1 className="font-display text-5xl md:text-6xl leading-tight mt-4 text-[#2b2433]">{item.name}</h1>
-              <p className="mt-7 text-base leading-8 text-[#6e6475] max-w-xl">{item.description}</p>
+              <h1 className="font-display text-5xl md:text-6xl leading-tight mt-4 text-[#29272c]">{item.name}</h1>
+              <p className="mt-7 text-base leading-8 text-[#6a6368] max-w-xl">{item.description}</p>
 
-              <div className="mt-10 border-t border-[#e7e1ec] pt-8 space-y-4">
+              <div className="mt-10 border-t border-[#e7dce1] pt-8 space-y-4">
                 <div className="flex gap-6 text-sm">
-                  <span className="text-[#8a8291] w-28">Kategori</span>
-                  <span className="text-[#2b2433] font-medium">{item.category}</span>
+                  <span className="text-[#8b8288] w-28">Kategori</span>
+                  <span className="text-[#29272c] font-medium">{item.category}</span>
                 </div>
                 {item.year && (
                   <div className="flex gap-6 text-sm">
-                    <span className="text-[#8a8291] w-28">Tahun</span>
-                    <span className="text-[#2b2433] font-medium">{item.year}</span>
+                    <span className="text-[#8b8288] w-28">Tahun</span>
+                    <span className="text-[#29272c] font-medium">{item.year}</span>
                   </div>
                 )}
                 <div className="flex gap-6 text-sm">
-                  <span className="text-[#8a8291] w-28">Dibuat oleh</span>
-                  <span className="text-[#2b2433] font-medium">ACUK</span>
+                  <span className="text-[#8b8288] w-28">Dibuat oleh</span>
+                  <span className="text-[#29272c] font-medium">ACUK</span>
                 </div>
               </div>
 
@@ -78,22 +78,22 @@ export default async function PortfolioDetailPage({ params }: Props) {
       </section>
 
       {others.length > 0 && (
-        <section className="section-pad bg-white border-t border-[#ece7f0]">
+        <section className="section-pad bg-white border-t border-[#eadfe4]">
           <div className="container-shell">
             <div className="flex items-end justify-between gap-6 mb-10">
               <div>
                 <p className="eyebrow">Karya lainnya</p>
-                <h2 className="font-display text-3xl md:text-4xl mt-3 text-[#2b2433]">Lihat karya lain</h2>
+                <h2 className="font-display text-3xl md:text-4xl mt-3 text-[#29272c]">Lihat karya lain</h2>
               </div>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {others.map((p) => (
                 <Link key={p.id} href={`/portfolio/${p.id}`} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#e6dcef] rounded-[4px] border border-[#e7e1ec]">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f0e2e7] rounded-[4px] border border-[#e7dce1]">
                     <Image src={p.image_url} alt={p.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 640px) 100vw, 33vw" />
                   </div>
-                  <p className="text-[11px] tracking-[0.2em] uppercase text-[#6d4f82] font-semibold mt-4">{p.category}</p>
-                  <h3 className="font-display text-2xl mt-2 text-[#2b2433] group-hover:text-[#6d4f82] transition-colors">{p.name}</h3>
+                  <p className="text-[11px] tracking-[0.2em] uppercase text-[#862543] font-semibold mt-4">{p.category}</p>
+                  <h3 className="font-display text-2xl mt-2 text-[#29272c] group-hover:text-[#862543] transition-colors">{p.name}</h3>
                 </Link>
               ))}
             </div>

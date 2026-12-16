@@ -100,23 +100,23 @@ export default function AdminInvoices() {
             <tbody>
               {items.map((inv) => (
                 <tr key={inv.id}>
-                  <td className="font-medium text-[#2b2433]">{inv.invoice_no}</td>
-                  <td className="text-[#6e6475]">{inv.order_code}</td>
+                  <td className="font-medium text-[#29272c]">{inv.invoice_no}</td>
+                  <td className="text-[#6a6368]">{inv.order_code}</td>
                   <td>{inv.customer_name}</td>
                   <td>{formatRupiah(inv.total)}</td>
                   <td>{formatRupiah(inv.paid)}</td>
                   <td><span className={`badge ${inv.status === "Lunas" ? "badge-green" : "badge-gold"}`}>{inv.status}</span></td>
                   <td>
                     <div className="flex items-center gap-1">
-                      <button onClick={() => setView(inv)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]" title="Lihat/Cetak"><Printer size={16} /></button>
-                      <button onClick={() => downloadPdf(inv)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]" title="Download PDF"><Download size={16} /></button>
-                      <button onClick={() => startEdit(inv)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]"><Pencil size={16} /></button>
-                      <button onClick={() => remove(inv.id)} className="p-2 rounded hover:bg-[#f8f4fa] text-[#6e6475] hover:text-[#9a5c7a]"><Trash2 size={16} /></button>
+                      <button onClick={() => setView(inv)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]" title="Lihat/Cetak"><Printer size={16} /></button>
+                      <button onClick={() => downloadPdf(inv)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]" title="Download PDF"><Download size={16} /></button>
+                      <button onClick={() => startEdit(inv)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Pencil size={16} /></button>
+                      <button onClick={() => remove(inv.id)} className="p-2 rounded hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
               ))}
-              {items.length === 0 && <tr><td colSpan={7} className="text-center py-10 text-[#8a8291]">Belum ada invoice.</td></tr>}
+              {items.length === 0 && <tr><td colSpan={7} className="text-center py-10 text-[#8b8288]">Belum ada invoice.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -125,10 +125,10 @@ export default function AdminInvoices() {
       {/* FORM MODAL */}
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#2b2433]">{editing ? "Edit Invoice" : "Buat Invoice"}</h3>
-              <button onClick={() => setOpen(false)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Invoice" : "Buat Invoice"}</h3>
+              <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
             <div className="p-6 grid sm:grid-cols-2 gap-5">
               <div><label className="label">No. Invoice</label><input className="input" value={form.invoice_no} onChange={(e) => setForm({ ...form, invoice_no: e.target.value })} /></div>
@@ -154,18 +154,18 @@ export default function AdminInvoices() {
                       <input className="input col-span-6" placeholder="Nama item" value={it.name} onChange={(e) => setItem(idx, "name", e.target.value)} />
                       <input className="input col-span-2" type="number" placeholder="Qty" value={it.qty} onChange={(e) => setItem(idx, "qty", Number(e.target.value))} />
                       <input className="input col-span-3" type="number" placeholder="Harga" value={it.price} onChange={(e) => setItem(idx, "price", Number(e.target.value))} />
-                      <button className="col-span-1 text-[#9a5c7a] hover:bg-[#f8f4fa] rounded" onClick={() => setForm({ ...form, items: form.items.filter((_, i) => i !== idx) })} disabled={form.items.length === 1}>×</button>
+                      <button className="col-span-1 text-[#9b5165] hover:bg-[#fbf1f4] rounded" onClick={() => setForm({ ...form, items: form.items.filter((_, i) => i !== idx) })} disabled={form.items.length === 1}>×</button>
                     </div>
                   ))}
                 </div>
-                <button className="mt-3 text-sm text-[#6d4f82] font-medium hover:underline" onClick={() => setForm({ ...form, items: [...form.items, { name: "", qty: 1, price: 0 }] })}>+ Tambah item</button>
+                <button className="mt-3 text-sm text-[#862543] font-medium hover:underline" onClick={() => setForm({ ...form, items: [...form.items, { name: "", qty: 1, price: 0 }] })}>+ Tambah item</button>
               </div>
 
               <div><label className="label">Dibayar (Rp)</label><input type="number" className="input" value={form.paid} onChange={(e) => setForm({ ...form, paid: Number(e.target.value) })} /></div>
-              <div><label className="label">Total (otomatis)</label><input className="input bg-[#f8f6fa]" value={calcTotal(form.items)} readOnly /></div>
+              <div><label className="label">Total (otomatis)</label><input className="input bg-[#fbf7f9]" value={calcTotal(form.items)} readOnly /></div>
               <div className="sm:col-span-2"><label className="label">Catatan</label><textarea className="input min-h-[80px]" value={form.notes || ""} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             </div>
-            <div className="px-6 py-5 border-t border-[#ece7f0] flex justify-end gap-3">
+            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>
@@ -176,36 +176,36 @@ export default function AdminInvoices() {
       {/* PRINT/VIEW MODAL */}
       {view && (
         <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4" onClick={() => setView(null)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-4 border-b border-[#ece7f0] flex items-center justify-between no-print">
-              <h3 className="font-semibold text-[#2b2433]">Preview Invoice</h3>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-4 border-b border-[#eadfe4] flex items-center justify-between no-print">
+              <h3 className="font-semibold text-[#29272c]">Preview Invoice</h3>
               <div className="flex items-center gap-2">
                 <button onClick={() => downloadPdf(view)} className="btn-outline !py-2 !px-4 text-xs"><Download size={14} /> PDF</button>
                 <button onClick={() => window.print()} className="btn-primary !py-2 !px-4 text-xs"><Printer size={14} /> Cetak</button>
-                <button onClick={() => setView(null)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+                <button onClick={() => setView(null)} className="p-2 text-[#6a6368]"><X size={18} /></button>
               </div>
             </div>
             <div className="p-8 md:p-10 print-area" id="invoice-print">
-              <div className="flex items-start justify-between gap-6 border-b border-[#e7e1ec] pb-6">
+              <div className="flex items-start justify-between gap-6 border-b border-[#e7dce1] pb-6">
                 <div>
-                  <p className="font-display text-4xl tracking-[0.14em] text-[#2b2433]">ACUK<span className="text-[#8e74a3]">.</span></p>
-                  <p className="text-sm text-[#6e6475] mt-2">Custom Fashion & Tailoring</p>
+                  <p className="font-display text-4xl tracking-[0.14em] text-[#29272c]">ACUK<span className="text-[#a77bce]">.</span></p>
+                  <p className="text-sm text-[#6a6368] mt-2">Custom Fashion & Tailoring</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-display text-3xl text-[#2b2433]">INVOICE</p>
-                  <p className="text-sm text-[#6e6475] mt-1">{view.invoice_no}</p>
+                  <p className="font-display text-3xl text-[#29272c]">INVOICE</p>
+                  <p className="text-sm text-[#6a6368] mt-1">{view.invoice_no}</p>
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-6 py-6">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.14em] text-[#8a8291] font-semibold">Ditagihkan kepada</p>
-                  <p className="mt-2 font-semibold text-[#2b2433]">{view.customer_name}</p>
-                  <p className="text-sm text-[#6e6475]">{view.customer_phone}</p>
-                  <p className="text-sm text-[#6e6475]">Order: {view.order_code}</p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-[#8b8288] font-semibold">Ditagihkan kepada</p>
+                  <p className="mt-2 font-semibold text-[#29272c]">{view.customer_name}</p>
+                  <p className="text-sm text-[#6a6368]">{view.customer_phone}</p>
+                  <p className="text-sm text-[#6a6368]">Order: {view.order_code}</p>
                 </div>
                 <div className="sm:text-right">
-                  <p className="text-sm text-[#6e6475]">Tanggal: <span className="text-[#2b2433]">{formatDate(view.issued_at)}</span></p>
-                  <p className="text-sm text-[#6e6475] mt-1">Jatuh tempo: <span className="text-[#2b2433]">{view.due_at ? formatDate(view.due_at) : "-"}</span></p>
+                  <p className="text-sm text-[#6a6368]">Tanggal: <span className="text-[#29272c]">{formatDate(view.issued_at)}</span></p>
+                  <p className="text-sm text-[#6a6368] mt-1">Jatuh tempo: <span className="text-[#29272c]">{view.due_at ? formatDate(view.due_at) : "-"}</span></p>
                   <p className="mt-2"><span className={`badge ${view.status === "Lunas" ? "badge-green" : "badge-gold"}`}>{view.status}</span></p>
                 </div>
               </div>
@@ -224,13 +224,13 @@ export default function AdminInvoices() {
               </table>
               <div className="mt-6 flex justify-end">
                 <div className="w-full max-w-xs space-y-2 text-sm">
-                  <div className="flex justify-between"><span className="text-[#6e6475]">Total</span><span className="font-semibold text-[#2b2433]">{formatRupiah(view.total)}</span></div>
-                  <div className="flex justify-between"><span className="text-[#6e6475]">Dibayar</span><span>{formatRupiah(view.paid)}</span></div>
-                  <div className="flex justify-between border-t border-[#e7e1ec] pt-2 font-semibold text-[#6d4f82]"><span>Sisa</span><span>{formatRupiah(Math.max(0, view.total - view.paid))}</span></div>
+                  <div className="flex justify-between"><span className="text-[#6a6368]">Total</span><span className="font-semibold text-[#29272c]">{formatRupiah(view.total)}</span></div>
+                  <div className="flex justify-between"><span className="text-[#6a6368]">Dibayar</span><span>{formatRupiah(view.paid)}</span></div>
+                  <div className="flex justify-between border-t border-[#e7dce1] pt-2 font-semibold text-[#862543]"><span>Sisa</span><span>{formatRupiah(Math.max(0, view.total - view.paid))}</span></div>
                 </div>
               </div>
-              {view.notes && <p className="mt-8 text-sm text-[#6e6475]"><span className="font-medium text-[#2b2433]">Catatan:</span> {view.notes}</p>}
-              <p className="mt-10 text-sm text-[#8a8291] border-t border-[#ece7f0] pt-5">Terima kasih telah mempercayakan busana Anda kepada ACUK.</p>
+              {view.notes && <p className="mt-8 text-sm text-[#6a6368]"><span className="font-medium text-[#29272c]">Catatan:</span> {view.notes}</p>}
+              <p className="mt-10 text-sm text-[#8b8288] border-t border-[#eadfe4] pt-5">Terima kasih telah mempercayakan busana Anda kepada ACUK.</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Plus, Pencil, Trash2, X } from "lucide-react";
@@ -33,18 +33,18 @@ export default function AdminServices() {
             <tbody>
               {items.map((item) => (
                 <tr key={item.id}>
-                  <td className="font-medium text-[#2b2433]">{item.name}</td>
-                  <td className="text-[#6e6475] max-w-[420px]"><span className="line-clamp-2">{item.description}</span></td>
+                  <td className="font-medium text-[#29272c]">{item.name}</td>
+                  <td className="text-[#6a6368] max-w-[420px]"><span className="line-clamp-2">{item.description}</span></td>
                   <td><span className="badge badge-gold">{item.price_note}</span></td>
                   <td>
                     <div className="flex items-center gap-2">
-                      <button onClick={() => startEdit(item)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475] hover:text-[#6d4f82]"><Pencil size={16} /></button>
-                      <button onClick={() => remove(item.id)} className="p-2 rounded hover:bg-[#f8f4fa] text-[#6e6475] hover:text-[#9a5c7a]"><Trash2 size={16} /></button>
+                      <button onClick={() => startEdit(item)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368] hover:text-[#862543]"><Pencil size={16} /></button>
+                      <button onClick={() => remove(item.id)} className="p-2 rounded hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
               ))}
-              {items.length === 0 && <tr><td colSpan={4} className="text-center py-10 text-[#8a8291]">Belum ada layanan.</td></tr>}
+              {items.length === 0 && <tr><td colSpan={4} className="text-center py-10 text-[#8b8288]">Belum ada layanan.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -52,10 +52,10 @@ export default function AdminServices() {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#2b2433]">{editing ? "Edit Layanan" : "Tambah Layanan"}</h3>
-              <button onClick={() => setOpen(false)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Layanan" : "Tambah Layanan"}</h3>
+              <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-4">
               <div><label className="label">Nama Layanan</label><input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
@@ -73,7 +73,7 @@ export default function AdminServices() {
                 </select>
               </div>
             </div>
-            <div className="px-6 py-5 border-t border-[#ece7f0] flex justify-end gap-3">
+            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,10 +20,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#faf8fc]/92 backdrop-blur-md border-b border-[#e7e1ec]">
+    <header className="sticky top-0 z-40 bg-[#fdfafb]/92 backdrop-blur-md border-b border-[#e7dce1]">
       <div className="container-shell h-[78px] flex items-center justify-between gap-6">
-        <Link href="/" className="font-display text-[28px] tracking-[0.18em] text-[#2b2433] font-semibold">
-          ACUK<span className="text-[#8e74a3]">.</span>
+        <Link href="/" className="font-display text-[28px] tracking-[0.18em] text-[#29272c] font-semibold">
+          ACUK<span className="text-[#a77bce]">.</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-7">
@@ -34,7 +34,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 className={`text-[13px] tracking-[0.08em] uppercase transition-colors ${
-                  active ? "text-[#6d4f82]" : "text-[#4a4152] hover:text-[#6d4f82]"
+                  active ? "text-[#862543]" : "text-[#3f3b42] hover:text-[#862543]"
                 }`}
               >
                 {l.label}
@@ -44,7 +44,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
-          <Link href="/track" className="text-[13px] tracking-[0.08em] uppercase text-[#4a4152] hover:text-[#6d4f82] mr-2">
+          <Link href="/track" className="text-[13px] tracking-[0.08em] uppercase text-[#3f3b42] hover:text-[#862543] mr-2">
             Lacak Pesanan
           </Link>
           <a
@@ -58,7 +58,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="lg:hidden p-2 text-[#2b2433]"
+          className="lg:hidden p-2 text-[#29272c]"
           onClick={() => setOpen((v) => !v)}
           aria-label="Menu"
         >
@@ -67,7 +67,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-[#e7e1ec] bg-[#faf8fc]">
+        <div className="lg:hidden border-t border-[#e7dce1] bg-[#fdfafb]">
           <nav className="container-shell py-5 flex flex-col gap-4">
             {links.map((l) => (
               <Link
@@ -75,13 +75,13 @@ export default function Navbar() {
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className={`text-[13px] tracking-[0.08em] uppercase ${
-                  pathname === l.href ? "text-[#6d4f82]" : "text-[#4a4152]"
+                  pathname === l.href ? "text-[#862543]" : "text-[#3f3b42]"
                 }`}
               >
                 {l.label}
               </Link>
             ))}
-            <Link href="/track" onClick={() => setOpen(false)} className="text-[13px] tracking-[0.08em] uppercase text-[#4a4152]">
+            <Link href="/track" onClick={() => setOpen(false)} className="text-[13px] tracking-[0.08em] uppercase text-[#3f3b42]">
               Lacak Pesanan
             </Link>
             <a

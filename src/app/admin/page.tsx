@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { ShoppingBag, Users, Wallet, TrendingUp, ArrowRight, Package } from "lucide-react";
@@ -18,8 +18,8 @@ export default function AdminDashboard() {
   const recent = [...orders].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at)).slice(0, 5);
 
   const stats = [
-    { label: "Total Pesanan", value: orders.length, note: `${pending} aktif`, icon: ShoppingBag, color: "bg-[#f3eef7] text-[#6d4f82]" },
-    { label: "Pelanggan", value: customers.length, note: "terdaftar", icon: Users, color: "bg-[#f6f2fb] text-[#8a6fa8]" },
+    { label: "Total Pesanan", value: orders.length, note: `${pending} aktif`, icon: ShoppingBag, color: "bg-[#f8ecf1] text-[#862543]" },
+    { label: "Pelanggan", value: customers.length, note: "terdaftar", icon: Users, color: "bg-[#fbf3f6] text-[#a77bce]" },
     { label: "Pemasukan", value: formatRupiah(totalRevenue), note: "total diterima", icon: Wallet, color: "bg-[#f2f8f4] text-[#6a9a7b]" },
     { label: "Selesai", value: completed, note: `dari ${orders.length} pesanan`, icon: TrendingUp, color: "bg-[#fbf7f0] text-[#b08a5a]" },
   ];
@@ -33,9 +33,9 @@ export default function AdminDashboard() {
             <div key={s.label} className="card p-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm text-[#6e6475]">{s.label}</p>
-                  <p className="mt-2 text-2xl font-semibold text-[#2b2433] font-display tracking-tight">{s.value}</p>
-                  <p className="mt-1 text-xs text-[#9a93a0]">{s.note}</p>
+                  <p className="text-sm text-[#6a6368]">{s.label}</p>
+                  <p className="mt-2 text-2xl font-semibold text-[#29272c] font-display tracking-tight">{s.value}</p>
+                  <p className="mt-1 text-xs text-[#9a9298]">{s.note}</p>
                 </div>
                 <div className={`w-11 h-11 rounded-full flex items-center justify-center ${s.color}`}>
                   <Icon size={20} />
@@ -48,12 +48,12 @@ export default function AdminDashboard() {
 
       <div className="grid xl:grid-cols-3 gap-6 mt-6">
         <div className="card xl:col-span-2">
-          <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between gap-4">
+          <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-display text-xl text-[#2b2433]">Pesanan Terbaru</h2>
-              <p className="text-sm text-[#8a8291] mt-1">Pantau pesanan yang masuk</p>
+              <h2 className="font-display text-xl text-[#29272c]">Pesanan Terbaru</h2>
+              <p className="text-sm text-[#8b8288] mt-1">Pantau pesanan yang masuk</p>
             </div>
-            <Link href="/admin/orders" className="text-sm text-[#6d4f82] font-medium hover:underline inline-flex items-center gap-1">
+            <Link href="/admin/orders" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center gap-1">
               Lihat semua <ArrowRight size={14} />
             </Link>
           </div>
@@ -71,9 +71,9 @@ export default function AdminDashboard() {
               <tbody>
                 {recent.map((o) => (
                   <tr key={o.id}>
-                    <td className="font-medium text-[#2b2433]">{o.order_code}</td>
+                    <td className="font-medium text-[#29272c]">{o.order_code}</td>
                     <td>{o.customer_name}</td>
-                    <td className="text-[#6e6475]">{o.service}</td>
+                    <td className="text-[#6a6368]">{o.service}</td>
                     <td>
                       <span className={`badge ${o.progress >= 100 ? "badge-green" : o.progress >= 50 ? "badge-gold" : "badge-pink"}`}>
                         {o.status}
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
                   </tr>
                 ))}
                 {recent.length === 0 && (
-                  <tr><td colSpan={5} className="text-center text-[#8a8291] py-10">Belum ada pesanan.</td></tr>
+                  <tr><td colSpan={5} className="text-center text-[#8b8288] py-10">Belum ada pesanan.</td></tr>
                 )}
               </tbody>
             </table>
@@ -91,31 +91,31 @@ export default function AdminDashboard() {
         </div>
 
         <div className="card p-6">
-          <h2 className="font-display text-xl text-[#2b2433]">Ringkasan</h2>
-          <p className="text-sm text-[#8a8291] mt-1">Snapshot bisnis ACUK</p>
+          <h2 className="font-display text-xl text-[#29272c]">Ringkasan</h2>
+          <p className="text-sm text-[#8b8288] mt-1">Snapshot bisnis ACUK</p>
 
           <div className="mt-6 space-y-4">
-            <div className="flex items-center justify-between py-3 border-b border-[#ece7f0]">
-              <span className="text-sm text-[#6e6475]">Portfolio</span>
-              <span className="font-semibold text-[#2b2433]">{portfolio.length} karya</span>
+            <div className="flex items-center justify-between py-3 border-b border-[#eadfe4]">
+              <span className="text-sm text-[#6a6368]">Portfolio</span>
+              <span className="font-semibold text-[#29272c]">{portfolio.length} karya</span>
             </div>
-            <div className="flex items-center justify-between py-3 border-b border-[#ece7f0]">
-              <span className="text-sm text-[#6e6475]">Invoice belum lunas</span>
-              <span className="font-semibold text-[#6d4f82]">{invoices.filter((i) => i.status !== "Lunas").length}</span>
+            <div className="flex items-center justify-between py-3 border-b border-[#eadfe4]">
+              <span className="text-sm text-[#6a6368]">Invoice belum lunas</span>
+              <span className="font-semibold text-[#862543]">{invoices.filter((i) => i.status !== "Lunas").length}</span>
             </div>
-            <div className="flex items-center justify-between py-3 border-b border-[#ece7f0]">
-              <span className="text-sm text-[#6e6475]">Order aktif</span>
-              <span className="font-semibold text-[#2b2433]">{pending}</span>
+            <div className="flex items-center justify-between py-3 border-b border-[#eadfe4]">
+              <span className="text-sm text-[#6a6368]">Order aktif</span>
+              <span className="font-semibold text-[#29272c]">{pending}</span>
             </div>
             <div className="flex items-center justify-between py-3">
-              <span className="text-sm text-[#6e6475]">Total tagihan</span>
-              <span className="font-semibold text-[#2b2433]">{formatRupiah(invoices.reduce((s, i) => s + i.total, 0))}</span>
+              <span className="text-sm text-[#6a6368]">Total tagihan</span>
+              <span className="font-semibold text-[#29272c]">{formatRupiah(invoices.reduce((s, i) => s + i.total, 0))}</span>
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-[#f8f6fa] rounded border border-[#ece7f0]">
-            <p className="text-sm font-medium text-[#2b2433] flex items-center gap-2"><Package size={16} className="text-[#9a86ab]" /> Tips</p>
-            <p className="text-xs text-[#6e6475] mt-2 leading-6">
+          <div className="mt-6 p-4 bg-[#fbf7f9] rounded border border-[#eadfe4]">
+            <p className="text-sm font-medium text-[#29272c] flex items-center gap-2"><Package size={16} className="text-[#b07a8c]" /> Tips</p>
+            <p className="text-xs text-[#6a6368] mt-2 leading-6">
               Gunakan menu <b>Orders</b> untuk update progres, lalu customer bisa melacak pesanan lewat halaman <b>/track</b>.
             </p>
           </div>

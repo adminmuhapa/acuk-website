@@ -82,34 +82,34 @@ export default function AdminOrders() {
               <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
-                    <p className="font-semibold text-[#2b2433]">{o.order_code}</p>
+                    <p className="font-semibold text-[#29272c]">{o.order_code}</p>
                     <span className={`badge ${o.progress >= 100 ? "badge-green" : o.progress >= 50 ? "badge-gold" : "badge-pink"}`}>{o.status}</span>
                   </div>
-                  <p className="text-sm text-[#6e6475] mt-1">{o.customer_name} · {o.service}</p>
+                  <p className="text-sm text-[#6a6368] mt-1">{o.customer_name} · {o.service}</p>
                   <div className="mt-3 flex items-center gap-3">
-                    <div className="h-2 bg-[#ece6f1] rounded-full overflow-hidden flex-1 max-w-[260px]">
-                      <div className="h-full bg-[#6d4f82] rounded-full" style={{ width: `${o.progress}%` }} />
+                    <div className="h-2 bg-[#f1e0e5] rounded-full overflow-hidden flex-1 max-w-[260px]">
+                      <div className="h-full bg-[#862543] rounded-full" style={{ width: `${o.progress}%` }} />
                     </div>
-                    <span className="text-xs text-[#6e6475] font-medium">{o.progress}%</span>
+                    <span className="text-xs text-[#6a6368] font-medium">{o.progress}%</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 text-sm">
                   <div className="text-right">
-                    <p className="font-medium text-[#2b2433]">{formatRupiah(o.total)}</p>
-                    <p className="text-xs text-[#8a8291]">Sisa {formatRupiah(Math.max(0, o.total - o.paid))}</p>
+                    <p className="font-medium text-[#29272c]">{formatRupiah(o.total)}</p>
+                    <p className="text-xs text-[#8b8288]">Sisa {formatRupiah(Math.max(0, o.total - o.paid))}</p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button onClick={() => setExpanded(isOpen ? null : o.id)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]">{isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}</button>
-                    <button onClick={() => startEdit(o)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475] hover:text-[#6d4f82]"><Pencil size={16} /></button>
-                    <button onClick={() => remove(o.id)} className="p-2 rounded hover:bg-[#f8f4fa] text-[#6e6475] hover:text-[#9a5c7a]"><Trash2 size={16} /></button>
+                    <button onClick={() => setExpanded(isOpen ? null : o.id)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]">{isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}</button>
+                    <button onClick={() => startEdit(o)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368] hover:text-[#862543]"><Pencil size={16} /></button>
+                    <button onClick={() => remove(o.id)} className="p-2 rounded hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
                   </div>
                 </div>
               </div>
 
               {isOpen && (
-                <div className="border-t border-[#ece7f0] p-5 bg-[#fcfafd] grid lg:grid-cols-2 gap-6">
+                <div className="border-t border-[#eadfe4] p-5 bg-[#fefbfc] grid lg:grid-cols-2 gap-6">
                   <div>
-                    <p className="text-sm font-semibold text-[#2b2433] mb-3">Update Progres</p>
+                    <p className="text-sm font-semibold text-[#29272c] mb-3">Update Progres</p>
                     <div className="space-y-3">
                       <div>
                         <label className="label">Status</label>
@@ -131,26 +131,26 @@ export default function AdminOrders() {
                         Simpan Progres
                       </button>
                     </div>
-                    <div className="mt-5 text-sm text-[#6e6475] space-y-1">
-                      <p><span className="text-[#8a8291]">Deskripsi:</span> {o.description}</p>
-                      <p><span className="text-[#8a8291]">Estimasi selesai:</span> {o.estimated_done ? formatDateShort(o.estimated_done) : "-"}</p>
-                      <p><span className="text-[#8a8291]">Dibuat:</span> {formatDateShort(o.created_at)}</p>
+                    <div className="mt-5 text-sm text-[#6a6368] space-y-1">
+                      <p><span className="text-[#8b8288]">Deskripsi:</span> {o.description}</p>
+                      <p><span className="text-[#8b8288]">Estimasi selesai:</span> {o.estimated_done ? formatDateShort(o.estimated_done) : "-"}</p>
+                      <p><span className="text-[#8b8288]">Dibuat:</span> {formatDateShort(o.created_at)}</p>
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-[#2b2433] mb-3">Timeline</p>
+                    <p className="text-sm font-semibold text-[#29272c] mb-3">Timeline</p>
                     <div className="space-y-3 max-h-[280px] overflow-y-auto pr-1">
                       {timeline.map((t) => (
                         <div key={t.id} className="flex gap-3">
-                          <div className="w-2 h-2 rounded-full bg-[#8e74a3] mt-2 shrink-0" />
+                          <div className="w-2 h-2 rounded-full bg-[#a77bce] mt-2 shrink-0" />
                           <div>
-                            <p className="text-sm font-medium text-[#2b2433]">{t.status}</p>
-                            <p className="text-xs text-[#6e6475]">{t.note}</p>
-                            <p className="text-[11px] text-[#9a93a0] mt-0.5">{formatDateShort(t.created_at)}</p>
+                            <p className="text-sm font-medium text-[#29272c]">{t.status}</p>
+                            <p className="text-xs text-[#6a6368]">{t.note}</p>
+                            <p className="text-[11px] text-[#9a9298] mt-0.5">{formatDateShort(t.created_at)}</p>
                           </div>
                         </div>
                       ))}
-                      {timeline.length === 0 && <p className="text-sm text-[#9a93a0]">Belum ada timeline.</p>}
+                      {timeline.length === 0 && <p className="text-sm text-[#9a9298]">Belum ada timeline.</p>}
                     </div>
                   </div>
                 </div>
@@ -158,15 +158,15 @@ export default function AdminOrders() {
             </div>
           );
         })}
-        {items.length === 0 && <div className="card p-10 text-center text-[#8a8291]">Belum ada pesanan.</div>}
+        {items.length === 0 && <div className="card p-10 text-center text-[#8b8288]">Belum ada pesanan.</div>}
       </div>
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#2b2433]">{editing ? "Edit Pesanan" : "Tambah Pesanan"}</h3>
-              <button onClick={() => setOpen(false)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Pesanan" : "Tambah Pesanan"}</h3>
+              <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
             <div className="p-6 grid sm:grid-cols-2 gap-5">
               <div><label className="label">Kode Order</label><input className="input" value={form.order_code} onChange={(e) => setForm({ ...form, order_code: e.target.value })} /></div>
@@ -193,7 +193,7 @@ export default function AdminOrders() {
               <div><label className="label">Estimasi Selesai</label><input type="date" className="input" value={form.estimated_done || ""} onChange={(e) => setForm({ ...form, estimated_done: e.target.value })} /></div>
               <div className="sm:col-span-2"><label className="label">Deskripsi Pesanan</label><textarea className="input min-h-[100px]" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
             </div>
-            <div className="px-6 py-5 border-t border-[#ece7f0] flex justify-end gap-3">
+            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>

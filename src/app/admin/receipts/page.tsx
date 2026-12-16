@@ -90,24 +90,24 @@ export default function AdminReceipts() {
             <tbody>
               {items.map((r) => (
                 <tr key={r.id}>
-                  <td className="font-medium text-[#2b2433]">{r.receipt_no}</td>
-                  <td className="text-[#6e6475]">{r.invoice_no || "-"}</td>
-                  <td className="text-[#6e6475]">{r.order_code || "-"}</td>
+                  <td className="font-medium text-[#29272c]">{r.receipt_no}</td>
+                  <td className="text-[#6a6368]">{r.invoice_no || "-"}</td>
+                  <td className="text-[#6a6368]">{r.order_code || "-"}</td>
                   <td>{r.customer_name}</td>
                   <td className="font-medium">{formatRupiah(r.amount)}</td>
                   <td><span className="badge badge-gray">{r.method}</span></td>
-                  <td className="text-[#6e6475]">{formatDate(r.paid_at)}</td>
+                  <td className="text-[#6a6368]">{formatDate(r.paid_at)}</td>
                   <td>
                     <div className="flex items-center gap-1">
-                      <button onClick={() => setView(r)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]"><Printer size={16} /></button>
-                      <button onClick={() => downloadPdf(r)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]"><Download size={16} /></button>
-                      <button onClick={() => startEdit(r)} className="p-2 rounded hover:bg-[#f3eef7] text-[#6e6475]"><Pencil size={16} /></button>
-                      <button onClick={() => remove(r.id)} className="p-2 rounded hover:bg-[#f8f4fa] text-[#6e6475] hover:text-[#9a5c7a]"><Trash2 size={16} /></button>
+                      <button onClick={() => setView(r)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Printer size={16} /></button>
+                      <button onClick={() => downloadPdf(r)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Download size={16} /></button>
+                      <button onClick={() => startEdit(r)} className="p-2 rounded hover:bg-[#f8ecf1] text-[#6a6368]"><Pencil size={16} /></button>
+                      <button onClick={() => remove(r.id)} className="p-2 rounded hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
               ))}
-              {items.length === 0 && <tr><td colSpan={8} className="text-center py-10 text-[#8a8291]">Belum ada kwitansi.</td></tr>}
+              {items.length === 0 && <tr><td colSpan={8} className="text-center py-10 text-[#8b8288]">Belum ada kwitansi.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -115,10 +115,10 @@ export default function AdminReceipts() {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between">
-              <h3 className="font-display text-2xl text-[#2b2433]">{editing ? "Edit Kwitansi" : "Buat Kwitansi"}</h3>
-              <button onClick={() => setOpen(false)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 border-b border-[#eadfe4] flex items-center justify-between">
+              <h3 className="font-display text-2xl text-[#29272c]">{editing ? "Edit Kwitansi" : "Buat Kwitansi"}</h3>
+              <button onClick={() => setOpen(false)} className="p-2 text-[#6a6368]"><X size={18} /></button>
             </div>
             <div className="p-6 grid sm:grid-cols-2 gap-5">
               <div><label className="label">No. Kwitansi</label><input className="input" value={form.receipt_no} onChange={(e) => setForm({ ...form, receipt_no: e.target.value })} /></div>
@@ -146,7 +146,7 @@ export default function AdminReceipts() {
               <div><label className="label">Tanggal Bayar</label><input type="date" className="input" value={form.paid_at} onChange={(e) => setForm({ ...form, paid_at: e.target.value })} /></div>
               <div className="sm:col-span-2"><label className="label">Catatan</label><textarea className="input min-h-[80px]" value={form.notes || ""} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             </div>
-            <div className="px-6 py-5 border-t border-[#ece7f0] flex justify-end gap-3">
+            <div className="px-6 py-5 border-t border-[#eadfe4] flex justify-end gap-3">
               <button onClick={() => setOpen(false)} className="btn-outline !py-2.5 !px-5">Batal</button>
               <button onClick={save} className="btn-primary !py-2.5 !px-5">Simpan</button>
             </div>
@@ -156,27 +156,27 @@ export default function AdminReceipts() {
 
       {view && (
         <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4" onClick={() => setView(null)}>
-          <div className="bg-white rounded-[6px] border border-[#e7e1ec] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-4 border-b border-[#ece7f0] flex items-center justify-between no-print">
-              <h3 className="font-semibold text-[#2b2433]">Preview Kwitansi</h3>
+          <div className="bg-white rounded-[6px] border border-[#e7dce1] w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-4 border-b border-[#eadfe4] flex items-center justify-between no-print">
+              <h3 className="font-semibold text-[#29272c]">Preview Kwitansi</h3>
               <div className="flex items-center gap-2">
                 <button onClick={() => downloadPdf(view)} className="btn-outline !py-2 !px-4 text-xs"><Download size={14} /> PDF</button>
                 <button onClick={() => window.print()} className="btn-primary !py-2 !px-4 text-xs"><Printer size={14} /> Cetak</button>
-                <button onClick={() => setView(null)} className="p-2 text-[#6e6475]"><X size={18} /></button>
+                <button onClick={() => setView(null)} className="p-2 text-[#6a6368]"><X size={18} /></button>
               </div>
             </div>
             <div className="p-8 md:p-10 print-area">
-              <div className="border border-[#d5ccdc] p-8 relative">
-                <div className="absolute inset-2 border border-[#ece7f0] pointer-events-none" />
+              <div className="border border-[#dbccd1] p-8 relative">
+                <div className="absolute inset-2 border border-[#eadfe4] pointer-events-none" />
                 <div className="relative">
-                  <div className="flex items-start justify-between gap-6 border-b border-[#e7e1ec] pb-6">
+                  <div className="flex items-start justify-between gap-6 border-b border-[#e7dce1] pb-6">
                     <div>
-                      <p className="font-display text-4xl tracking-[0.14em] text-[#2b2433]">ACUK<span className="text-[#8e74a3]">.</span></p>
-                      <p className="text-sm text-[#6e6475] mt-2">Custom Fashion & Tailoring</p>
+                      <p className="font-display text-4xl tracking-[0.14em] text-[#29272c]">ACUK<span className="text-[#a77bce]">.</span></p>
+                      <p className="text-sm text-[#6a6368] mt-2">Custom Fashion & Tailoring</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-display text-3xl text-[#2b2433]">KWITANSI</p>
-                      <p className="text-sm text-[#6e6475] mt-1">{view.receipt_no}</p>
+                      <p className="font-display text-3xl text-[#29272c]">KWITANSI</p>
+                      <p className="text-sm text-[#6a6368] mt-1">{view.receipt_no}</p>
                     </div>
                   </div>
                   <div className="mt-8 space-y-4 text-sm">
@@ -188,19 +188,19 @@ export default function AdminReceipts() {
                       ["Tanggal", formatDate(view.paid_at)],
                     ].map(([l, v]) => (
                       <div key={l} className="grid grid-cols-[180px_16px_1fr] gap-2 items-start">
-                        <span className="text-[#6e6475]">{l}</span><span className="text-[#6e6475]">:</span><span className="text-[#2b2433] font-medium">{v}</span>
+                        <span className="text-[#6a6368]">{l}</span><span className="text-[#6a6368]">:</span><span className="text-[#29272c] font-medium">{v}</span>
                       </div>
                     ))}
                   </div>
-                  {view.notes && <p className="mt-6 text-sm text-[#6e6475]"><span className="font-medium text-[#2b2433]">Catatan:</span> {view.notes}</p>}
+                  {view.notes && <p className="mt-6 text-sm text-[#6a6368]"><span className="font-medium text-[#29272c]">Catatan:</span> {view.notes}</p>}
                   <div className="mt-10 flex items-end justify-between gap-6">
-                    <div className="bg-[#f8f6fa] border border-[#e7e1ec] px-6 py-4 rounded">
-                      <p className="text-xs uppercase tracking-[0.12em] text-[#8a8291]">Jumlah diterima</p>
-                      <p className="font-display text-2xl text-[#6d4f82] mt-1">{formatRupiah(view.amount)}</p>
+                    <div className="bg-[#fbf7f9] border border-[#e7dce1] px-6 py-4 rounded">
+                      <p className="text-xs uppercase tracking-[0.12em] text-[#8b8288]">Jumlah diterima</p>
+                      <p className="font-display text-2xl text-[#862543] mt-1">{formatRupiah(view.amount)}</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-sm text-[#6e6475] mb-16">Penerima,</p>
-                      <div className="border-t border-[#d5ccdc] pt-2 px-8 text-sm font-medium text-[#2b2433]">ACUK</div>
+                      <p className="text-sm text-[#6a6368] mb-16">Penerima,</p>
+                      <div className="border-t border-[#dbccd1] pt-2 px-8 text-sm font-medium text-[#29272c]">ACUK</div>
                     </div>
                   </div>
                 </div>

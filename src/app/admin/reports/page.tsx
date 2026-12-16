@@ -55,11 +55,11 @@ export default function AdminReports() {
             <div key={s.label} className="card p-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm text-[#6e6475]">{s.label}</p>
-                  <p className="mt-2 text-2xl font-semibold text-[#2b2433] font-display">{s.value}</p>
-                  <p className="mt-1 text-xs text-[#8a8291]">{s.note}</p>
+                  <p className="text-sm text-[#6a6368]">{s.label}</p>
+                  <p className="mt-2 text-2xl font-semibold text-[#29272c] font-display">{s.value}</p>
+                  <p className="mt-1 text-xs text-[#8b8288]">{s.note}</p>
                 </div>
-                <div className="w-11 h-11 rounded-full bg-[#f1ecf6] text-[#6d4f82] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-full bg-[#f7e9ee] text-[#862543] flex items-center justify-center">
                   <Icon size={20} />
                 </div>
               </div>
@@ -70,29 +70,29 @@ export default function AdminReports() {
 
       <div className="grid xl:grid-cols-2 gap-6 mt-6">
         <div className="card p-6">
-          <h2 className="font-display text-xl text-[#2b2433]">Pemasukan per Bulan</h2>
-          <p className="text-sm text-[#8a8291] mt-1">Berdasarkan data kwitansi</p>
+          <h2 className="font-display text-xl text-[#29272c]">Pemasukan per Bulan</h2>
+          <p className="text-sm text-[#8b8288] mt-1">Berdasarkan data kwitansi</p>
           <div className="mt-6 space-y-4">
             {months.map((m) => (
               <div key={m.month}>
                 <div className="flex items-center justify-between text-sm mb-2">
-                  <span className="text-[#4a4152]">{monthLabel(m.month)}</span>
-                  <span className="font-medium text-[#2b2433]">{formatRupiah(m.received)}</span>
+                  <span className="text-[#3f3b42]">{monthLabel(m.month)}</span>
+                  <span className="font-medium text-[#29272c]">{formatRupiah(m.received)}</span>
                 </div>
-                <div className="h-2.5 bg-[#ece6f1] rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-[#b79ac8] to-[#6d4f82] rounded-full" style={{ width: `${(m.received / max) * 100}%` }} />
+                <div className="h-2.5 bg-[#f1e0e5] rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-[#c9829b] to-[#862543] rounded-full" style={{ width: `${(m.received / max) * 100}%` }} />
                 </div>
-                <p className="text-[11px] text-[#9a93a0] mt-1">{m.count} transaksi</p>
+                <p className="text-[11px] text-[#9a9298] mt-1">{m.count} transaksi</p>
               </div>
             ))}
-            {months.length === 0 && <p className="text-sm text-[#8a8291]">Belum ada data.</p>}
+            {months.length === 0 && <p className="text-sm text-[#8b8288]">Belum ada data.</p>}
           </div>
         </div>
 
         <div className="card">
-          <div className="px-6 py-5 border-b border-[#ece7f0]">
-            <h2 className="font-display text-xl text-[#2b2433]">Rekap Bulanan</h2>
-            <p className="text-sm text-[#8a8291] mt-1">Ringkasan transaksi per bulan</p>
+          <div className="px-6 py-5 border-b border-[#eadfe4]">
+            <h2 className="font-display text-xl text-[#29272c]">Rekap Bulanan</h2>
+            <p className="text-sm text-[#8b8288] mt-1">Ringkasan transaksi per bulan</p>
           </div>
           <div className="table-wrap">
             <table>
@@ -100,12 +100,12 @@ export default function AdminReports() {
               <tbody>
                 {months.map((m) => (
                   <tr key={m.month}>
-                    <td className="font-medium text-[#2b2433]">{monthLabel(m.month)}</td>
+                    <td className="font-medium text-[#29272c]">{monthLabel(m.month)}</td>
                     <td>{m.count}</td>
-                    <td className="font-medium text-[#6d4f82]">{formatRupiah(m.received)}</td>
+                    <td className="font-medium text-[#862543]">{formatRupiah(m.received)}</td>
                   </tr>
                 ))}
-                {months.length === 0 && <tr><td colSpan={3} className="text-center py-10 text-[#8a8291]">Belum ada data.</td></tr>}
+                {months.length === 0 && <tr><td colSpan={3} className="text-center py-10 text-[#8b8288]">Belum ada data.</td></tr>}
               </tbody>
             </table>
           </div>

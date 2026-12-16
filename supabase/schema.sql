@@ -355,3 +355,22 @@ insert into public.receipts (id, receipt_no, invoice_no, order_code, customer_na
 ('r2', 'KWT-2026-002', 'INV-2026-002', 'ACK-2026-002', 'Rani Amalia', 500000, 'Transfer Bank', '2026-04-10', 'DP awal'),
 ('r3', 'KWT-2026-003', 'INV-2026-003', 'ACK-2026-003', 'Siti Rahma', 750000, 'Tunai', '2026-04-12', 'Pelunasan')
 on conflict (id) do nothing;
+
+-- =========================
+-- STORAGE (upload gambar dari admin)
+-- =========================
+insert into storage.buckets (id, name, public)
+values ('acuk-media', 'acuk-media', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "acuk media public read" on storage.objects;
+create policy "acuk media public read" on storage.objects for select using (bucket_id = 'acuk-media');
+
+drop policy if exists "acuk media auth insert" on storage.objects;
+create policy "acuk media auth insert" on storage.objects for insert to authenticated with check (bucket_id = 'acuk-media');
+
+drop policy if exists "acuk media auth update" on storage.objects;
+create policy "acuk media auth update" on storage.objects for update to authenticated using (bucket_id = 'acuk-media') with check (bucket_id = 'acuk-media');
+
+drop policy if exists "acuk media auth delete" on storage.objects;
+create policy "acuk media auth delete" on storage.objects for delete to authenticated using (bucket_id = 'acuk-media');

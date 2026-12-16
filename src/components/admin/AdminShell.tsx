@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -79,16 +79,16 @@ export default function AdminShell({ children, title, action }: { children: Reac
   }
 
   if (!ready) {
-    return <div className="min-h-screen bg-[#f8f6fa] flex items-center justify-center text-[#6e6475]">Memuat...</div>;
+    return <div className="min-h-screen bg-[#fbf7f9] flex items-center justify-center text-[#6a6368]">Memuat...</div>;
   }
 
   const Sidebar = (
     <div className="flex flex-col h-full">
-      <div className="h-[72px] px-6 flex items-center border-b border-[#e7e1ec]">
-        <Link href="/" className="font-display text-2xl tracking-[0.16em] text-[#2b2433] font-semibold">
-          ACUK<span className="text-[#8e74a3]">.</span>
+      <div className="h-[72px] px-6 flex items-center border-b border-[#e7dce1]">
+        <Link href="/" className="font-display text-2xl tracking-[0.16em] text-[#29272c] font-semibold">
+          ACUK<span className="text-[#a77bce]">.</span>
         </Link>
-        <span className="ml-2 text-[10px] tracking-[0.16em] uppercase text-[#9a8eaa] mt-1">Admin</span>
+        <span className="ml-2 text-[10px] tracking-[0.16em] uppercase text-[#a6959f] mt-1">Admin</span>
       </div>
       <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
         {nav.map((item) => {
@@ -100,7 +100,7 @@ export default function AdminShell({ children, title, action }: { children: Reac
               href={item.href}
               onClick={() => setOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm transition-colors ${
-                active ? "bg-[#f3eef7] text-[#6d4f82] font-semibold" : "text-[#6e6475] hover:bg-[#f8f6fa] hover:text-[#2b2433]"
+                active ? "bg-[#f8ecf1] text-[#862543] font-semibold" : "text-[#6a6368] hover:bg-[#fbf7f9] hover:text-[#29272c]"
               }`}
             >
               <Icon size={17} />
@@ -109,11 +109,11 @@ export default function AdminShell({ children, title, action }: { children: Reac
           );
         })}
       </nav>
-      <div className="p-3 border-t border-[#e7e1ec] space-y-1">
-        <Link href="/" className="flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm text-[#6e6475] hover:bg-[#f8f6fa]">
+      <div className="p-3 border-t border-[#e7dce1] space-y-1">
+        <Link href="/" className="flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm text-[#6a6368] hover:bg-[#fbf7f9]">
           <Eye size={17} /> Lihat Website
         </Link>
-        <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm text-[#6e6475] hover:bg-[#f8f6fa]">
+        <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm text-[#6a6368] hover:bg-[#fbf7f9]">
           <LogOut size={17} /> Keluar
         </button>
       </div>
@@ -127,8 +127,8 @@ export default function AdminShell({ children, title, action }: { children: Reac
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
-          <aside className="absolute left-0 top-0 bottom-0 w-[280px] bg-white border-r border-[#e7e1ec] shadow-xl">
-            <button onClick={() => setOpen(false)} className="absolute top-5 right-4 p-1 text-[#6e6475]"><X size={20} /></button>
+          <aside className="absolute left-0 top-0 bottom-0 w-[280px] bg-white border-r border-[#e7dce1] shadow-xl">
+            <button onClick={() => setOpen(false)} className="absolute top-5 right-4 p-1 text-[#6a6368]"><X size={20} /></button>
             {Sidebar}
           </aside>
         </div>
@@ -137,11 +137,11 @@ export default function AdminShell({ children, title, action }: { children: Reac
       <div className="admin-main">
         <div className="admin-topbar">
           <div className="flex items-center gap-3">
-            <button className="lg:hidden p-2 -ml-2 text-[#6e6475]" onClick={() => setOpen(true)} aria-label="Menu">
+            <button className="lg:hidden p-2 -ml-2 text-[#6a6368]" onClick={() => setOpen(true)} aria-label="Menu">
               <Menu size={22} />
             </button>
             <div>
-              <h1 className="font-display text-2xl text-[#2b2433] leading-none">{title}</h1>
+              <h1 className="font-display text-2xl text-[#29272c] leading-none">{title}</h1>
             </div>
           </div>
           <div className="flex items-center gap-3">{action}</div>
