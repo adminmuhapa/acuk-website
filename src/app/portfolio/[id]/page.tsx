@@ -23,7 +23,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
   if (!item) notFound();
 
   const brand = settings.brand || "ACUK";
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
+  const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya tertarik dengan karya "${item.name}". Boleh konsultasi?`)}`;
   const others = portfolioItems.filter((p) => p.id !== item.id).slice(0, 3);
 

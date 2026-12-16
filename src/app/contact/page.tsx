@@ -25,7 +25,7 @@ function InstagramIcon({ size = 18, className = "" }: { size?: number; className
 export default async function ContactPage() {
   const s = await getSettings();
   const brand = s.brand || "ACUK";
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || s.whatsapp;
+  const wa = s.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   return (
     <PublicShell settings={s}>
       <section className="section-pad bg-[#f9f3f5]">

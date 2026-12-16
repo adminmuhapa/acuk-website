@@ -15,6 +15,8 @@ const empty: Receipt = {
 export default function AdminReceipts() {
   const items = useStore((s) => s.receipts);
   const invoices = useStore((s) => s.invoices);
+  const settings = useStore((s) => s.settings);
+  const brand = settings.brand || "ACUK";
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<Receipt>(empty);
   const [editing, setEditing] = useState<string | null>(null);
@@ -43,7 +45,7 @@ export default function AdminReceipts() {
       doc.setDrawColor(142, 116, 163); doc.setLineWidth(0.5); doc.rect(8, 8, w - 16, h - 16);
       doc.setDrawColor(231, 225, 236); doc.setLineWidth(0.2); doc.rect(10, 10, w - 20, h - 20);
       doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.setTextColor(109, 79, 130);
-      doc.text("ACUK", 18, 24);
+      doc.text(brand, 18, 24);
       doc.setFontSize(9); doc.setFont("helvetica", "normal"); doc.setTextColor(110, 100, 117);
       doc.text("Custom Fashion & Tailoring", 18, 30);
       doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(43, 36, 51);
@@ -75,7 +77,7 @@ export default function AdminReceipts() {
       doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(110, 100, 117);
       doc.text("Penerima,", w - 55, h - 38);
       doc.line(w - 65, h - 18, w - 20, h - 18);
-      doc.text("ACUK", w - 48, h - 13);
+      doc.text(brand, w - 48, h - 13);
 
       doc.save(`${r.receipt_no}.pdf`);
     });
@@ -171,7 +173,7 @@ export default function AdminReceipts() {
                 <div className="relative">
                   <div className="flex items-start justify-between gap-3 sm:gap-6 border-b border-[#e7dce1] pb-4 sm:pb-6">
                     <div className="min-w-0">
-                      <p className="font-display text-2xl sm:text-4xl tracking-[0.12em] sm:tracking-[0.14em] text-[#29272c]">ACUK<span className="text-[#a77bce]">.</span></p>
+                      <p className="font-display text-2xl sm:text-4xl tracking-[0.12em] sm:tracking-[0.14em] text-[#29272c] break-words">{brand}<span className="text-[#a77bce]">.</span></p>
                       <p className="text-xs sm:text-sm text-[#6a6368] mt-1.5 sm:mt-2">Custom Fashion & Tailoring</p>
                     </div>
                     <div className="text-right shrink-0">
@@ -200,7 +202,7 @@ export default function AdminReceipts() {
                     </div>
                     <div className="text-center self-end">
                       <p className="text-xs sm:text-sm text-[#6a6368] mb-10 sm:mb-16">Penerima,</p>
-                      <div className="border-t border-[#dbccd1] pt-2 px-6 sm:px-8 text-xs sm:text-sm font-medium text-[#29272c]">ACUK</div>
+                      <div className="border-t border-[#dbccd1] pt-2 px-6 sm:px-8 text-xs sm:text-sm font-medium text-[#29272c]">{brand}</div>
                     </div>
                   </div>
                 </div>

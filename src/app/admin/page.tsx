@@ -11,6 +11,7 @@ export default function AdminDashboard() {
   const customers = useStore((s) => s.customers);
   const invoices = useStore((s) => s.invoices);
   const portfolio = useStore((s) => s.portfolio);
+  const brand = useStore((s) => s.settings.brand) || "ACUK";
 
   const totalRevenue = invoices.reduce((sum, i) => sum + (i.paid || 0), 0);
   const pending = orders.filter((o) => o.progress < 100).length;
@@ -91,7 +92,7 @@ export default function AdminDashboard() {
 
         <div className="card p-5 sm:p-6">
           <h2 className="font-display text-xl text-[#29272c]">Ringkasan</h2>
-          <p className="text-sm text-[#8b8288] mt-1">Snapshot bisnis ACUK</p>
+          <p className="text-sm text-[#8b8288] mt-1">Snapshot bisnis {brand}</p>
 
           <div className="mt-6 space-y-4">
             <div className="flex items-center justify-between py-3 border-b border-[#eadfe4]">

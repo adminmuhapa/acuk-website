@@ -20,6 +20,8 @@ function calcTotal(items: { name: string; qty: number; price: number }[]) {
 export default function AdminInvoices() {
   const items = useStore((s) => s.invoices);
   const orders = useStore((s) => s.orders);
+  const settings = useStore((s) => s.settings);
+  const brand = settings.brand || "ACUK";
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<Invoice>(empty);
   const [editing, setEditing] = useState<string | null>(null);
@@ -52,7 +54,7 @@ export default function AdminInvoices() {
       const pageW = doc.internal.pageSize.getWidth();
       let y = 20;
       doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.setTextColor(109, 79, 130);
-      doc.text("ACUK", 20, y);
+      doc.text(brand, 20, y);
       doc.setFontSize(10); doc.setTextColor(110, 100, 117); doc.setFont("helvetica", "normal");
       doc.text("Custom Fashion & Tailoring", 20, y + 6);
       doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(43, 36, 51);
@@ -86,7 +88,7 @@ export default function AdminInvoices() {
       doc.text("Sisa", 140, y); doc.text(formatRupiah(Math.max(0, inv.total - inv.paid)), pageW - 22, y, { align: "right" });
       y += 14; doc.setTextColor(110, 100, 117); doc.setFont("helvetica", "normal"); doc.setFontSize(9);
       if (inv.notes) { doc.text(`Catatan: ${inv.notes}`, 20, y); y += 6; }
-      doc.text("Terima kasih telah mempercayakan busana Anda kepada ACUK.", 20, y + 10);
+      doc.text(`Terima kasih telah mempercayakan busana Anda kepada ${brand}.`, 20, y + 10);
       doc.save(`${inv.invoice_no}.pdf`);
     });
   }
@@ -188,7 +190,7 @@ export default function AdminInvoices() {
             <div className="p-5 sm:p-8 md:p-10 print-area" id="invoice-print">
               <div className="flex items-start justify-between gap-3 sm:gap-6 border-b border-[#e7dce1] pb-5 sm:pb-6">
                 <div className="min-w-0">
-                  <p className="font-display text-2xl sm:text-4xl tracking-[0.12em] sm:tracking-[0.14em] text-[#29272c]">ACUK<span className="text-[#a77bce]">.</span></p>
+                  <p className="font-display text-2xl sm:text-4xl tracking-[0.12em] sm:tracking-[0.14em] text-[#29272c] break-words">{brand}<span className="text-[#a77bce]">.</span></p>
                   <p className="text-xs sm:text-sm text-[#6a6368] mt-1.5 sm:mt-2">Custom Fashion & Tailoring</p>
                 </div>
                 <div className="text-right shrink-0">
@@ -232,7 +234,7 @@ export default function AdminInvoices() {
                 </div>
               </div>
               {view.notes && <p className="mt-6 sm:mt-8 text-sm text-[#6a6368]"><span className="font-medium text-[#29272c]">Catatan:</span> {view.notes}</p>}
-              <p className="mt-7 sm:mt-10 text-xs sm:text-sm text-[#8b8288] border-t border-[#eadfe4] pt-5">Terima kasih telah mempercayakan busana Anda kepada ACUK.</p>
+              <p className="mt-7 sm:mt-10 text-xs sm:text-sm text-[#8b8288] border-t border-[#eadfe4] pt-5">Terima kasih telah mempercayakan busana Anda kepada {brand}.</p>
             </div>
           </div>
         </div>

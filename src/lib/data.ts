@@ -12,16 +12,16 @@ import type {
 } from "./types";
 
 export const defaultSettings: SiteSettings = {
-  brand: "ACUK",
+  brand: "ACUK COLLECTION",
   tagline: "Show Your Personality Your Fashion Choice",
   whatsapp: "6289655375984",
   email: "acukcolection@gmail.com",
   instagram: "@acukcollection",
   address: "Indonesia",
   about_short:
-    "ACUK adalah fashion designer yang menghadirkan busana custom dengan sentuhan elegan, berkarakter, dan mewah untuk setiap momen berharga Anda.",
+    "ACUK COLLECTION adalah fashion designer yang menghadirkan busana custom dengan sentuhan elegan, berkarakter, dan mewah untuk setiap momen berharga Anda.",
   about_story:
-    "Berawal dari kecintaan pada detail dan keindahan kain, ACUK hadir untuk mewujudkan busana yang bukan hanya indah dipandang, tetapi juga mencerminkan karakter pemakainya.\n\nSetiap karya dibuat dengan proses yang teliti — mulai dari konsultasi desain, pemilihan bahan, hingga jahitan akhir. Bagi ACUK, busana adalah cara untuk merayakan kepercayaan diri dan keanggunan yang berkarakter.\n\nDari busana sehari-hari hingga gaun untuk momen spesial, ACUK berkomitmen menghadirkan hasil yang rapi, nyaman, dan berkesan.",
+    "Berawal dari kecintaan pada detail dan keindahan kain, ACUK COLLECTION hadir untuk mewujudkan busana yang bukan hanya indah dipandang, tetapi juga mencerminkan karakter pemakainya.\n\nSetiap karya dibuat dengan proses yang teliti — mulai dari konsultasi desain, pemilihan bahan, hingga jahitan akhir. Bagi ACUK COLLECTION, busana adalah cara untuk merayakan kepercayaan diri dan keanggunan yang berkarakter.\n\nDari busana sehari-hari hingga gaun untuk momen spesial, ACUK COLLECTION berkomitmen menghadirkan hasil yang rapi, nyaman, dan berkesan.",
 };
 
 export const portfolioItems: PortfolioItem[] = [

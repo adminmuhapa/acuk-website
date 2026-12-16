@@ -24,7 +24,7 @@ const iconMap: Record<string, React.ReactNode> = {
 export default async function ServicesPage() {
   const [services, settings] = await Promise.all([getServices(), getSettings()]);
   const brand = settings.brand || "ACUK";
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
+  const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi layanan.`)}`;
 
   return (

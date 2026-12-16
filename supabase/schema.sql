@@ -211,14 +211,15 @@ grant select on public.site_settings, public.profile, public.portfolio, public.g
 grant select, insert, update, delete on public.site_settings, public.profile, public.portfolio, public.gallery, public.fashion_shows, public.services to authenticated;
 grant select, insert, update, delete on public.customers, public.orders, public.order_progress, public.invoices, public.payments, public.receipts to authenticated;
 
--- Admin (authenticated) full access
+-- Admin full access: hanya user authenticated dengan email admin terdaftar.
+-- Ganti email di bawah bila akun admin berganti.
 do $$
 declare t text;
 begin
   foreach t in array array['site_settings','profile','portfolio','gallery','fashion_shows','services','customers','orders','order_progress','invoices','payments','receipts']
   loop
     execute format('drop policy if exists "admin all" on public.%I', t);
-    execute format('create policy "admin all" on public.%I for all using (auth.role() = ''authenticated'') with check (auth.role() = ''authenticated'')', t);
+    execute format('create policy "admin all" on public.%I for all to authenticated using (lower(auth.jwt() ->> ''email'') = ''acukcolection@gmail.com'') with check (lower(auth.jwt() ->> ''email'') = ''acukcolection@gmail.com'')', t);
   end loop;
 end $$;
 
@@ -367,10 +368,10 @@ drop policy if exists "acuk media public read" on storage.objects;
 create policy "acuk media public read" on storage.objects for select using (bucket_id = 'acuk-media');
 
 drop policy if exists "acuk media auth insert" on storage.objects;
-create policy "acuk media auth insert" on storage.objects for insert to authenticated with check (bucket_id = 'acuk-media');
+create policy "acuk media auth insert" on storage.objects for insert to authenticated with check (bucket_id = 'acuk-media' and lower(auth.jwt() ->> 'email') = 'acukcolection@gmail.com');
 
 drop policy if exists "acuk media auth update" on storage.objects;
-create policy "acuk media auth update" on storage.objects for update to authenticated using (bucket_id = 'acuk-media') with check (bucket_id = 'acuk-media');
+create policy "acuk media auth update" on storage.objects for update to authenticated using (bucket_id = 'acuk-media' and lower(auth.jwt() ->> 'email') = 'acukcolection@gmail.com') with check (bucket_id = 'acuk-media' and lower(auth.jwt() ->> 'email') = 'acukcolection@gmail.com');
 
 drop policy if exists "acuk media auth delete" on storage.objects;
-create policy "acuk media auth delete" on storage.objects for delete to authenticated using (bucket_id = 'acuk-media');
+create policy "acuk media auth delete" on storage.objects for delete to authenticated using (bucket_id = 'acuk-media' and lower(auth.jwt() ->> 'email') = 'acukcolection@gmail.com');

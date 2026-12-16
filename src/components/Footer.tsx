@@ -16,7 +16,7 @@ function InstagramIcon({ size = 15, className = "" }: { size?: number; className
 export default function Footer({ settings }: { settings: SiteSettings }) {
   const s = settings;
   const brand = s.brand || "ACUK";
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || s.whatsapp;
+  const wa = s.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   return (
     <footer className="mt-auto px-3 pb-3 md:px-5 md:pb-5">
       <div className="bg-[#29272c] text-[#f4eff1] rounded-[36px] md:rounded-[48px] overflow-hidden relative">

@@ -22,7 +22,7 @@ export default async function Home() {
     getSettings(),
   ]);
   const brand = settings.brand || "ACUK";
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
+  const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi/pesan busana custom.`)}`;
   const featured = (portfolioItems.filter((p) => p.featured).length ? portfolioItems.filter((p) => p.featured) : portfolioItems).slice(0, 3);
   const show = fashionShows[0];

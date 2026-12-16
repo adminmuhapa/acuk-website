@@ -3,7 +3,7 @@ import type { SiteSettings } from "@/lib/types";
 
 export default function WhatsAppFloat({ settings }: { settings: SiteSettings }) {
   const brand = settings.brand || "ACUK";
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp || "6289655375984";
+  const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   const href = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi/pesan busana.`)}`;
   return (
     <a
