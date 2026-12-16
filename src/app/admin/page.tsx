@@ -1,0 +1,127 @@
+﻿"use client";
+
+import Link from "next/link";
+import { ShoppingBag, Users, Wallet, TrendingUp, ArrowRight, Package } from "lucide-react";
+import AdminShell from "@/components/admin/AdminShell";
+import { useStore } from "@/lib/admin-store";
+import { formatRupiah, formatDateShort } from "@/lib/data";
+
+export default function AdminDashboard() {
+  const orders = useStore((s) => s.orders);
+  const customers = useStore((s) => s.customers);
+  const invoices = useStore((s) => s.invoices);
+  const portfolio = useStore((s) => s.portfolio);
+
+  const totalRevenue = invoices.reduce((sum, i) => sum + (i.paid || 0), 0);
+  const pending = orders.filter((o) => o.progress < 100).length;
+  const completed = orders.filter((o) => o.progress >= 100).length;
+  const recent = [...orders].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at)).slice(0, 5);
+
+  const stats = [
+    { label: "Total Pesanan", value: orders.length, note: `${pending} aktif`, icon: ShoppingBag, color: "bg-[#f3eef7] text-[#6d4f82]" },
+    { label: "Pelanggan", value: customers.length, note: "terdaftar", icon: Users, color: "bg-[#f6f2fb] text-[#8a6fa8]" },
+    { label: "Pemasukan", value: formatRupiah(totalRevenue), note: "total diterima", icon: Wallet, color: "bg-[#f2f8f4] text-[#6a9a7b]" },
+    { label: "Selesai", value: completed, note: `dari ${orders.length} pesanan`, icon: TrendingUp, color: "bg-[#fbf7f0] text-[#b08a5a]" },
+  ];
+
+  return (
+    <AdminShell title="Dashboard">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {stats.map((s) => {
+          const Icon = s.icon;
+          return (
+            <div key={s.label} className="card p-5">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-sm text-[#6e6475]">{s.label}</p>
+                  <p className="mt-2 text-2xl font-semibold text-[#2b2433] font-display tracking-tight">{s.value}</p>
+                  <p className="mt-1 text-xs text-[#9a93a0]">{s.note}</p>
+                </div>
+                <div className={`w-11 h-11 rounded-full flex items-center justify-center ${s.color}`}>
+                  <Icon size={20} />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="grid xl:grid-cols-3 gap-6 mt-6">
+        <div className="card xl:col-span-2">
+          <div className="px-6 py-5 border-b border-[#ece7f0] flex items-center justify-between gap-4">
+            <div>
+              <h2 className="font-display text-xl text-[#2b2433]">Pesanan Terbaru</h2>
+              <p className="text-sm text-[#8a8291] mt-1">Pantau pesanan yang masuk</p>
+            </div>
+            <Link href="/admin/orders" className="text-sm text-[#6d4f82] font-medium hover:underline inline-flex items-center gap-1">
+              Lihat semua <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Layanan</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recent.map((o) => (
+                  <tr key={o.id}>
+                    <td className="font-medium text-[#2b2433]">{o.order_code}</td>
+                    <td>{o.customer_name}</td>
+                    <td className="text-[#6e6475]">{o.service}</td>
+                    <td>
+                      <span className={`badge ${o.progress >= 100 ? "badge-green" : o.progress >= 50 ? "badge-gold" : "badge-pink"}`}>
+                        {o.status}
+                      </span>
+                    </td>
+                    <td className="font-medium">{formatRupiah(o.total)}</td>
+                  </tr>
+                ))}
+                {recent.length === 0 && (
+                  <tr><td colSpan={5} className="text-center text-[#8a8291] py-10">Belum ada pesanan.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="card p-6">
+          <h2 className="font-display text-xl text-[#2b2433]">Ringkasan</h2>
+          <p className="text-sm text-[#8a8291] mt-1">Snapshot bisnis ACUK</p>
+
+          <div className="mt-6 space-y-4">
+            <div className="flex items-center justify-between py-3 border-b border-[#ece7f0]">
+              <span className="text-sm text-[#6e6475]">Portfolio</span>
+              <span className="font-semibold text-[#2b2433]">{portfolio.length} karya</span>
+            </div>
+            <div className="flex items-center justify-between py-3 border-b border-[#ece7f0]">
+              <span className="text-sm text-[#6e6475]">Invoice belum lunas</span>
+              <span className="font-semibold text-[#6d4f82]">{invoices.filter((i) => i.status !== "Lunas").length}</span>
+            </div>
+            <div className="flex items-center justify-between py-3 border-b border-[#ece7f0]">
+              <span className="text-sm text-[#6e6475]">Order aktif</span>
+              <span className="font-semibold text-[#2b2433]">{pending}</span>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <span className="text-sm text-[#6e6475]">Total tagihan</span>
+              <span className="font-semibold text-[#2b2433]">{formatRupiah(invoices.reduce((s, i) => s + i.total, 0))}</span>
+            </div>
+          </div>
+
+          <div className="mt-6 p-4 bg-[#f8f6fa] rounded border border-[#ece7f0]">
+            <p className="text-sm font-medium text-[#2b2433] flex items-center gap-2"><Package size={16} className="text-[#9a86ab]" /> Tips</p>
+            <p className="text-xs text-[#6e6475] mt-2 leading-6">
+              Gunakan menu <b>Orders</b> untuk update progres, lalu customer bisa melacak pesanan lewat halaman <b>/track</b>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </AdminShell>
+  );
+}
+
