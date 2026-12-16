@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { defaultSettings } from "@/lib/data";
+import type { SiteSettings } from "@/lib/types";
 
 function InstagramIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
   return (
@@ -13,8 +13,9 @@ function InstagramIcon({ size = 15, className = "" }: { size?: number; className
   );
 }
 
-export default function Footer() {
-  const s = defaultSettings;
+export default function Footer({ settings }: { settings: SiteSettings }) {
+  const s = settings;
+  const brand = s.brand || "ACUK";
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || s.whatsapp;
   return (
     <footer className="mt-auto px-3 pb-3 md:px-5 md:pb-5">
@@ -27,10 +28,10 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <span className="w-12 h-12 rounded-full bg-white/95 flex items-center justify-center shadow-lg shadow-black/20 shrink-0">
-                <Image src="/logo.png" alt="Logo ACUK" width={34} height={35} className="w-8 h-auto" />
+                <Image src="/logo.png" alt={`Logo ${brand}`} width={34} height={35} className="w-8 h-auto" />
               </span>
-              <div className="font-display text-3xl tracking-[0.18em] text-white">
-                ACUK<span className="text-[#c9829b]">.</span>
+              <div className="font-display text-2xl sm:text-3xl tracking-[0.12em] sm:tracking-[0.18em] text-white min-w-0 break-words">
+                {brand}<span className="text-[#c9829b]">.</span>
               </div>
             </div>
             <p className="mt-5 text-sm leading-7 text-[#ded7da] max-w-xs">
@@ -79,7 +80,7 @@ export default function Footer() {
         </div>
         <div className="relative border-t border-white/10">
           <div className="container-shell py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#d6cfd2]">
-            <p>© {new Date().getFullYear()} ACUK. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {brand}. All rights reserved.</p>
             <Link href="/admin/login" className="px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Admin</Link>
           </div>
         </div>

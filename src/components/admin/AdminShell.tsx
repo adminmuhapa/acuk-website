@@ -9,7 +9,7 @@ import {
   FileText, ReceiptText, BarChart3, Settings, LogOut, Menu, X, Eye
 } from "lucide-react";
 import { hasSupabase, createClient } from "@/lib/supabase/client";
-import { hydrateFromSupabase } from "@/lib/admin-store";
+import { hydrateFromSupabase, useStore } from "@/lib/admin-store";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const nav = [
@@ -31,6 +31,7 @@ export default function AdminShell({ children, title, action }: { children: Reac
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const brand = useStore((s) => s.settings.brand) || "ACUK";
 
   useEffect(() => {
     let active = true;
@@ -97,7 +98,7 @@ export default function AdminShell({ children, title, action }: { children: Reac
   if (!ready) {
     return (
       <div className="admin-loading min-h-screen bg-[#fbf7f9] flex flex-col items-center justify-center gap-3 text-[#6a6368]">
-        <Image src="/logo.png" alt="ACUK" width={56} height={57} className="h-14 w-auto drop-shadow-[0_8px_16px_rgba(134,37,67,0.2)]" />
+        <Image src="/logo.png" alt={brand} width={56} height={57} className="h-14 w-auto drop-shadow-[0_8px_16px_rgba(134,37,67,0.2)]" />
         <span className="text-sm">Memuat dashboard...</span>
       </div>
     );
@@ -108,9 +109,9 @@ export default function AdminShell({ children, title, action }: { children: Reac
       <div className="flex flex-col h-full">
         <div className={`${drawer ? "h-[76px]" : "h-[84px]"} px-5 flex items-center gap-2 border-b border-[#f3e8ed] shrink-0`}>
           <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 min-w-0">
-            <Image src="/logo.png" alt="Logo ACUK" width={36} height={37} className="h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.16)]" />
-            <span className="font-display text-[20px] sm:text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none whitespace-nowrap">
-              ACUK<span className="text-[#862543]">.</span>
+            <Image src="/logo.png" alt={`Logo ${brand}`} width={36} height={37} className="h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.16)]" />
+            <span className="font-display text-[18px] sm:text-[20px] xl:text-[22px] tracking-[0.1em] xl:tracking-[0.14em] text-[#29272c] font-semibold leading-none whitespace-nowrap truncate max-w-[120px] sm:max-w-[150px] xl:max-w-[170px]">
+              {brand}<span className="text-[#862543]">.</span>
             </span>
           </Link>
           {drawer ? (

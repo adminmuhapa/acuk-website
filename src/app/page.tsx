@@ -21,13 +21,14 @@ export default async function Home() {
     getFashionShows(),
     getSettings(),
   ]);
+  const brand = settings.brand || "ACUK";
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
-  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi/pesan busana custom.")}`;
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi/pesan busana custom.`)}`;
   const featured = (portfolioItems.filter((p) => p.featured).length ? portfolioItems.filter((p) => p.featured) : portfolioItems).slice(0, 3);
   const show = fashionShows[0];
 
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#f9f3f5]">
         <div className="absolute inset-0 pointer-events-none">
@@ -42,7 +43,7 @@ export default async function Home() {
               <span className="block text-[#862543] italic">your fashion choice.</span>
             </h1>
             <p className="mt-5 sm:mt-7 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-[#6a6368] max-w-lg">
-              ACUK menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan —
+              {brand} menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan —
               untuk setiap momen berharga Anda.
             </p>
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
@@ -73,7 +74,7 @@ export default async function Home() {
             <div className="relative aspect-[4/5] max-h-[440px] sm:max-h-none rounded-[40px] sm:rounded-[56px] overflow-hidden border-[5px] sm:border-[6px] border-white bg-[#f0e2e7] shadow-[0_30px_60px_-30px_rgba(134,37,67,0.45)]">
               <Image
                 src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1400&auto=format&fit=crop"
-                alt="ACUK fashion"
+                alt={`${brand} fashion`}
                 fill
                 className="object-cover"
                 priority
@@ -82,7 +83,7 @@ export default async function Home() {
             </div>
             <div className="absolute -left-6 bottom-10 bg-white/95 backdrop-blur rounded-[28px] border border-[#f1e4e9] p-5 shadow-[0_24px_50px_-24px_rgba(134,37,67,0.4)] max-w-[240px] hidden md:block">
               <p className="font-display text-xl text-[#29272c] leading-snug">"Busana yang mencerminkan dirimu."</p>
-              <p className="text-xs tracking-[0.14em] uppercase text-[#862543] mt-3">— ACUK</p>
+              <p className="text-xs tracking-[0.14em] uppercase text-[#862543] mt-3">— {brand}</p>
             </div>
           </div>
         </div>
@@ -95,7 +96,7 @@ export default async function Home() {
             <div className="aspect-[4/5] max-h-[440px] sm:max-h-none relative rounded-[36px] sm:rounded-[40px] overflow-hidden border-[5px] sm:border-[6px] border-white bg-[#f7eaef] shadow-[0_30px_60px_-30px_rgba(134,37,67,0.4)]">
               <Image
                 src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1200&auto=format&fit=crop"
-                alt="Proses desain ACUK"
+                alt={`Proses desain ${brand}`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -107,7 +108,7 @@ export default async function Home() {
             </div>
           </div>
           <div>
-            <p className="eyebrow">Tentang ACUK</p>
+            <p className="eyebrow">Tentang {brand}</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mt-3 sm:mt-4 text-[#29272c]">
               Lebih dari sekadar busana, ini tentang <span className="italic text-[#862543]">karaktermu.</span>
             </h2>
@@ -119,7 +120,7 @@ export default async function Home() {
               jahitan akhir — supaya kamu mendapatkan busana yang nyaman, pas, dan percaya diri memakainya.
             </p>
             <Link href="/about" className="btn-outline mt-7 sm:mt-9">
-              Kenali ACUK lebih dekat <ArrowRight size={16} />
+              Kenali {brand} lebih dekat <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -132,7 +133,7 @@ export default async function Home() {
             <SectionHeading
               align="left"
               eyebrow="Portfolio"
-              title="Karya pilihan ACUK"
+              title={`Karya pilihan ${brand}`}
               desc="Setiap desain dibuat khusus untuk menghadirkan versi terbaik dari dirimu."
             />
             <Link href="/portfolio" className="btn-outline shrink-0 w-fit">Lihat semua</Link>
@@ -163,7 +164,7 @@ export default async function Home() {
         <div className="container-shell">
           <SectionHeading
             eyebrow="Layanan"
-            title="Apa yang bisa ACUK buat untukmu"
+            title={`Apa yang bisa ${brand} buat untukmu`}
             desc="Dari konsultasi desain hingga jahitan akhir, semuanya dikerjakan dengan perhatian pada detail."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10 sm:mt-14">
@@ -231,7 +232,7 @@ export default async function Home() {
                 Punya ide busana impian? <span className="italic text-[#e8c6d1]">Mari wujudkan.</span>
               </h2>
               <p className="mt-4 sm:mt-6 text-sm sm:text-base text-[#ded7da] leading-7 sm:leading-8">
-                Ceritakan kebutuhanmu lewat WhatsApp. ACUK akan bantu dari konsultasi desain sampai busana siap dipakai.
+                Ceritakan kebutuhanmu lewat WhatsApp. {brand} akan bantu dari konsultasi desain sampai busana siap dipakai.
               </p>
               <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
                 <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary !bg-[#c9829b] !border-[#c9829b] !text-[#29272c] hover:!bg-[#e0a3b7] !shadow-[0_16px_32px_-14px_rgba(201,130,155,0.65)]">

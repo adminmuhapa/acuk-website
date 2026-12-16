@@ -1,19 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import PublicShell from "@/components/PublicShell";
-import { getPortfolio } from "@/lib/content";
+import { getPortfolio, getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Koleksi karya busana custom ACUK — elegan, berkarakter, dan dibuat khusus.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: "Portfolio",
+    description: `Koleksi karya busana custom ${settings.brand} — elegan, berkarakter, dan dibuat khusus.`,
+  };
+}
 
 export default async function PortfolioPage() {
-  const portfolioItems = await getPortfolio();
+  const [portfolioItems, settings] = await Promise.all([getPortfolio(), getSettings()]);
+  const brand = settings.brand || "ACUK";
   const categories = ["Semua", ...Array.from(new Set(portfolioItems.map((p) => p.category).filter(Boolean)))];
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
           <p className="eyebrow">Portfolio</p>
@@ -22,7 +26,7 @@ export default async function PortfolioPage() {
               Karya yang berbicara lewat <span className="italic text-[#862543]">detail.</span>
             </h1>
             <p className="text-sm sm:text-base text-[#6a6368] max-w-md leading-7">
-              Jelajahi koleksi busana custom yang pernah dibuat ACUK — dari casual, kebaya, hingga bridal.
+              Jelajahi koleksi busana custom yang pernah dibuat {brand} — dari casual, kebaya, hingga bridal.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 sm:gap-3 mt-7 sm:mt-10">

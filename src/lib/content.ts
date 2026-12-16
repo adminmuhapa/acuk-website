@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import {
   portfolioItems as demoPortfolio,
@@ -75,23 +76,23 @@ export async function getServices(): Promise<Service[]> {
   }
 }
 
-export async function getSettings(): Promise<SiteSettings> {
+export const getSettings = cache(async (): Promise<SiteSettings> => {
   if (!supabaseConfigured()) return defaultSettings;
   try {
     const client = await sb();
     const { data, error } = await client.from("site_settings").select("*").eq("id", "default").maybeSingle();
     if (error || !data) return defaultSettings;
     return {
-      brand: str(data.brand) || "ACUK",
-      tagline: str(data.tagline),
+      brand: str(data.brand).trim() || "ACUK",
+      tagline: str(data.tagline) || defaultSettings.tagline,
       whatsapp: str(data.whatsapp) || defaultSettings.whatsapp,
-      email: str(data.email),
-      instagram: str(data.instagram),
-      address: str(data.address),
-      about_short: str(data.about_short),
-      about_story: str(data.about_story),
+      email: str(data.email) || defaultSettings.email,
+      instagram: str(data.instagram) || defaultSettings.instagram,
+      address: str(data.address) || defaultSettings.address,
+      about_short: str(data.about_short) || defaultSettings.about_short,
+      about_story: str(data.about_story) || defaultSettings.about_story,
     };
   } catch {
     return defaultSettings;
   }
-}
+});

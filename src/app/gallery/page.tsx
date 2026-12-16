@@ -1,17 +1,20 @@
 import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
-import { getGallery } from "@/lib/content";
+import { getGallery, getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Galeri foto karya, proses, dan detail busana ACUK.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: "Gallery",
+    description: `Galeri foto karya, proses, dan detail busana ${settings.brand}.`,
+  };
+}
 
 export default async function GalleryPage() {
-  const galleryItems = await getGallery();
+  const [galleryItems, settings] = await Promise.all([getGallery(), getSettings()]);
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
           <p className="eyebrow">Gallery</p>

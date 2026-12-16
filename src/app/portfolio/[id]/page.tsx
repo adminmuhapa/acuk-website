@@ -22,12 +22,13 @@ export default async function PortfolioDetailPage({ params }: Props) {
   const item = portfolioItems.find((p) => p.id === id);
   if (!item) notFound();
 
+  const brand = settings.brand || "ACUK";
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
-  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ACUK, saya tertarik dengan karya "${item.name}". Boleh konsultasi?`)}`;
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya tertarik dengan karya "${item.name}". Boleh konsultasi?`)}`;
   const others = portfolioItems.filter((p) => p.id !== item.id).slice(0, 3);
 
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
           <Link href="/portfolio" className="inline-flex items-center gap-2 px-4 py-2 -ml-1 rounded-full text-xs sm:text-sm text-[#6a6368] hover:text-[#862543] hover:bg-white/70 mb-5 sm:mb-8 transition-colors">
@@ -62,7 +63,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
                 )}
                 <div className="flex gap-4 sm:gap-6 text-xs sm:text-sm">
                   <span className="text-[#8b8288] w-24 sm:w-28 shrink-0">Dibuat oleh</span>
-                  <span className="text-[#29272c] font-medium">ACUK</span>
+                  <span className="text-[#29272c] font-medium">{brand}</span>
                 </div>
               </div>
 

@@ -4,10 +4,13 @@ import SectionHeading from "@/components/SectionHeading";
 import { getServices, getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Layanan ACUK: custom design, tailoring, kebaya, bridal, alteration, dan konsultasi fashion.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: "Services",
+    description: `Layanan ${settings.brand}: custom design, tailoring, kebaya, bridal, alteration, dan konsultasi fashion.`,
+  };
+}
 
 const iconMap: Record<string, React.ReactNode> = {
   sparkles: <Sparkles size={24} />,
@@ -20,11 +23,12 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export default async function ServicesPage() {
   const [services, settings] = await Promise.all([getServices(), getSettings()]);
+  const brand = settings.brand || "ACUK";
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp;
-  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi layanan.")}`;
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi layanan.`)}`;
 
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell max-w-3xl">
           <p className="eyebrow">Layanan</p>
@@ -33,7 +37,7 @@ export default async function ServicesPage() {
           </h1>
           <p className="mt-5 sm:mt-6 text-sm sm:text-base leading-7 sm:leading-8 text-[#6a6368] max-w-2xl">
             Apapun kebutuhan busanamu — dari desain custom, jahit, kebaya, hingga gaun spesial —
-            ACUK siap membantu mewujudkannya dengan hasil yang rapi dan elegan.
+            {brand} siap membantu mewujudkannya dengan hasil yang rapi dan elegan.
           </p>
         </div>
       </section>
@@ -64,7 +68,7 @@ export default async function ServicesPage() {
               align="left"
               eyebrow="Cara Pemesanan"
               title="Mudah, personal, dan transparan."
-              desc="Kamu bisa mulai hanya dengan chat WhatsApp. Ceritakan idemu, sisanya biar ACUK bantu."
+              desc={`Kamu bisa mulai hanya dengan chat WhatsApp. Ceritakan idemu, sisanya biar ${brand} bantu.`}
             />
             <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary mt-7 sm:mt-10">
               Mulai konsultasi <ArrowRight size={16} />
@@ -72,7 +76,7 @@ export default async function ServicesPage() {
           </div>
           <div className="space-y-3.5 sm:space-y-5">
             {[
-              "Hubungi ACUK via WhatsApp dan ceritakan kebutuhanmu.",
+              `Hubungi ${brand} via WhatsApp dan ceritakan kebutuhanmu.`,
               "Konsultasi desain, bahan, dan estimasi biaya.",
               "Pengukuran dan konfirmasi detail pesanan.",
               "Proses pengerjaan dengan update progres yang bisa dilacak.",

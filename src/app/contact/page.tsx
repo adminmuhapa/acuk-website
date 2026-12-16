@@ -4,10 +4,13 @@ import ContactForm from "@/components/ContactForm";
 import { getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Hubungi ACUK untuk konsultasi busana custom, pemesanan, dan pertanyaan lainnya.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: "Contact",
+    description: `Hubungi ${settings.brand} untuk konsultasi busana custom, pemesanan, dan pertanyaan lainnya.`,
+  };
+}
 
 function InstagramIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
   return (
@@ -21,9 +24,10 @@ function InstagramIcon({ size = 18, className = "" }: { size?: number; className
 
 export default async function ContactPage() {
   const s = await getSettings();
+  const brand = s.brand || "ACUK";
   const wa = process.env.NEXT_PUBLIC_WA_NUMBER || s.whatsapp;
   return (
-    <PublicShell>
+    <PublicShell settings={s}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
           <p className="eyebrow">Contact</p>
@@ -31,7 +35,7 @@ export default async function ContactPage() {
             Mari mulai <span className="italic text-[#862543]">percakapan.</span>
           </h1>
           <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] max-w-xl leading-7">
-            Punya ide busana atau ingin konsultasi? Hubungi ACUK lewat WhatsApp atau kirim pesan di sini.
+            Punya ide busana atau ingin konsultasi? Hubungi {brand} lewat WhatsApp atau kirim pesan di sini.
           </p>
         </div>
       </section>
@@ -81,7 +85,7 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <ContactForm wa={wa} />
+          <ContactForm wa={wa} brand={brand} />
         </div>
       </section>
     </PublicShell>

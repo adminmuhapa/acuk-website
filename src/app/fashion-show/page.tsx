@@ -1,19 +1,23 @@
 import Image from "next/image";
 import { MapPin, Calendar } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
-import { getFashionShows } from "@/lib/content";
+import { getFashionShows, getSettings } from "@/lib/content";
 import { formatDate } from "@/lib/data";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Fashion Show",
-  description: "Dokumentasi fashion show dan kompetisi yang pernah diikuti ACUK.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: "Fashion Show",
+    description: `Dokumentasi fashion show dan kompetisi yang pernah diikuti ${settings.brand}.`,
+  };
+}
 
 export default async function FashionShowPage() {
-  const fashionShows = await getFashionShows();
+  const [fashionShows, settings] = await Promise.all([getFashionShows(), getSettings()]);
+  const brand = settings.brand || "ACUK";
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
           <p className="eyebrow">Fashion Show & Kompetisi</p>
@@ -21,7 +25,7 @@ export default async function FashionShowPage() {
             Jejak karya di <span className="italic text-[#862543]">panggung.</span>
           </h1>
           <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] max-w-xl leading-7">
-            Dokumentasi momen ketika karya ACUK tampil di fashion show dan kompetisi.
+            Dokumentasi momen ketika karya {brand} tampil di fashion show dan kompetisi.
           </p>
         </div>
       </section>

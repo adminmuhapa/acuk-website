@@ -6,19 +6,23 @@ import SectionHeading from "@/components/SectionHeading";
 import { getSettings } from "@/lib/content";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Kenali ACUK, fashion designer yang menghadirkan busana custom elegan dan berkarakter.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: "About",
+    description: `Kenali ${settings.brand}, fashion designer yang menghadirkan busana custom elegan dan berkarakter.`,
+  };
+}
 
 export default async function AboutPage() {
   const settings = await getSettings();
+  const brand = settings.brand || "ACUK";
   return (
-    <PublicShell>
+    <PublicShell settings={settings}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
           <div>
-            <p className="eyebrow">Tentang ACUK</p>
+            <p className="eyebrow">Tentang {brand}</p>
             <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-[1.05] mt-4 sm:mt-5 text-[#29272c]">
               Dibuat dengan hati, <span className="italic text-[#862543]">untukmu.</span>
             </h1>
@@ -29,7 +33,7 @@ export default async function AboutPage() {
           <div className="relative aspect-[4/5] max-h-[460px] sm:max-h-none rounded-[40px] sm:rounded-[56px] overflow-hidden border-[5px] sm:border-[6px] border-white bg-[#f0e2e7] shadow-[0_36px_70px_-30px_rgba(134,37,67,0.45)]">
             <Image
               src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1200&auto=format&fit=crop"
-              alt="Detail karya ACUK"
+              alt={`Detail karya ${brand}`}
               fill
               className="object-cover"
               priority
@@ -51,7 +55,7 @@ export default async function AboutPage() {
             />
           </div>
           <div>
-            <p className="eyebrow">Cerita ACUK</p>
+            <p className="eyebrow">Cerita {brand}</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mt-3 sm:mt-4 text-[#29272c]">
               Setiap jahitan punya cerita.
             </h2>

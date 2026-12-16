@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import type { SiteSettings } from "@/lib/types";
 
 const links = [
   { href: "/", label: "Home" },
@@ -17,25 +18,28 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ settings }: { settings: SiteSettings }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const brand = settings.brand || "ACUK";
+  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || settings.whatsapp || "6289655375984";
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi pesanan.`)}`;
 
   return (
     <header className="sticky top-0 z-40 pt-3 md:pt-4">
       <div className="container-shell">
         <div className="h-[64px] md:h-[72px] rounded-full bg-white/85 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_16px_38px_-24px_rgba(134,37,67,0.4),0_2px_6px_rgba(41,39,44,0.03)] pl-4 pr-2.5 sm:pl-5 sm:pr-4 flex items-center justify-between gap-3 sm:gap-4">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="ACUK — Home">
+          <Link href="/" className="flex items-center gap-2.5 min-w-0" aria-label={`${brand} — Home`}>
             <Image
               src="/logo.png"
-              alt="Logo ACUK"
+              alt={`Logo ${brand}`}
               width={40}
               height={41}
               priority
-              className="h-9 w-auto drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
+              className="h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
             />
-            <span className="font-display text-[20px] sm:text-[22px] tracking-[0.14em] text-[#29272c] font-semibold leading-none">
-              ACUK<span className="text-[#862543]">.</span>
+            <span className="font-display text-[17px] sm:text-[20px] xl:text-[22px] tracking-[0.08em] sm:tracking-[0.14em] text-[#29272c] font-semibold leading-none truncate max-w-[140px] sm:max-w-[240px] xl:max-w-none">
+              {brand}<span className="text-[#862543]">.</span>
             </span>
           </Link>
 
@@ -67,7 +71,7 @@ export default function Navbar() {
             </Link>
             <ThemeToggle />
             <a
-              href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
+              href={waHref}
               target="_blank"
               rel="noreferrer"
               className="btn-primary !py-3 !px-4 !text-[12px] !tracking-[0.06em] whitespace-nowrap"
@@ -119,7 +123,7 @@ export default function Navbar() {
                 <ThemeToggle />
               </div>
               <a
-                href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
+                href={waHref}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-primary w-full mt-2"

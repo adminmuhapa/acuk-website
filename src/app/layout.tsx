@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
+import { getSettings } from "@/lib/content";
 import "./globals.css";
 
 const display = Playfair_Display({
@@ -14,21 +15,27 @@ const body = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "ACUK — Custom Fashion & Tailoring",
-    template: "%s | ACUK",
-  },
-  description:
-    "ACUK adalah fashion designer yang menghadirkan karya busana custom, elegan, dan penuh karakter. Layanan desain, jahit, dan konsultasi fashion.",
-  keywords: ["fashion designer", "custom dress", "tailoring", "busana", "jahit", "ACUK"],
-  openGraph: {
-    title: "ACUK — Custom Fashion & Tailoring",
-    description: "Karya busana custom yang elegan dan penuh karakter.",
-    type: "website",
-    locale: "id_ID",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  const brand = settings.brand || "ACUK";
+  const description =
+    settings.about_short ||
+    `${brand} adalah fashion designer yang menghadirkan karya busana custom, elegan, dan penuh karakter. Layanan desain, jahit, dan konsultasi fashion.`;
+  return {
+    title: {
+      default: `${brand} — Custom Fashion & Tailoring`,
+      template: `%s | ${brand}`,
+    },
+    description,
+    keywords: ["fashion designer", "custom dress", "tailoring", "busana", "jahit", brand],
+    openGraph: {
+      title: `${brand} — Custom Fashion & Tailoring`,
+      description: settings.tagline || "Karya busana custom yang elegan dan penuh karakter.",
+      type: "website",
+      locale: "id_ID",
+    },
+  };
+}
 
 export default function RootLayout({
   children,

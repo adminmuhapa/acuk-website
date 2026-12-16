@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdminShell from "@/components/admin/AdminShell";
 import { useStore, setStore, resetStore } from "@/lib/admin-store";
 import { Save, RotateCcw } from "lucide-react";
@@ -12,10 +12,10 @@ export default function AdminSettings() {
   const [form, setForm] = useState(settings);
   const [saved, setSaved] = useState(false);
 
-  // sync when store hydrates
-  if (form.brand !== settings.brand && form.brand === "ACUK" && settings.brand !== "ACUK") {
+  // sync form when store hydrates from Supabase or updates after save
+  useEffect(() => {
     setForm(settings);
-  }
+  }, [settings]);
 
   function save() {
     setStore({ settings: form });
