@@ -28,8 +28,8 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
   return (
     <header className="sticky top-0 z-40 pt-3 md:pt-4">
       <div className="container-shell">
-        <div className="h-[64px] md:h-[72px] rounded-full bg-white/85 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_16px_38px_-24px_rgba(134,37,67,0.4),0_2px_6px_rgba(41,39,44,0.03)] pl-4 pr-2.5 sm:pl-5 sm:pr-4 flex items-center justify-between gap-3 sm:gap-4">
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0" aria-label={`${brand} — Home`}>
+        <div className="h-[64px] md:h-[72px] rounded-full bg-white/85 backdrop-blur-xl border border-[#f1e4e9] shadow-[0_16px_38px_-24px_rgba(134,37,67,0.4),0_2px_6px_rgba(41,39,44,0.03)] pl-4 pr-2.5 sm:pl-5 sm:pr-4 flex items-center justify-between gap-2 sm:gap-3 xl:gap-2">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 xl:gap-2 min-w-0" aria-label={`${brand} — Home`}>
             <Image
               src="/logo.png"
               alt={`Logo ${brand}`}
@@ -38,7 +38,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
               priority
               className="h-8 sm:h-9 w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(134,37,67,0.18)]"
             />
-            <span className="font-display text-[14px] min-[380px]:text-[15px] sm:text-[20px] xl:text-[22px] tracking-[0.02em] sm:tracking-[0.14em] text-[#29272c] font-semibold leading-none truncate max-w-[155px] sm:max-w-[260px] xl:max-w-none">
+            <span className="font-display text-[14px] min-[380px]:text-[15px] sm:text-[20px] xl:text-[19px] 2xl:text-[22px] tracking-[0.02em] sm:tracking-[0.14em] xl:tracking-[0.08em] 2xl:tracking-[0.14em] text-[#29272c] font-semibold leading-none truncate max-w-[155px] sm:max-w-[260px] xl:max-w-[230px] 2xl:max-w-none">
               {brand}<span className="text-[#862543]">.</span>
             </span>
           </Link>
@@ -50,7 +50,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`px-3 py-2 rounded-full text-[12px] tracking-[0.06em] uppercase transition-all whitespace-nowrap ${
+                  className={`px-3 xl:px-2 2xl:px-3 py-2 rounded-full text-[12px] xl:text-[11px] 2xl:text-[12px] tracking-[0.06em] uppercase transition-all whitespace-nowrap ${
                     active
                       ? "bg-[#f7e9ee] text-[#862543] font-semibold shadow-[inset_0_0_0_1px_#f3dde5]"
                       : "text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543]"
@@ -65,7 +65,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
           <div className="hidden xl:flex items-center gap-1">
             <Link
               href="/track"
-              className="px-3.5 py-2.5 rounded-full text-[12px] tracking-[0.06em] uppercase text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543] transition-colors whitespace-nowrap"
+              className="px-3.5 xl:px-2.5 2xl:px-3.5 py-2.5 rounded-full text-[12px] xl:text-[11px] 2xl:text-[12px] tracking-[0.06em] uppercase text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543] transition-colors whitespace-nowrap"
             >
               Lacak Pesanan
             </Link>
