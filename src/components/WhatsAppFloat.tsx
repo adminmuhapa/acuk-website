@@ -1,7 +1,7 @@
 ﻿import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppFloat() {
-  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || "6281234567890";
+  const wa = process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   const href = `https://wa.me/${wa}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi/pesan busana.")}`;
   return (
     <a

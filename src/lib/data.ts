@@ -13,8 +13,8 @@ import type {
 
 export const defaultSettings: SiteSettings = {
   brand: "ACUK",
-  tagline: "Elegance, Crafted for You",
-  whatsapp: "6281234567890",
+  tagline: "Show Your Personality Your Fashion Choice",
+  whatsapp: "6289655375984",
   email: "hello@acuk.id",
   instagram: "@acuk.studio",
   address: "Indonesia",

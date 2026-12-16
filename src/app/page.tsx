@@ -38,8 +38,8 @@ export default async function Home() {
           <div className="max-w-xl">
             <p className="eyebrow">Custom Fashion & Tailoring</p>
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.02] mt-5 text-[#2b2433]">
-              Elegance,
-              <span className="block text-[#6d4f82] italic">crafted for you.</span>
+              Show your personality,
+              <span className="block text-[#6d4f82] italic">your fashion choice.</span>
             </h1>
             <p className="mt-7 text-base md:text-lg leading-8 text-[#6e6475] max-w-lg">
               ACUK menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan —

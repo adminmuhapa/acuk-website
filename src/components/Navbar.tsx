@@ -48,7 +48,7 @@ export default function Navbar() {
             Lacak Pesanan
           </Link>
           <a
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6281234567890"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
+            href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
             target="_blank"
             rel="noreferrer"
             className="btn-primary !py-3 !px-5"
@@ -85,7 +85,7 @@ export default function Navbar() {
               Lacak Pesanan
             </Link>
             <a
-              href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6281234567890"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
+              href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984"}?text=${encodeURIComponent("Halo ACUK, saya ingin konsultasi pesanan.")}`}
               target="_blank"
               rel="noreferrer"
               className="btn-primary w-fit mt-2"
