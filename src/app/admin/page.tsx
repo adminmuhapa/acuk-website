@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShoppingBag, Users, Wallet, TrendingUp, ArrowRight, Package, Plus } from "lucide-react";
+import { ShoppingBag, Users, Wallet, TrendingUp, ArrowRight, Package, Plus, Trash2 } from "lucide-react";
 import AdminShell from "@/components/admin/AdminShell";
 import { useStore, setStore, uid } from "@/lib/admin-store";
 import { formatRupiah, formatDateShort } from "@/lib/data";
@@ -162,8 +162,8 @@ export default function AdminDashboard() {
             <button onClick={startAdd} className="btn-outline !py-2.5 !px-4 text-xs justify-center">
               <Plus size={14} /> Tambah Pemasukan Manual
             </button>
-            <Link href="/admin/incomes" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center justify-center gap-1.5">
-              Kelola pemasukan manual <ArrowRight size={14} />
+            <Link href="/admin/incomes" className="btn-outline !py-2.5 !px-4 text-xs justify-center">
+              <Trash2 size={14} /> Kelola / Hapus Pemasukan Manual
             </Link>
           </div>
 

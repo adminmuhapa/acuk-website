@@ -61,9 +61,10 @@ export default function AdminIncomes() {
     setOpen(false);
   }
 
-  function remove(id: string) {
-    if (!confirm("Hapus data pemasukan manual ini?")) return;
-    setStore({ payments: payments.filter((p) => p.id !== id) });
+  function remove(p: Payment) {
+    const label = p.notes ? `"${p.notes}"` : "tanpa keterangan";
+    if (!confirm(`Hapus pemasukan manual ${label} sebesar ${formatRupiah(p.amount)}?\n\nTotal pemasukan akan berkurang dan data ini tidak bisa dikembalikan.`)) return;
+    setStore({ payments: payments.filter((x) => x.id !== p.id) });
   }
 
   const stats = [
@@ -122,7 +123,7 @@ export default function AdminIncomes() {
         <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#eadfe4] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 className="font-display text-xl text-[#29272c]">Daftar Pemasukan Manual</h2>
-            <p className="text-sm text-[#8b8288] mt-1">Penjualan & pemasukan offline yang tercatat</p>
+            <p className="text-sm text-[#8b8288] mt-1">Penjualan & pemasukan offline yang tercatat. Salah input? Klik <b>Hapus</b> pada barisnya.</p>
           </div>
           <Link href="/admin/reports" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center gap-1 w-fit">
             Lihat laporan <ArrowRight size={14} />
@@ -149,9 +150,9 @@ export default function AdminIncomes() {
                   <td data-label="Referensi" className="text-[#6a6368]">{p.order_code || "-"}</td>
                   <td data-label="Jumlah" className="font-medium text-[#862543] whitespace-nowrap">{formatRupiah(p.amount)}</td>
                   <td data-label="Aksi">
-                    <div className="flex items-center gap-1">
-                      <button onClick={() => startEdit(p)} className="p-2 rounded-2xl hover:bg-[#f8ecf1] text-[#6a6368]" title="Edit" aria-label="Edit pemasukan"><Pencil size={16} /></button>
-                      <button onClick={() => remove(p.id)} className="p-2 rounded-2xl hover:bg-[#fbf1f4] text-[#6a6368] hover:text-[#9b5165]" title="Hapus" aria-label="Hapus pemasukan"><Trash2 size={16} /></button>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <button onClick={() => startEdit(p)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#f7e9ee] text-[#862543] hover:bg-[#f1dbe4] transition-colors" title="Edit pemasukan" aria-label="Edit pemasukan"><Pencil size={13} /> Edit</button>
+                      <button onClick={() => remove(p)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#fbf1f4] text-[#9b5165] hover:bg-[#f5dfe6] transition-colors" title="Hapus pemasukan" aria-label="Hapus pemasukan"><Trash2 size={13} /> Hapus</button>
                     </div>
                   </td>
                 </tr>
