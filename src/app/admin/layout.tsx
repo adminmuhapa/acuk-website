@@ -4,7 +4,7 @@ import AdminPwaRegister from "@/components/admin/AdminPwaRegister";
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
-  manifest: "/admin/manifest.webmanifest",
+  manifest: "/admin/manifest",
   appleWebApp: {
     capable: true,
     title: "ACUK Collection Admin",
