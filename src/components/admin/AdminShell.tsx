@@ -9,6 +9,7 @@ import {
   FileText, ReceiptText, BarChart3, Settings, LogOut, Menu, X, Eye, Pencil, Wallet
 } from "lucide-react";
 import { hasSupabase, createClient } from "@/lib/supabase/client";
+import DevzyWatermark from "@/components/DevzyWatermark";
 import { hydrateFromSupabase, useStore } from "@/lib/admin-store";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -188,6 +189,12 @@ export default function AdminShell({ children, title, action }: { children: Reac
           </div>
         </div>
         <div className="admin-content">{children}</div>
+        <div className="px-4 sm:px-6 lg:px-8 pb-5 pt-1">
+          <div className="border-t border-[#eadfe4] pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8b8288]">
+            <p>© {new Date().getFullYear()} {brand}. All rights reserved.</p>
+            <DevzyWatermark className="text-[#8b8288]" />
+          </div>
+        </div>
       </div>
     </div>
   );

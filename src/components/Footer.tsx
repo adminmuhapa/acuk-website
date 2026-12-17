@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { fillTemplate, type SiteContent } from "@/lib/site-content";
+import DevzyWatermark from "@/components/DevzyWatermark";
 
 function InstagramIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
   return (
@@ -85,6 +86,7 @@ export default function Footer({ settings, content }: { settings: SiteSettings; 
         <div className="relative border-t border-white/10">
           <div className="container-shell py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#d6cfd2]">
             <p>{t("footer.rights")}</p>
+            <DevzyWatermark className="text-[#d6cfd2]" />
           </div>
         </div>
       </div>

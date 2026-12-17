@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import { getSettings } from "@/lib/content";
-import SiteWatermark from "@/components/SiteWatermark";
 import "./globals.css";
 
 const display = Playfair_Display({
@@ -104,7 +103,6 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
-        <SiteWatermark />
       </body>
     </html>
   );
