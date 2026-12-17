@@ -35,7 +35,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
               </div>
             </div>
             <p className="mt-5 text-sm leading-7 text-[#ded7da] max-w-xs">
-              {s.tagline}. Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
+              {s.tagline.replace(/\.+$/, "")}. Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
             </p>
           </div>
 

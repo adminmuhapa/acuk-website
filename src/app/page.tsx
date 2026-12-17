@@ -22,6 +22,10 @@ export default async function Home() {
     getSettings(),
   ]);
   const brand = settings.brand || "ACUK";
+  const tagline = settings.tagline?.trim() || "Show Your Personality With Your Fashion Choice";
+  const taglineParts = tagline.match(/^(.*\s)(With\s.+)$/i);
+  const taglineLead = taglineParts ? taglineParts[1].trim() : tagline.split(/\s+/).slice(0, -2).join(" ") || tagline;
+  const taglineTail = taglineParts ? taglineParts[2] : tagline.split(/\s+/).slice(-2).join(" ");
   const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
   const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi/pesan busana custom.`)}`;
   const featured = (portfolioItems.filter((p) => p.featured).length ? portfolioItems.filter((p) => p.featured) : portfolioItems).slice(0, 3);
@@ -39,8 +43,8 @@ export default async function Home() {
           <div className="max-w-xl">
             <p className="eyebrow">Custom Fashion & Tailoring</p>
             <h1 className="font-display text-[40px] sm:text-5xl md:text-6xl lg:text-7xl leading-[1.06] sm:leading-[1.02] mt-4 sm:mt-5 text-[#29272c]">
-              Show your personality,
-              <span className="block text-[#862543] italic">your fashion choice.</span>
+              {taglineLead}
+              <span className="block text-[#862543] italic">{taglineTail}.</span>
             </h1>
             <p className="mt-5 sm:mt-7 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-[#6a6368] max-w-lg">
               {brand} menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan —
