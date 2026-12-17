@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
 import {
   portfolioItems as demoPortfolio,
   galleryItems as demoGallery,
@@ -17,14 +17,16 @@ export function supabaseConfigured() {
 const str = (v: unknown) => (v == null ? "" : String(v));
 const day = (v: unknown) => (v == null ? "" : String(v).slice(0, 10));
 
-async function sb() {
-  return createClient();
+function sb() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
 export async function getPortfolio(): Promise<PortfolioItem[]> {
   if (!supabaseConfigured()) return demoPortfolio;
   try {
-    const client = await sb();
+    const client = sb();
     const { data, error } = await client.from("portfolio").select("*").order("created_at", { ascending: false });
     if (error || !data) return demoPortfolio;
     return data.map((r) => ({
@@ -39,7 +41,7 @@ export async function getPortfolio(): Promise<PortfolioItem[]> {
 export async function getGallery(): Promise<GalleryItem[]> {
   if (!supabaseConfigured()) return demoGallery;
   try {
-    const client = await sb();
+    const client = sb();
     const { data, error } = await client.from("gallery").select("*").order("created_at", { ascending: false });
     if (error || !data) return demoGallery;
     return data.map((r) => ({ id: str(r.id), title: str(r.title), category: str(r.category), image_url: str(r.image_url) }));
@@ -51,7 +53,7 @@ export async function getGallery(): Promise<GalleryItem[]> {
 export async function getFashionShows(): Promise<FashionShow[]> {
   if (!supabaseConfigured()) return demoShows;
   try {
-    const client = await sb();
+    const client = sb();
     const { data, error } = await client.from("fashion_shows").select("*").order("date", { ascending: false });
     if (error || !data) return demoShows;
     return data.map((r) => ({
@@ -66,7 +68,7 @@ export async function getFashionShows(): Promise<FashionShow[]> {
 export async function getServices(): Promise<Service[]> {
   if (!supabaseConfigured()) return demoServices;
   try {
-    const client = await sb();
+    const client = sb();
     const { data, error } = await client.from("services").select("*").order("sort_order", { ascending: true });
     if (error || !data) return demoServices;
     return data.map((r) => ({
@@ -80,7 +82,7 @@ export async function getServices(): Promise<Service[]> {
 export const getSettings = cache(async (): Promise<SiteSettings> => {
   if (!supabaseConfigured()) return defaultSettings;
   try {
-    const client = await sb();
+    const client = sb();
     const { data, error } = await client.from("site_settings").select("*").eq("id", "default").maybeSingle();
     if (error || !data) return defaultSettings;
     return {
@@ -105,7 +107,7 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
 export const getSiteContent = cache(async (): Promise<SiteContent> => {
   if (!supabaseConfigured()) return { ...siteContentDefaults } as SiteContent;
   try {
-    const client = await sb();
+    const client = sb();
     const { data, error } = await client
       .from("site_settings")
       .select("about_story")
