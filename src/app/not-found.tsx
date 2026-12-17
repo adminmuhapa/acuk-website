@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Home } from "lucide-react";
-import { getSettings } from "@/lib/content";
+import { getSettings, getSiteContent } from "@/lib/content";
+import { fillTemplate, type ContentKey } from "@/lib/site-content";
 
 export default async function NotFound() {
-  const settings = await getSettings();
+  const [settings, content] = await Promise.all([getSettings(), getSiteContent()]);
   const brand = settings.brand || "ACUK";
+  const t = (key: ContentKey) => fillTemplate(content[key], { brand });
   return (
     <main className="min-h-[100dvh] bg-[#f9f3f5] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg text-center">
@@ -19,16 +21,16 @@ export default async function NotFound() {
         </Link>
         <div className="card p-7 sm:p-10">
           <p className="font-display text-6xl sm:text-7xl text-[#862543] leading-none">404</p>
-          <h1 className="font-display text-2xl sm:text-3xl text-[#29272c] mt-4">Halaman tidak ditemukan</h1>
+          <h1 className="font-display text-2xl sm:text-3xl text-[#29272c] mt-4">{t("notFound.title")}</h1>
           <p className="mt-3 text-sm sm:text-base text-[#6a6368] leading-7">
-            Halaman yang kamu cari mungkin sudah dipindahkan atau tautannya tidak lagi tersedia.
+            {t("notFound.desc")}
           </p>
           <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
             <Link href="/" className="btn-primary justify-center">
-              <Home size={16} /> Kembali ke Beranda
+              <Home size={16} /> {t("notFound.homeCta")}
             </Link>
             <Link href="/portfolio" className="btn-outline justify-center">
-              Lihat Portfolio <ArrowRight size={16} />
+              {t("notFound.portfolioCta")} <ArrowRight size={16} />
             </Link>
           </div>
         </div>

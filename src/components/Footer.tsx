@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { fillTemplate, type SiteContent } from "@/lib/site-content";
 
-function InstagramIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
+function InstagramIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -13,10 +14,12 @@ function InstagramIcon({ size = 15, className = "" }: { size?: number; className
   );
 }
 
-export default function Footer({ settings }: { settings: SiteSettings }) {
+export default function Footer({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
   const s = settings;
   const brand = s.brand || "ACUK";
   const wa = s.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
+  const year = new Date().getFullYear();
+  const t = (key: keyof SiteContent) => fillTemplate(content[key], { brand, year });
   const tagline = (s.tagline || "").trim().replace(/\.+$/, "");
   return (
     <footer className="mt-auto px-3 pb-3 md:px-5 md:pb-5">
@@ -36,33 +39,33 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
               </div>
             </div>
             <p className="mt-5 text-sm leading-7 text-[#ded7da] max-w-xs">
-              {tagline ? `${tagline}. ` : ""}Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
+              {tagline ? `${tagline}. ` : ""}{t("footer.taglineDesc")}
             </p>
           </div>
 
           <div>
-            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Menu</p>
+            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">{t("footer.menuTitle")}</p>
             <div className="flex flex-col gap-1.5 text-sm">
-              <Link href="/about" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">About</Link>
-              <Link href="/portfolio" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Portfolio</Link>
-              <Link href="/gallery" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Gallery</Link>
-              <Link href="/services" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Services</Link>
-              <Link href="/track" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Lacak Pesanan</Link>
+              <Link href="/about" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("nav.about")}</Link>
+              <Link href="/portfolio" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("nav.portfolio")}</Link>
+              <Link href="/gallery" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("nav.gallery")}</Link>
+              <Link href="/services" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("nav.services")}</Link>
+              <Link href="/track" className="w-fit px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("nav.track")}</Link>
             </div>
           </div>
 
           <div>
-            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Layanan</p>
+            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">{t("footer.servicesTitle")}</p>
             <div className="flex flex-col gap-2 text-sm text-[#ded7da]">
-              <span>Custom Design</span>
-              <span>Tailoring / Jahit</span>
-              <span>Kebaya & Busana Tradisional</span>
-              <span>Bridal & Party Dress</span>
+              <span>{t("footer.service1")}</span>
+              <span>{t("footer.service2")}</span>
+              <span>{t("footer.service3")}</span>
+              <span>{t("footer.service4")}</span>
             </div>
           </div>
 
           <div className="col-span-2 lg:col-span-1">
-            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">Kontak</p>
+            <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1] mb-5">{t("footer.contactTitle")}</p>
             <div className="flex flex-col gap-3 text-sm text-[#ded7da]">
               <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
                 <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"><Phone size={14} className="text-[#e8c6d1]" /></span> +{wa}
@@ -81,8 +84,8 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
         </div>
         <div className="relative border-t border-white/10">
           <div className="container-shell py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#d6cfd2]">
-            <p>© {new Date().getFullYear()} {brand}. All rights reserved.</p>
-            <Link href="/admin/login" className="px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">Admin</Link>
+            <p>{t("footer.rights")}</p>
+            <Link href="/admin/login" className="px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("footer.adminLink")}</Link>
           </div>
         </div>
       </div>

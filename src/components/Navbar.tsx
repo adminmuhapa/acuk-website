@@ -7,23 +7,24 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import type { SiteSettings } from "@/lib/types";
+import { fillTemplate, type SiteContent } from "@/lib/site-content";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/fashion-show", label: "Fashion Show" },
-  { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact" },
-];
-
-export default function Navbar({ settings }: { settings: SiteSettings }) {
+export default function Navbar({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const brand = settings.brand || "ACUK";
   const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
-  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi pesanan.`)}`;
+  const t = (key: keyof SiteContent) => fillTemplate(content[key], { brand });
+  const links = [
+    { href: "/", label: t("nav.home") },
+    { href: "/about", label: t("nav.about") },
+    { href: "/portfolio", label: t("nav.portfolio") },
+    { href: "/gallery", label: t("nav.gallery") },
+    { href: "/fashion-show", label: t("nav.fashionShow") },
+    { href: "/services", label: t("nav.services") },
+    { href: "/contact", label: t("nav.contact") },
+  ];
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(t("nav.waMessage"))}`;
 
   useEffect(() => {
     setOpen(false);
@@ -85,7 +86,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
               href="/track"
               className="px-3.5 xl:px-2.5 py-2.5 rounded-full text-[12px] xl:text-[11px] tracking-[0.06em] uppercase text-[#3f3b42] hover:bg-[#fbf3f6] hover:text-[#862543] transition-colors whitespace-nowrap"
             >
-              Lacak Pesanan
+              {t("nav.track")}
             </Link>
             <ThemeToggle />
             <a
@@ -94,7 +95,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
               rel="noreferrer"
               className="btn-primary !py-3 !px-4 !text-[12px] !tracking-[0.06em] whitespace-nowrap"
             >
-              Order via WA
+              {t("nav.orderWa")}
             </a>
           </div>
 
@@ -134,10 +135,10 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
                 onClick={() => setOpen(false)}
                 className="px-4 py-3 rounded-full text-[13px] tracking-[0.08em] uppercase text-[#3f3b42] hover:bg-[#fbf3f6]"
               >
-                Lacak Pesanan
+                {t("nav.track")}
               </Link>
               <div className="mt-2 pt-3 border-t border-[#f1e4e9] flex items-center justify-between gap-3 px-4 py-2">
-                <span className="text-[11px] tracking-[0.12em] uppercase text-[#8b8288]">Tema Tampilan</span>
+                <span className="text-[11px] tracking-[0.12em] uppercase text-[#8b8288]">{t("nav.themeLabel")}</span>
                 <ThemeToggle />
               </div>
               <a
@@ -146,7 +147,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
                 rel="noreferrer"
                 className="btn-primary w-full mt-2"
               >
-                Order via WA
+                {t("nav.orderWa")}
               </a>
             </nav>
           </div>

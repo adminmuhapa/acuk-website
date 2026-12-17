@@ -1,7 +1,8 @@
 import { ArrowRight, Scissors, Sparkles, Heart, Ruler, MessageCircle, Flower2, CheckCircle2 } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
 import SectionHeading from "@/components/SectionHeading";
-import { getServices, getSettings } from "@/lib/content";
+import { getServices, getSettings, getSiteContent } from "@/lib/content";
+import { fillTemplate, type ContentKey } from "@/lib/site-content";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,22 +23,30 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default async function ServicesPage() {
-  const [services, settings] = await Promise.all([getServices(), getSettings()]);
+  const [services, settings, content] = await Promise.all([getServices(), getSettings(), getSiteContent()]);
   const brand = settings.brand || "ACUK";
+  const t = (key: ContentKey, vars: Record<string, string | number> = {}) =>
+    fillTemplate(content[key], { brand, ...vars });
   const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
-  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi layanan.`)}`;
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(t("servicesPage.waMessage"))}`;
+  const steps = [
+    t("servicesPage.step1"),
+    t("servicesPage.step2"),
+    t("servicesPage.step3"),
+    t("servicesPage.step4"),
+    t("servicesPage.step5"),
+  ];
 
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} content={content}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell max-w-3xl">
-          <p className="eyebrow">Layanan</p>
+          <p className="eyebrow">{t("servicesPage.eyebrow")}</p>
           <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c]">
-            Layanan yang dibuat <span className="italic text-[#862543]">untukmu.</span>
+            {t("servicesPage.titleLead")} <span className="italic text-[#862543]">{t("servicesPage.titleItalic")}</span>
           </h1>
           <p className="mt-5 sm:mt-6 text-sm sm:text-base leading-7 sm:leading-8 text-[#6a6368] max-w-2xl">
-            Apapun kebutuhan busanamu — dari desain custom, jahit, kebaya, hingga gaun spesial —
-            {brand} siap membantu mewujudkannya dengan hasil yang rapi dan elegan.
+            {t("servicesPage.desc")}
           </p>
         </div>
       </section>
@@ -66,27 +75,21 @@ export default async function ServicesPage() {
           <div>
             <SectionHeading
               align="left"
-              eyebrow="Cara Pemesanan"
-              title="Mudah, personal, dan transparan."
-              desc={`Kamu bisa mulai hanya dengan chat WhatsApp. Ceritakan idemu, sisanya biar ${brand} bantu.`}
+              eyebrow={t("servicesPage.stepsEyebrow")}
+              title={t("servicesPage.stepsTitle")}
+              desc={t("servicesPage.stepsDesc")}
             />
             <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary mt-7 sm:mt-10">
-              Mulai konsultasi <ArrowRight size={16} />
+              {t("servicesPage.stepsCta")} <ArrowRight size={16} />
             </a>
           </div>
           <div className="space-y-3.5 sm:space-y-5">
-            {[
-              `Hubungi ${brand} via WhatsApp dan ceritakan kebutuhanmu.`,
-              "Konsultasi desain, bahan, dan estimasi biaya.",
-              "Pengukuran dan konfirmasi detail pesanan.",
-              "Proses pengerjaan dengan update progres yang bisa dilacak.",
-              "Fitting, pelunasan, dan pesanan siap diserahkan.",
-            ].map((step, i) => (
+            {steps.map((step, i) => (
               <div key={i} className="card flex gap-3 sm:gap-4 items-start p-4 sm:p-5">
                 <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#f7e9ee] flex items-center justify-center shrink-0">
                   <CheckCircle2 size={17} className="text-[#862543]" />
                 </span>
-                <p className="text-sm sm:text-base text-[#575257] leading-6 sm:leading-7 pt-1 sm:pt-0.5"><span className="font-semibold text-[#29272c]">Langkah {i + 1}.</span> {step}</p>
+                <p className="text-sm sm:text-base text-[#575257] leading-6 sm:leading-7 pt-1 sm:pt-0.5"><span className="font-semibold text-[#29272c]">{t("servicesPage.stepLabel", { n: i + 1 })}</span> {step}</p>
               </div>
             ))}
           </div>
@@ -95,4 +98,3 @@ export default async function ServicesPage() {
     </PublicShell>
   );
 }
-

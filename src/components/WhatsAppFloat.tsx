@@ -1,10 +1,12 @@
 import { MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { fillTemplate, type SiteContent } from "@/lib/site-content";
 
-export default function WhatsAppFloat({ settings }: { settings: SiteSettings }) {
+export default function WhatsAppFloat({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
   const brand = settings.brand || "ACUK";
   const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
-  const href = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi/pesan busana.`)}`;
+  const message = fillTemplate(content["wa.floatMessage"], { brand });
+  const href = `https://wa.me/${wa}?text=${encodeURIComponent(message)}`;
   return (
     <a
       href={href}

@@ -5,9 +5,12 @@ import { Search, Package, Clock, CheckCircle2, Circle, Loader2 } from "lucide-re
 import { formatDate, formatDateShort, formatRupiah } from "@/lib/data";
 import { ORDER_STATUSES, type Order, type OrderProgress } from "@/lib/types";
 import { lookupOrder } from "@/lib/track";
+import { fillTemplate, type ContentKey, type SiteContent } from "@/lib/site-content";
 
-export default function TrackClient({ brand }: { brand: string }) {
+export default function TrackClient({ brand, content }: { brand: string; content: SiteContent }) {
   const brandName = brand || "ACUK";
+  const t = (key: ContentKey, vars: Record<string, string> = {}) =>
+    fillTemplate(content[key], { brand: brandName, ...vars });
   const [code, setCode] = useState("");
   const [order, setOrder] = useState<Order | null>(null);
   const [timeline, setTimeline] = useState<OrderProgress[]>([]);
@@ -42,12 +45,12 @@ export default function TrackClient({ brand }: { brand: string }) {
     <>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell max-w-3xl">
-          <p className="eyebrow">Lacak Pesanan</p>
+          <p className="eyebrow">{t("track.eyebrow")}</p>
           <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c]">
-            Cek progres <span className="italic text-[#862543]">pesananmu.</span>
+            {t("track.titleLead")} <span className="italic text-[#862543]">{t("track.titleItalic")}</span>
           </h1>
           <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] leading-7 max-w-xl">
-            Masukkan kode pesanan (contoh: <span className="font-medium text-[#29272c]">ACK-2026-001</span>) untuk melihat status pengerjaan.
+            {t("track.desc")}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3">
@@ -55,16 +58,16 @@ export default function TrackClient({ brand }: { brand: string }) {
               <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9a9298]" />
               <input
                 className="input !pl-11 !py-3.5 sm:!py-4"
-                placeholder="Masukkan Order ID, mis. ACK-2026-001"
+                placeholder={t("track.placeholder")}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
               />
             </div>
             <button type="submit" disabled={loading} className="btn-primary justify-center !py-3.5 sm:!py-4">
-              {loading ? <Loader2 size={16} className="animate-spin" /> : null} {loading ? "Mencari..." : "Lacak"}
+              {loading ? <Loader2 size={16} className="animate-spin" /> : null} {loading ? t("track.searching") : t("track.searchButton")}
             </button>
           </form>
-          <p className="mt-3 text-[11px] sm:text-xs text-[#8b8288]">Coba demo: ACK-2026-001, ACK-2026-002, ACK-2026-003</p>
+          <p className="mt-3 text-[11px] sm:text-xs text-[#8b8288]">{t("track.demoHint")}</p>
         </div>
       </section>
 
@@ -73,14 +76,14 @@ export default function TrackClient({ brand }: { brand: string }) {
           {loading && (
             <div className="text-center py-10 text-[#8b8288]">
               <Loader2 size={36} className="mx-auto text-[#c9829b] mb-4 animate-spin" />
-              <p>Mencari data pesanan...</p>
+              <p>{t("track.loading")}</p>
             </div>
           )}
 
           {notFound && !loading && (
             <div className="card p-8 text-center">
-              <p className="font-display text-2xl text-[#29272c]">Pesanan tidak ditemukan</p>
-              <p className="mt-2 text-[#6a6368]">Pastikan kode pesanan benar. Jika butuh bantuan, hubungi {brandName} via WhatsApp.</p>
+              <p className="font-display text-2xl text-[#29272c]">{t("track.notFoundTitle")}</p>
+              <p className="mt-2 text-[#6a6368]">{t("track.notFoundDesc")}</p>
             </div>
           )}
 
@@ -89,7 +92,7 @@ export default function TrackClient({ brand }: { brand: string }) {
               <div className="card p-5 sm:p-7 md:p-8">
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 sm:gap-6">
                   <div className="min-w-0">
-                    <p className="eyebrow">Detail Pesanan</p>
+                    <p className="eyebrow">{t("track.detailEyebrow")}</p>
                     <h2 className="font-display text-2xl sm:text-3xl mt-2.5 sm:mt-3 text-[#29272c] break-words">{order.order_code}</h2>
                     <p className="mt-1.5 sm:mt-2 text-sm sm:text-base text-[#6a6368]">{order.service} — {order.customer_name}</p>
                   </div>
@@ -100,26 +103,26 @@ export default function TrackClient({ brand }: { brand: string }) {
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6 sm:mt-8">
                   <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Tanggal Pesan</p>
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">{t("track.labelOrderDate")}</p>
                     <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c]">{formatDate(order.created_at)}</p>
                   </div>
                   <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Estimasi Selesai</p>
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">{t("track.labelEstDone")}</p>
                     <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c]">{order.estimated_done ? formatDate(order.estimated_done) : "-"}</p>
                   </div>
                   <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Total</p>
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">{t("track.labelTotal")}</p>
                     <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c] break-words">{formatRupiah(order.total)}</p>
                   </div>
                   <div className="bg-[#fbf7f9] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4 shadow-[0_12px_28px_-24px_rgba(134,37,67,0.35)]">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">Sisa Pembayaran</p>
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#8b8288]">{t("track.labelRemaining")}</p>
                     <p className="mt-1.5 sm:mt-2 text-xs sm:text-base font-medium text-[#29272c] break-words">{formatRupiah(Math.max(0, order.total - order.paid))}</p>
                   </div>
                 </div>
 
                 <div className="mt-6 sm:mt-8">
                   <div className="flex items-center justify-between gap-4 mb-3">
-                    <p className="text-sm font-semibold text-[#29272c] flex items-center gap-2"><Package size={16} className="text-[#b07a8c]" /> Progres pengerjaan</p>
+                    <p className="text-sm font-semibold text-[#29272c] flex items-center gap-2"><Package size={16} className="text-[#b07a8c]" /> {t("track.progressTitle")}</p>
                     <p className="text-sm font-semibold text-[#862543]">{order.progress}%</p>
                   </div>
                   <div className="h-3 bg-[#f1e0e5] rounded-full overflow-hidden">
@@ -128,13 +131,13 @@ export default function TrackClient({ brand }: { brand: string }) {
                 </div>
 
                 <div className="mt-5 sm:mt-6 p-3.5 sm:p-4 bg-[#fdfafb] border border-[#f1e4e9] rounded-[20px] sm:rounded-[24px] text-xs sm:text-sm text-[#6a6368]">
-                  <span className="font-semibold text-[#29272c]">Catatan pesanan:</span> {order.description}
+                  <span className="font-semibold text-[#29272c]">{t("track.noteLabel")}</span> {order.description}
                 </div>
               </div>
 
               <div className="grid lg:grid-cols-2 gap-5 sm:gap-8">
                 <div className="card p-5 sm:p-7">
-                  <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">Tahapan</h3>
+                  <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{t("track.stagesTitle")}</h3>
                   <div className="mt-5 sm:mt-6 space-y-0">
                     {ORDER_STATUSES.map((s, idx) => {
                       const done = idx <= currentIndex;
@@ -157,18 +160,18 @@ export default function TrackClient({ brand }: { brand: string }) {
                 </div>
 
                 <div className="card p-5 sm:p-7">
-                  <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">Riwayat Update</h3>
+                  <h3 className="font-display text-xl sm:text-2xl text-[#29272c]">{t("track.historyTitle")}</h3>
                   <div className="mt-5 sm:mt-6 space-y-4 sm:space-y-5">
-                    {timeline.length === 0 && <p className="text-sm text-[#8b8288]">Belum ada riwayat.</p>}
-                    {timeline.map((t) => (
-                      <div key={t.id} className="flex gap-4">
+                    {timeline.length === 0 && <p className="text-sm text-[#8b8288]">{t("track.noHistory")}</p>}
+                    {timeline.map((item) => (
+                      <div key={item.id} className="flex gap-4">
                         <div className="w-9 h-9 rounded-full bg-[#f8ecf1] text-[#862543] flex items-center justify-center shrink-0">
                           <Clock size={15} />
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-[#29272c]">{t.status}</p>
-                          <p className="text-sm text-[#6a6368] mt-0.5">{t.note}</p>
-                          <p className="text-xs text-[#9a9298] mt-1">{formatDateShort(t.created_at)}</p>
+                          <p className="text-sm font-semibold text-[#29272c]">{item.status}</p>
+                          <p className="text-sm text-[#6a6368] mt-0.5">{item.note}</p>
+                          <p className="text-xs text-[#9a9298] mt-1">{formatDateShort(item.created_at)}</p>
                         </div>
                       </div>
                     ))}
@@ -181,7 +184,7 @@ export default function TrackClient({ brand }: { brand: string }) {
           {!order && !notFound && !loading && !searched && (
             <div className="text-center py-10 text-[#8b8288]">
               <Package size={40} className="mx-auto text-[#ddd3d7] mb-4" />
-              <p>Masukkan kode pesanan untuk melihat progres.</p>
+              <p>{t("track.emptyHint")}</p>
             </div>
           )}
         </div>

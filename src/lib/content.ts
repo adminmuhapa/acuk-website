@@ -8,6 +8,7 @@ import {
   defaultSettings,
 } from "./data";
 import type { PortfolioItem, GalleryItem, FashionShow, Service, SiteSettings } from "./types";
+import { mergeContent, siteContentDefaults, SITE_CONTENT_ID, type SiteContent } from "./site-content";
 
 export function supabaseConfigured() {
   return !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -94,5 +95,27 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
     };
   } catch {
     return defaultSettings;
+  }
+});
+
+/**
+ * Semua teks website publik, diambil dari baris site_settings id "site-content"
+ * (JSON disimpan di kolom about_story). Bila belum ada, pakai default.
+ */
+export const getSiteContent = cache(async (): Promise<SiteContent> => {
+  if (!supabaseConfigured()) return { ...siteContentDefaults } as SiteContent;
+  try {
+    const client = await sb();
+    const { data, error } = await client
+      .from("site_settings")
+      .select("about_story")
+      .eq("id", SITE_CONTENT_ID)
+      .maybeSingle();
+    if (error || !data) return { ...siteContentDefaults } as SiteContent;
+    const raw = str(data.about_story);
+    if (!raw) return { ...siteContentDefaults } as SiteContent;
+    return mergeContent(JSON.parse(raw));
+  } catch {
+    return { ...siteContentDefaults } as SiteContent;
   }
 });

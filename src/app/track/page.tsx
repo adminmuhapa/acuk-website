@@ -1,5 +1,5 @@
 import PublicShell from "@/components/PublicShell";
-import { getSettings } from "@/lib/content";
+import { getSettings, getSiteContent } from "@/lib/content";
 import TrackClient from "./TrackClient";
 import type { Metadata } from "next";
 
@@ -12,10 +12,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TrackPage() {
-  const settings = await getSettings();
+  const [settings, content] = await Promise.all([getSettings(), getSiteContent()]);
   return (
-    <PublicShell settings={settings}>
-      <TrackClient brand={settings.brand} />
+    <PublicShell settings={settings} content={content}>
+      <TrackClient brand={settings.brand} content={content} />
     </PublicShell>
   );
 }

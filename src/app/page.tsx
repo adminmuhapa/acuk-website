@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Scissors, Sparkles, Heart, Ruler, MessageCircle, Flower2, MapPin, Clock } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
 import SectionHeading from "@/components/SectionHeading";
-import { getPortfolio, getServices, getFashionShows, getSettings } from "@/lib/content";
+import { getPortfolio, getServices, getFashionShows, getSettings, getSiteContent } from "@/lib/content";
+import { fillTemplate, type ContentKey } from "@/lib/site-content";
 
 const iconMap: Record<string, React.ReactNode> = {
   sparkles: <Sparkles size={22} />,
@@ -15,13 +16,15 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default async function Home() {
-  const [portfolioItems, services, fashionShows, settings] = await Promise.all([
+  const [portfolioItems, services, fashionShows, settings, content] = await Promise.all([
     getPortfolio(),
     getServices(),
     getFashionShows(),
     getSettings(),
+    getSiteContent(),
   ]);
   const brand = settings.brand || "ACUK";
+  const t = (key: ContentKey) => fillTemplate(content[key], { brand });
   const tagline =
     (settings.tagline || "").trim().replace(/\.+$/, "") || "Show Your Personality With Your Fashion Choice";
   const taglineWords = tagline.split(/\s+/).filter(Boolean);
@@ -36,12 +39,12 @@ export default async function Home() {
     taglineTail = taglineWords.slice(-2).join(" ");
   }
   const wa = settings.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
-  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${brand}, saya ingin konsultasi/pesan busana custom.`)}`;
+  const waHref = `https://wa.me/${wa}?text=${encodeURIComponent(t("home.heroWaMessage"))}`;
   const featured = (portfolioItems.filter((p) => p.featured).length ? portfolioItems.filter((p) => p.featured) : portfolioItems).slice(0, 3);
   const show = fashionShows[0];
 
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} content={content}>
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#f9f3f5]">
         <div className="absolute inset-0 pointer-events-none">
@@ -50,35 +53,34 @@ export default async function Home() {
         </div>
         <div className="container-shell grid lg:grid-cols-2 gap-8 lg:gap-10 items-center min-h-0 lg:min-h-[calc(100vh-90px)] py-10 md:py-16 relative">
           <div className="max-w-xl">
-            <p className="eyebrow">Custom Fashion & Tailoring</p>
+            <p className="eyebrow">{t("home.heroEyebrow")}</p>
             <h1 className="font-display text-[40px] sm:text-5xl md:text-6xl lg:text-7xl leading-[1.06] sm:leading-[1.02] mt-4 sm:mt-5 text-[#29272c]">
               {taglineLead}
               {taglineTail && <span className="block text-[#862543] italic">{taglineTail}.</span>}
             </h1>
             <p className="mt-5 sm:mt-7 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-[#6a6368] max-w-lg">
-              {brand} menghadirkan busana custom yang dibuat dengan detail, rasa, dan keanggunan —
-              untuk setiap momen berharga Anda.
+              {t("home.heroDesc")}
             </p>
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary">
-                Konsultasi via WhatsApp <ArrowRight size={16} />
+                {t("home.heroCtaWa")} <ArrowRight size={16} />
               </a>
               <Link href="/portfolio" className="btn-outline">
-                Lihat Portfolio
+                {t("home.heroCtaPortfolio")}
               </Link>
             </div>
             <div className="mt-10 sm:mt-14 grid grid-cols-3 gap-3 sm:flex sm:gap-10">
               <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#862543]">Custom</p>
-                <p className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">Dibuat khusus</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#862543]">{t("home.stat1Title")}</p>
+                <p className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">{t("home.stat1Desc")}</p>
               </div>
               <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#862543]">Detail</p>
-                <p className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">Setiap jahitan</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#862543]">{t("home.stat2Title")}</p>
+                <p className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">{t("home.stat2Desc")}</p>
               </div>
               <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#862543]">Elegan</p>
-                <p className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">Di setiap momen</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#862543]">{t("home.stat3Title")}</p>
+                <p className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">{t("home.stat3Desc")}</p>
               </div>
             </div>
           </div>
@@ -95,8 +97,8 @@ export default async function Home() {
               />
             </div>
             <div className="absolute -left-6 bottom-10 bg-white/95 backdrop-blur rounded-[28px] border border-[#f1e4e9] p-5 shadow-[0_24px_50px_-24px_rgba(134,37,67,0.4)] max-w-[240px] hidden md:block">
-              <p className="font-display text-xl text-[#29272c] leading-snug">"Busana yang mencerminkan dirimu."</p>
-              <p className="text-xs tracking-[0.14em] uppercase text-[#862543] mt-3">— {brand}</p>
+              <p className="font-display text-xl text-[#29272c] leading-snug">{t("home.quote")}</p>
+              <p className="text-xs tracking-[0.14em] uppercase text-[#862543] mt-3">{t("home.quoteBy")}</p>
             </div>
           </div>
         </div>
@@ -116,24 +118,23 @@ export default async function Home() {
               />
             </div>
             <div className="relative z-10 -mt-9 mr-4 ml-auto w-fit md:absolute md:-bottom-6 md:right-8 md:mr-0 md:mt-0 bg-white rounded-[24px] sm:rounded-[28px] border border-[#f1e4e9] px-6 py-4 md:px-8 md:py-6 shadow-[0_24px_50px_-24px_rgba(134,37,67,0.38)]">
-              <p className="font-display text-xl sm:text-2xl text-[#862543]">Made with love</p>
-              <p className="text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">& attention to detail</p>
+              <p className="font-display text-xl sm:text-2xl text-[#862543]">{t("home.badgeTitle")}</p>
+              <p className="text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#6a6368] mt-1">{t("home.badgeSub")}</p>
             </div>
           </div>
           <div>
-            <p className="eyebrow">Tentang {brand}</p>
+            <p className="eyebrow">{t("home.aboutEyebrow")}</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mt-3 sm:mt-4 text-[#29272c]">
-              Lebih dari sekadar busana, ini tentang <span className="italic text-[#862543]">karaktermu.</span>
+              {t("home.aboutTitleLead")} <span className="italic text-[#862543]">{t("home.aboutTitleItalic")}</span>
             </h2>
             <p className="mt-5 sm:mt-6 text-sm sm:text-base leading-7 sm:leading-8 text-[#6a6368]">
               {settings.about_short}
             </p>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 sm:leading-8 text-[#6a6368]">
-              Setiap karya dibuat melalui proses yang personal — dari konsultasi, pemilihan bahan, hingga
-              jahitan akhir — supaya kamu mendapatkan busana yang nyaman, pas, dan percaya diri memakainya.
+              {t("home.aboutDesc2")}
             </p>
             <Link href="/about" className="btn-outline mt-7 sm:mt-9">
-              Kenali {brand} lebih dekat <ArrowRight size={16} />
+              {t("home.aboutCta")} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -145,11 +146,11 @@ export default async function Home() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
             <SectionHeading
               align="left"
-              eyebrow="Portfolio"
-              title={`Karya pilihan ${brand}`}
-              desc="Setiap desain dibuat khusus untuk menghadirkan versi terbaik dari dirimu."
+              eyebrow={t("home.portfolioEyebrow")}
+              title={t("home.portfolioTitle")}
+              desc={t("home.portfolioDesc")}
             />
-            <Link href="/portfolio" className="btn-outline shrink-0 w-fit">Lihat semua</Link>
+            <Link href="/portfolio" className="btn-outline shrink-0 w-fit">{t("home.portfolioCta")}</Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-7">
             {featured.map((item) => (
@@ -176,9 +177,9 @@ export default async function Home() {
       <section className="section-pad bg-white">
         <div className="container-shell">
           <SectionHeading
-            eyebrow="Layanan"
-            title={`Apa yang bisa ${brand} buat untukmu`}
-            desc="Dari konsultasi desain hingga jahitan akhir, semuanya dikerjakan dengan perhatian pada detail."
+            eyebrow={t("home.servicesEyebrow")}
+            title={t("home.servicesTitle")}
+            desc={t("home.servicesDesc")}
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10 sm:mt-14">
             {services.map((s) => (
@@ -194,7 +195,7 @@ export default async function Home() {
           </div>
           <div className="text-center mt-9 sm:mt-12">
             <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary">
-              Diskusikan kebutuhanmu <ArrowRight size={16} />
+              {t("home.servicesCta")} <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -214,9 +215,9 @@ export default async function Home() {
               />
             </div>
             <div>
-              <p className="eyebrow">Fashion Show & Kompetisi</p>
+              <p className="eyebrow">{t("home.showEyebrow")}</p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mt-3 sm:mt-4 text-[#29272c]">
-                Karya yang pernah tampil di panggung.
+                {t("home.showTitle")}
               </h2>
               <p className="mt-4 sm:mt-6 text-[#862543] font-semibold">{show.title}</p>
               <p className="mt-2 text-sm sm:text-base leading-7 sm:leading-8 text-[#6a6368]">{show.description}</p>
@@ -227,7 +228,7 @@ export default async function Home() {
                 )}
               </div>
               <Link href="/fashion-show" className="btn-outline mt-7 sm:mt-9">
-                Lihat dokumentasi <ArrowRight size={16} />
+                {t("home.showCta")} <ArrowRight size={16} />
               </Link>
             </div>
           </div>
@@ -240,19 +241,19 @@ export default async function Home() {
           <div className="relative bg-[#29272c] rounded-[36px] sm:rounded-[48px] md:rounded-[56px] overflow-hidden px-5 py-14 sm:px-6 sm:py-20 md:py-24 shadow-[0_32px_65px_-32px_rgba(41,39,44,0.6)]">
             <div className="absolute inset-0 opacity-25" style={{backgroundImage: "radial-gradient(circle at 18% 45%, #862543 0, transparent 40%), radial-gradient(circle at 82% 25%, #a77bce 0, transparent 35%)"}} />
             <div className="relative text-center max-w-3xl mx-auto">
-              <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1]">Mulai dari ide kecil</p>
+              <p className="eyebrow !bg-white/10 !border-white/15 !text-[#f0d9e1]">{t("home.ctaEyebrow")}</p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mt-3 sm:mt-5 text-white">
-                Punya ide busana impian? <span className="italic text-[#e8c6d1]">Mari wujudkan.</span>
+                {t("home.ctaTitleLead")} <span className="italic text-[#e8c6d1]">{t("home.ctaTitleItalic")}</span>
               </h2>
               <p className="mt-4 sm:mt-6 text-sm sm:text-base text-[#ded7da] leading-7 sm:leading-8">
-                Ceritakan kebutuhanmu lewat WhatsApp. {brand} akan bantu dari konsultasi desain sampai busana siap dipakai.
+                {t("home.ctaDesc")}
               </p>
               <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
                 <a href={waHref} target="_blank" rel="noreferrer" className="btn-primary !bg-[#c9829b] !border-[#c9829b] !text-[#29272c] hover:!bg-[#e0a3b7] !shadow-[0_16px_32px_-14px_rgba(201,130,155,0.65)]">
-                  Chat WhatsApp <ArrowRight size={16} />
+                  {t("home.ctaPrimary")} <ArrowRight size={16} />
                 </a>
                 <Link href="/track" className="btn-outline !bg-white/5 !border-white/20 !text-[#f4eff1] hover:!border-[#e8c6d1] hover:!text-white hover:!bg-white/10">
-                  Lacak pesanan
+                  {t("home.ctaSecondary")}
                 </Link>
               </div>
             </div>
@@ -262,4 +263,3 @@ export default async function Home() {
     </PublicShell>
   );
 }
-

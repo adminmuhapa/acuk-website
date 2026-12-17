@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import PublicShell from "@/components/PublicShell";
-import { getPortfolio, getSettings } from "@/lib/content";
+import { getPortfolio, getSettings, getSiteContent } from "@/lib/content";
+import { fillTemplate, type ContentKey } from "@/lib/site-content";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,20 +14,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PortfolioPage() {
-  const [portfolioItems, settings] = await Promise.all([getPortfolio(), getSettings()]);
+  const [portfolioItems, settings, content] = await Promise.all([getPortfolio(), getSettings(), getSiteContent()]);
   const brand = settings.brand || "ACUK";
-  const categories = ["Semua", ...Array.from(new Set(portfolioItems.map((p) => p.category).filter(Boolean)))];
+  const t = (key: ContentKey) => fillTemplate(content[key], { brand });
+  const categories = [t("portfolio.allCategory"), ...Array.from(new Set(portfolioItems.map((p) => p.category).filter(Boolean)))];
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} content={content}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
-          <p className="eyebrow">Portfolio</p>
+          <p className="eyebrow">{t("portfolio.eyebrow")}</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 mt-3 sm:mt-4">
             <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight text-[#29272c] max-w-2xl">
-              Karya yang berbicara lewat <span className="italic text-[#862543]">detail.</span>
+              {t("portfolio.titleLead")} <span className="italic text-[#862543]">{t("portfolio.titleItalic")}</span>
             </h1>
             <p className="text-sm sm:text-base text-[#6a6368] max-w-md leading-7">
-              Jelajahi koleksi busana custom yang pernah dibuat {brand} — dari casual, kebaya, hingga bridal.
+              {t("portfolio.desc")}
             </p>
           </div>
           <div className="flex flex-wrap gap-2 sm:gap-3 mt-7 sm:mt-10">
@@ -47,7 +49,7 @@ export default async function PortfolioPage() {
       <section className="section-pad bg-white">
         <div className="container-shell">
           {portfolioItems.length === 0 ? (
-            <p className="text-center text-[#6a6368] py-10">Belum ada karya yang ditambahkan.</p>
+            <p className="text-center text-[#6a6368] py-10">{t("portfolio.empty")}</p>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {portfolioItems.map((item) => (

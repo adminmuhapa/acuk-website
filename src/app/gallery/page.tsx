@@ -1,6 +1,7 @@
 import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
-import { getGallery, getSettings } from "@/lib/content";
+import { getGallery, getSettings, getSiteContent } from "@/lib/content";
+import { fillTemplate, type ContentKey } from "@/lib/site-content";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,17 +13,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GalleryPage() {
-  const [galleryItems, settings] = await Promise.all([getGallery(), getSettings()]);
+  const [galleryItems, settings, content] = await Promise.all([getGallery(), getSettings(), getSiteContent()]);
+  const brand = settings.brand || "ACUK";
+  const t = (key: ContentKey) => fillTemplate(content[key], { brand });
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} content={content}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
-          <p className="eyebrow">Gallery</p>
+          <p className="eyebrow">{t("gallery.eyebrow")}</p>
           <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c] max-w-2xl">
-            Momen & detail <span className="italic text-[#862543]">di balik karya.</span>
+            {t("gallery.titleLead")} <span className="italic text-[#862543]">{t("gallery.titleItalic")}</span>
           </h1>
           <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] max-w-xl leading-7">
-            Dari proses jahit, pemilihan kain, hingga hasil akhir yang siap dipakai.
+            {t("gallery.desc")}
           </p>
         </div>
       </section>
@@ -52,4 +55,3 @@ export default async function GalleryPage() {
     </PublicShell>
   );
 }
-

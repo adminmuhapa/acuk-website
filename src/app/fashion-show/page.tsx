@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { MapPin, Calendar } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
-import { getFashionShows, getSettings } from "@/lib/content";
+import { getFashionShows, getSettings, getSiteContent } from "@/lib/content";
+import { fillTemplate, type ContentKey } from "@/lib/site-content";
 import { formatDate } from "@/lib/data";
 import type { Metadata } from "next";
 
@@ -14,18 +15,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FashionShowPage() {
-  const [fashionShows, settings] = await Promise.all([getFashionShows(), getSettings()]);
+  const [fashionShows, settings, content] = await Promise.all([getFashionShows(), getSettings(), getSiteContent()]);
   const brand = settings.brand || "ACUK";
+  const t = (key: ContentKey) => fillTemplate(content[key], { brand });
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} content={content}>
       <section className="section-pad bg-[#f9f3f5]">
         <div className="container-shell">
-          <p className="eyebrow">Fashion Show & Kompetisi</p>
+          <p className="eyebrow">{t("fashionShow.eyebrow")}</p>
           <h1 className="font-display text-[38px] sm:text-5xl md:text-6xl leading-[1.08] sm:leading-tight mt-3 sm:mt-4 text-[#29272c] max-w-3xl">
-            Jejak karya di <span className="italic text-[#862543]">panggung.</span>
+            {t("fashionShow.titleLead")} <span className="italic text-[#862543]">{t("fashionShow.titleItalic")}</span>
           </h1>
           <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#6a6368] max-w-xl leading-7">
-            Dokumentasi momen ketika karya {brand} tampil di fashion show dan kompetisi.
+            {t("fashionShow.desc")}
           </p>
         </div>
       </section>
@@ -59,4 +61,3 @@ export default async function FashionShowPage() {
     </PublicShell>
   );
 }
-

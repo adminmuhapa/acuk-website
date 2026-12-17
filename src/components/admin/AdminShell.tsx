@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, Images, FolderHeart, Sparkles, Scissors, Users, ShoppingBag,
-  FileText, ReceiptText, BarChart3, Settings, LogOut, Menu, X, Eye
+  FileText, ReceiptText, BarChart3, Settings, LogOut, Menu, X, Eye, Pencil
 } from "lucide-react";
 import { hasSupabase, createClient } from "@/lib/supabase/client";
 import { hydrateFromSupabase, useStore } from "@/lib/admin-store";
@@ -23,6 +23,7 @@ const nav = [
   { href: "/admin/invoices", label: "Invoices", icon: FileText },
   { href: "/admin/receipts", label: "Kwitansi", icon: ReceiptText },
   { href: "/admin/reports", label: "Laporan", icon: BarChart3 },
+  { href: "/admin/content", label: "Konten Website", icon: Pencil },
   { href: "/admin/settings", label: "Pengaturan", icon: Settings },
 ];
 
