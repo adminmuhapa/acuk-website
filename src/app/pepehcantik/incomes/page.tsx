@@ -112,8 +112,8 @@ export default function AdminIncomes() {
               <b>Pemasukan Web</b> dihitung otomatis dari invoice yang sudah dibayar dan kwitansi
               (tanpa dobel hitung). <b>Pemasukan Manual</b> adalah penjualan atau pemasukan offline
               yang kamu catat di halaman ini. Total Pemasukan = Web + Manual, dan langsung tampil
-              di <Link href="/admin" className="text-[#862543] font-medium hover:underline">Dashboard</Link> serta{" "}
-              <Link href="/admin/reports" className="text-[#862543] font-medium hover:underline">Laporan</Link>.
+              di <Link href="/pepehcantik" className="text-[#862543] font-medium hover:underline">Dashboard</Link> serta{" "}
+              <Link href="/pepehcantik/reports" className="text-[#862543] font-medium hover:underline">Laporan</Link>.
             </p>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function AdminIncomes() {
             <h2 className="font-display text-xl text-[#29272c]">Daftar Pemasukan Manual</h2>
             <p className="text-sm text-[#8b8288] mt-1">Penjualan & pemasukan offline yang tercatat. Salah input? Klik <b>Hapus</b> pada barisnya.</p>
           </div>
-          <Link href="/admin/reports" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center gap-1 w-fit">
+          <Link href="/pepehcantik/reports" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center gap-1 w-fit">
             Lihat laporan <ArrowRight size={14} />
           </Link>
         </div>

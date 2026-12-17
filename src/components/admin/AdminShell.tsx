@@ -13,19 +13,19 @@ import { hydrateFromSupabase, useStore } from "@/lib/admin-store";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const nav = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/portfolio", label: "Portfolio", icon: FolderHeart },
-  { href: "/admin/gallery", label: "Gallery", icon: Images },
-  { href: "/admin/fashion-show", label: "Fashion Show", icon: Sparkles },
-  { href: "/admin/services", label: "Services", icon: Scissors },
-  { href: "/admin/customers", label: "Customers", icon: Users },
-  { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/admin/invoices", label: "Invoices", icon: FileText },
-  { href: "/admin/receipts", label: "Kwitansi", icon: ReceiptText },
-  { href: "/admin/incomes", label: "Pemasukan", icon: Wallet },
-  { href: "/admin/reports", label: "Laporan", icon: BarChart3 },
-  { href: "/admin/content", label: "Konten Website", icon: Pencil },
-  { href: "/admin/settings", label: "Pengaturan", icon: Settings },
+  { href: "/pepehcantik", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/pepehcantik/portfolio", label: "Portfolio", icon: FolderHeart },
+  { href: "/pepehcantik/gallery", label: "Gallery", icon: Images },
+  { href: "/pepehcantik/fashion-show", label: "Fashion Show", icon: Sparkles },
+  { href: "/pepehcantik/services", label: "Services", icon: Scissors },
+  { href: "/pepehcantik/customers", label: "Customers", icon: Users },
+  { href: "/pepehcantik/orders", label: "Orders", icon: ShoppingBag },
+  { href: "/pepehcantik/invoices", label: "Invoices", icon: FileText },
+  { href: "/pepehcantik/receipts", label: "Kwitansi", icon: ReceiptText },
+  { href: "/pepehcantik/incomes", label: "Pemasukan", icon: Wallet },
+  { href: "/pepehcantik/reports", label: "Laporan", icon: BarChart3 },
+  { href: "/pepehcantik/content", label: "Konten Website", icon: Pencil },
+  { href: "/pepehcantik/settings", label: "Pengaturan", icon: Settings },
 ];
 
 export default function AdminShell({ children, title, action }: { children: React.ReactNode; title: string; action?: React.ReactNode }) {
@@ -45,21 +45,21 @@ export default function AdminShell({ children, title, action }: { children: Reac
           const sb = createClient();
           const { data } = await sb.auth.getSession();
           if (!data.session) {
-            if (active) router.replace("/admin/login");
+            if (active) router.replace("/pepehcantik/login");
             return;
           }
           await hydrateFromSupabase();
           if (active) setReady(true);
           const { data: sub } = sb.auth.onAuthStateChange((_event, session) => {
-            if (!session) router.replace("/admin/login");
+            if (!session) router.replace("/pepehcantik/login");
           });
           unsubscribe = () => sub.subscription.unsubscribe();
         } catch {
-          if (active) router.replace("/admin/login");
+          if (active) router.replace("/pepehcantik/login");
         }
       } else {
         const ok = typeof window !== "undefined" && localStorage.getItem("acuk_admin_auth") === "1";
-        if (!ok) router.replace("/admin/login");
+        if (!ok) router.replace("/pepehcantik/login");
         else setReady(true);
       }
     }
@@ -93,7 +93,7 @@ export default function AdminShell({ children, title, action }: { children: Reac
         await sb.auth.signOut();
       } catch { /* ignore */ }
     }
-    router.push("/admin/login");
+    router.push("/pepehcantik/login");
     router.refresh();
   }
 

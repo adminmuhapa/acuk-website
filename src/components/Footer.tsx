@@ -85,7 +85,6 @@ export default function Footer({ settings, content }: { settings: SiteSettings; 
         <div className="relative border-t border-white/10">
           <div className="container-shell py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#d6cfd2]">
             <p>{t("footer.rights")}</p>
-            <Link href="/admin/login" className="px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors">{t("footer.adminLink")}</Link>
           </div>
         </div>
       </div>

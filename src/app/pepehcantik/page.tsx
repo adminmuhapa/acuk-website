@@ -90,7 +90,7 @@ export default function AdminDashboard() {
               <h2 className="font-display text-xl text-[#29272c]">Pesanan Terbaru</h2>
               <p className="text-sm text-[#8b8288] mt-1">Pantau pesanan yang masuk</p>
             </div>
-            <Link href="/admin/orders" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center gap-1">
+            <Link href="/pepehcantik/orders" className="text-sm text-[#862543] font-medium hover:underline inline-flex items-center gap-1">
               Lihat semua <ArrowRight size={14} />
             </Link>
           </div>
@@ -162,7 +162,7 @@ export default function AdminDashboard() {
             <button onClick={startAdd} className="btn-outline !py-2.5 !px-4 text-xs justify-center">
               <Plus size={14} /> Tambah Pemasukan Manual
             </button>
-            <Link href="/admin/incomes" className="btn-outline !py-2.5 !px-4 text-xs justify-center">
+            <Link href="/pepehcantik/incomes" className="btn-outline !py-2.5 !px-4 text-xs justify-center">
               <Trash2 size={14} /> Kelola / Hapus Pemasukan Manual
             </Link>
           </div>

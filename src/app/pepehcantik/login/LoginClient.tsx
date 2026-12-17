@@ -50,7 +50,7 @@ export default function LoginClient({
           return;
         }
         await hydrateFromSupabase(true);
-        router.push("/admin");
+        router.push("/pepehcantik");
         router.refresh();
       } else {
         // Demo auth hanya tersedia di mode development.
@@ -58,7 +58,7 @@ export default function LoginClient({
         await new Promise((r) => setTimeout(r, 300));
         if (password === expected) {
           localStorage.setItem("acuk_admin_auth", "1");
-          router.push("/admin");
+          router.push("/pepehcantik");
         } else {
           setError("Password salah. Coba lagi.");
         }

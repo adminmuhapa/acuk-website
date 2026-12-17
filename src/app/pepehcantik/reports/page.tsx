@@ -46,7 +46,7 @@ export default function AdminReports() {
     <AdminShell
       title="Laporan & Pemasukan"
       action={
-        <Link href="/admin/incomes" className="btn-primary !py-2.5 !px-3.5 sm:!px-4 text-xs">
+        <Link href="/pepehcantik/incomes" className="btn-primary !py-2.5 !px-3.5 sm:!px-4 text-xs">
           <Plus size={14} /> <span className="hidden sm:inline">Tambah Pemasukan</span><span className="sm:hidden">Pemasukan</span>
         </Link>
       }

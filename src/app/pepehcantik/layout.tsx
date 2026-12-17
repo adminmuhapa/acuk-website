@@ -4,14 +4,14 @@ import AdminPwaRegister from "@/components/admin/AdminPwaRegister";
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
-  manifest: "/admin/manifest",
+  manifest: "/pepehcantik/manifest",
   appleWebApp: {
     capable: true,
     title: "ACUK Collection Admin",
     statusBarStyle: "black-translucent",
   },
   icons: {
-    apple: [{ url: "/admin-icon-180.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/pepehcantik-icon-180.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

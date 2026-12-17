@@ -30,7 +30,6 @@ export const siteContentDefaults = {
   "footer.service4": "Bridal & Party Dress",
   "footer.contactTitle": "Kontak",
   "footer.rights": "© {year} {brand}. All rights reserved.",
-  "footer.adminLink": "Admin",
 
   // ===== WhatsApp Floating =====
   "wa.floatMessage": "Halo {brand}, saya ingin konsultasi/pesan busana.",
@@ -290,7 +289,6 @@ export const contentGroups: ContentGroup[] = [
       text("footer.service4", "Layanan footer 4"),
       text("footer.contactTitle", "Judul kolom Kontak"),
       text("footer.rights", "Teks hak cipta", "Boleh pakai {year} dan {brand}"),
-      text("footer.adminLink", "Teks tautan Admin"),
     ],
   },
   {
