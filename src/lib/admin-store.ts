@@ -12,11 +12,12 @@ import {
   orderProgress as seedProgress,
   invoices as seedInvoices,
   receipts as seedReceipts,
+  payments as seedPayments,
   defaultSettings,
 } from "./data";
 import type {
   PortfolioItem, GalleryItem, FashionShow, Service, Customer,
-  Order, OrderProgress, Invoice, Receipt, SiteSettings,
+  Order, OrderProgress, Invoice, Receipt, Payment, SiteSettings,
 } from "./types";
 
 export type Store = {
@@ -29,6 +30,7 @@ export type Store = {
   orderProgress: OrderProgress[];
   invoices: Invoice[];
   receipts: Receipt[];
+  payments: Payment[];
   settings: SiteSettings;
 };
 
@@ -45,6 +47,7 @@ function seed(): Store {
     orderProgress: seedProgress,
     invoices: seedInvoices,
     receipts: seedReceipts,
+    payments: seedPayments,
     settings: defaultSettings,
   };
 }
@@ -152,6 +155,12 @@ function mapReceipt(r: Record<string, unknown>): Receipt {
     amount: num(r.amount), method: str(r.method), paid_at: day(r.paid_at), notes: str(r.notes),
   };
 }
+function mapPayment(r: Record<string, unknown>): Payment {
+  return {
+    id: str(r.id), order_code: str(r.order_code), amount: num(r.amount),
+    method: str(r.method) || "Tunai", paid_at: day(r.paid_at), notes: str(r.notes),
+  };
+}
 function mapSettings(r: Record<string, unknown>): SiteSettings {
   return {
     brand: str(r.brand) || "ACUK", tagline: str(r.tagline), whatsapp: str(r.whatsapp), email: str(r.email),
@@ -169,7 +178,7 @@ export function hydrateFromSupabase(force = false): Promise<void> {
   hydrating = (async () => {
     try {
       const sb = createClient();
-      const [portfolio, gallery, fashionShows, services, customers, orders, orderProgress, invoices, receipts, settings] = await Promise.all([
+      const [portfolio, gallery, fashionShows, services, customers, orders, orderProgress, invoices, receipts, payments, settings] = await Promise.all([
         sb.from("portfolio").select("*").order("created_at", { ascending: false }),
         sb.from("gallery").select("*").order("created_at", { ascending: false }),
         sb.from("fashion_shows").select("*").order("date", { ascending: false }),
@@ -179,6 +188,7 @@ export function hydrateFromSupabase(force = false): Promise<void> {
         sb.from("order_progress").select("*").order("created_at", { ascending: false }),
         sb.from("invoices").select("*").order("created_at", { ascending: false }),
         sb.from("receipts").select("*").order("created_at", { ascending: false }),
+        sb.from("payments").select("*").order("paid_at", { ascending: false }),
         sb.from("site_settings").select("*").eq("id", "default").maybeSingle(),
       ]);
 
@@ -192,6 +202,7 @@ export function hydrateFromSupabase(force = false): Promise<void> {
       if (!orderProgress.error && orderProgress.data) next.orderProgress = orderProgress.data.map((r) => mapProgress(r as Record<string, unknown>));
       if (!invoices.error && invoices.data) next.invoices = invoices.data.map((r) => mapInvoice(r as Record<string, unknown>));
       if (!receipts.error && receipts.data) next.receipts = receipts.data.map((r) => mapReceipt(r as Record<string, unknown>));
+      if (!payments.error && payments.data) next.payments = payments.data.map((r) => mapPayment(r as Record<string, unknown>));
       if (!settings.error && settings.data) next.settings = mapSettings(settings.data as Record<string, unknown>);
 
       store = next;
@@ -221,6 +232,7 @@ const TABLES: Record<ArrayKey, string> = {
   orderProgress: "order_progress",
   invoices: "invoices",
   receipts: "receipts",
+  payments: "payments",
 };
 
 const DATE_FIELDS: Record<string, string[]> = {
@@ -230,6 +242,7 @@ const DATE_FIELDS: Record<string, string[]> = {
   order_progress: ["created_at"],
   invoices: ["issued_at", "due_at"],
   receipts: ["paid_at"],
+  payments: ["paid_at"],
 };
 
 function prepareRow(table: string, row: Record<string, unknown>) {

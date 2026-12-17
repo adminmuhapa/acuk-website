@@ -116,6 +116,16 @@ export type Receipt = {
   notes?: string;
 };
 
+// Pemasukan manual / offline (tabel payments).
+export type Payment = {
+  id: string;
+  order_code?: string; // referensi opsional (no. order / nama customer)
+  amount: number;
+  method: string;
+  paid_at: string; // YYYY-MM-DD
+  notes: string; // keterangan / sumber pemasukan
+};
+
 export type SiteSettings = {
   brand: string;
   tagline: string;

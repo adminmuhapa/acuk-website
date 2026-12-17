@@ -8,6 +8,7 @@ import type {
   OrderProgress,
   Invoice,
   Receipt,
+  Payment,
   SiteSettings,
 } from "./types";
 
@@ -235,6 +236,12 @@ export const receipts: Receipt[] = [
   { id: "r1", receipt_no: "KWT-2026-001", invoice_no: "INV-2026-001", order_code: "ACK-2026-001", customer_name: "Nadia Putri", amount: 1500000, method: "Transfer Bank", paid_at: "2026-04-01", notes: "DP 60%" },
   { id: "r2", receipt_no: "KWT-2026-002", invoice_no: "INV-2026-002", order_code: "ACK-2026-002", customer_name: "Rani Amalia", amount: 500000, method: "Transfer Bank", paid_at: "2026-04-10", notes: "DP awal" },
   { id: "r3", receipt_no: "KWT-2026-003", invoice_no: "INV-2026-003", order_code: "ACK-2026-003", customer_name: "Siti Rahma", amount: 750000, method: "Tunai", paid_at: "2026-04-12", notes: "Pelunasan" },
+];
+
+// Pemasukan manual / offline (hanya untuk mode demo lokal).
+export const payments: Payment[] = [
+  { id: "pay1", order_code: "", amount: 350000, method: "Tunai", paid_at: "2026-04-05", notes: "Penjualan offline di toko" },
+  { id: "pay2", order_code: "", amount: 125000, method: "QRIS", paid_at: "2026-04-11", notes: "Jasa permak celana" },
 ];
 
 export function formatRupiah(n: number) {
