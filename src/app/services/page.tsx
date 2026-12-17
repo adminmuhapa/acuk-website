@@ -7,9 +7,16 @@ import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
+  const brand = settings.brand || "ACUK COLLECTION";
   return {
-    title: "Services",
-    description: `Layanan ${settings.brand}: custom design, tailoring, kebaya, bridal, alteration, dan konsultasi fashion.`,
+    title: `Layanan ${brand}`,
+    description: `Layanan ${brand} (ACUK): desain busana custom, jahit, kebaya, gaun pengantin, party dress, alteration, dan konsultasi fashion. Melayani seluruh Indonesia.`,
+    alternates: { canonical: "/services" },
+    openGraph: {
+      title: `Layanan ${brand} | Busana Custom & Jahit`,
+      description: `Desain custom, jahit, kebaya, gaun, dan konsultasi fashion oleh ${brand}. Melayani seluruh Indonesia.`,
+      url: "/services",
+    },
   };
 }
 

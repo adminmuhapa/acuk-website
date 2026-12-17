@@ -5,9 +5,12 @@ import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
+  const brand = settings.brand || "ACUK COLLECTION";
   return {
-    title: "Lacak Pesanan",
-    description: `Lacak progres pesanan busana custom ${settings.brand}.`,
+    title: `Lacak Pesanan ${brand}`,
+    description: `Lacak progres pesanan busana custom ${brand} (ACUK) secara online.`,
+    alternates: { canonical: "/track" },
+    robots: { index: false, follow: true },
   };
 }
 

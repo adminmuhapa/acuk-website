@@ -6,9 +6,12 @@ import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
+  const brand = settings.brand || "ACUK COLLECTION";
   return {
-    title: "Gallery",
-    description: `Galeri foto karya, proses, dan detail busana ${settings.brand}.`,
+    title: `Galeri ${brand}`,
+    description: `Galeri foto karya, proses jahit, dan detail busana custom ${brand} (ACUK).`,
+    alternates: { canonical: "/gallery" },
+    openGraph: { title: `Galeri ${brand}`, description: `Galeri karya dan proses busana custom ${brand}.`, url: "/gallery" },
   };
 }
 

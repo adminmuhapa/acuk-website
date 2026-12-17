@@ -9,9 +9,16 @@ import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
+  const brand = settings.brand || "ACUK COLLECTION";
   return {
-    title: "About",
-    description: `Kenali ${settings.brand}, fashion designer yang menghadirkan busana custom elegan dan berkarakter.`,
+    title: `Tentang ${brand}`,
+    description: `Kenali ${brand} (ACUK), fashion designer Indonesia yang menghadirkan busana custom elegan, kebaya, gaun, dan jahit berkualitas. Melayani seluruh Indonesia.`,
+    alternates: { canonical: "/about" },
+    openGraph: {
+      title: `Tentang ${brand} | Fashion Designer Indonesia`,
+      description: `Kenali ${brand} (ACUK), fashion designer Indonesia untuk busana custom elegan dan berkarakter.`,
+      url: "/about",
+    },
   };
 }
 

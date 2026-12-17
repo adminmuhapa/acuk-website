@@ -25,40 +25,78 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const brand = settings.brand || "ACUK";
+  const brand = settings.brand || "ACUK COLLECTION";
   const description =
     settings.about_short ||
-    `${brand} adalah fashion designer yang menghadirkan karya busana custom, elegan, dan penuh karakter. Layanan desain, jahit, dan konsultasi fashion.`;
+    `${brand} (ACUK) adalah fashion designer Indonesia untuk busana custom, jahit baju, kebaya, gaun, dan konsultasi fashion. Melayani seluruh Indonesia.`;
+  const titleDefault = `${brand} — Fashion Designer & Busana Custom Indonesia`;
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${brand} — Custom Fashion & Tailoring`,
+      default: titleDefault,
       template: `%s | ${brand}`,
     },
     description,
-    keywords: ["fashion designer", "custom dress", "tailoring", "busana", "jahit", brand],
+    applicationName: brand,
+    keywords: [
+      brand,
+      "ACUK",
+      "Acuk",
+      "acuk",
+      "ACUK Collection",
+      "Acuk Collection",
+      "acuk collection",
+      "fashion designer Indonesia",
+      "desainer busana Indonesia",
+      "busana custom",
+      "baju custom",
+      "jahit baju",
+      "jahit kebaya",
+      "kebaya custom",
+      "gaun custom",
+      "gaun pengantin",
+      "dress custom",
+      "tailor Indonesia",
+      "penjahit Indonesia",
+      "custom fashion",
+      "butik busana",
+      "fashion designer",
+      "custom dress",
+      "tailoring",
+    ],
     alternates: { canonical: "/" },
+    category: "fashion",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
     openGraph: {
       type: "website",
       locale: "id_ID",
-      url: "/",
+      url: SITE_URL,
       siteName: brand,
-      title: `${brand} — Custom Fashion & Tailoring`,
-      description: settings.tagline || "Karya busana custom yang elegan dan penuh karakter.",
+      title: titleDefault,
+      description,
       images: [
         {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: `${brand} — Custom Fashion & Tailoring`,
+          alt: `${brand} — Fashion Designer & Busana Custom Indonesia`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${brand} — Custom Fashion & Tailoring`,
-      description: settings.tagline || "Karya busana custom yang elegan dan penuh karakter.",
+      title: titleDefault,
+      description,
       images: ["/og-image.png"],
+    },
+    icons: {
+      icon: "/icon.png",
+      shortcut: "/icon.png",
+      apple: "/icon.png",
     },
   };
 }
@@ -67,24 +105,40 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const settings = await getSettings();
-  const brand = settings.brand || "ACUK";
+  const brand = settings.brand || "ACUK COLLECTION";
   const instagramUrl = settings.instagram
     ? `https://instagram.com/${settings.instagram.replace("@", "")}`
     : undefined;
-  const jsonLd = {
+  const description = settings.about_short || `${brand} (ACUK) adalah fashion designer Indonesia untuk busana custom, jahit baju, kebaya, gaun, dan konsultasi fashion. Melayani seluruh Indonesia.`;
+  const businessJsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${SITE_URL}/#business`,
     name: brand,
+    alternateName: ["ACUK", "ACUK Collection", "Acuk Collection"],
     url: SITE_URL,
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/logo.png`,
-    description: settings.about_short || settings.tagline,
-    slogan: settings.tagline,
+    description,
+    slogan: settings.tagline || undefined,
     email: settings.email || undefined,
     telephone: settings.whatsapp ? `+${settings.whatsapp}` : undefined,
-    address: settings.address || undefined,
+    address: settings.address
+      ? { "@type": "PostalAddress", addressLocality: settings.address, addressCountry: "ID" }
+      : { "@type": "PostalAddress", addressCountry: "ID" },
+    areaServed: { "@type": "Country", name: "Indonesia" },
     sameAs: instagramUrl ? [instagramUrl] : undefined,
+    priceRange: "$$",
+  };
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: brand,
+    alternateName: "ACUK",
+    url: SITE_URL,
+    inLanguage: "id-ID",
+    publisher: { "@id": `${SITE_URL}/#business` },
   };
 
   return (
@@ -100,7 +154,11 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
       </body>
