@@ -15,7 +15,7 @@ const body = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acuk-website.vercel.app").replace(/\/$/, "");
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.acukcollection.com").replace(/\/$/, "");
 
 export const viewport: Viewport = {
   themeColor: "#862543",
