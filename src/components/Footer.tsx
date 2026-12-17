@@ -17,6 +17,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
   const s = settings;
   const brand = s.brand || "ACUK";
   const wa = s.whatsapp || process.env.NEXT_PUBLIC_WA_NUMBER || "6289655375984";
+  const tagline = (s.tagline || "").trim().replace(/\.+$/, "");
   return (
     <footer className="mt-auto px-3 pb-3 md:px-5 md:pb-5">
       <div className="bg-[#29272c] text-[#f4eff1] rounded-[36px] md:rounded-[48px] overflow-hidden relative">
@@ -35,7 +36,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
               </div>
             </div>
             <p className="mt-5 text-sm leading-7 text-[#ded7da] max-w-xs">
-              {s.tagline.replace(/\.+$/, "")}. Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
+              {tagline ? `${tagline}. ` : ""}Busana custom yang dibuat dengan detail, rasa, dan keanggunan.
             </p>
           </div>
 

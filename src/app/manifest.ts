@@ -8,7 +8,7 @@ async function getSiteInfo(): Promise<{ brand: string; tagline: string }> {
     try {
       const res = await fetch(`${url}/rest/v1/site_settings?id=eq.default&select=brand,tagline`, {
         headers: { apikey: key, Authorization: `Bearer ${key}` },
-        next: { revalidate: 3600 },
+        next: { revalidate: 300 },
       });
       if (res.ok) {
         const rows = (await res.json()) as { brand?: string; tagline?: string }[];
