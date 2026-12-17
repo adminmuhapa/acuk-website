@@ -98,6 +98,9 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: "/icon.png",
       apple: "/icon.png",
     },
+    verification: {
+      google: "JbNJedXdc62cyjlIjoCy2r4uRMBsKvJVk2uE9D1qFqA",
+    },
   };
 }
 
