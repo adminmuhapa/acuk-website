@@ -15,7 +15,7 @@ export const siteContentDefaults = {
   "nav.fashionShow": "Fashion Show",
   "nav.services": "Services",
   "nav.contact": "Contact",
-  "nav.track": "Lacak Pesanan",
+  "nav.track": "Melacak Pesanan",
   "nav.orderWa": "Order via WA",
   "nav.themeLabel": "Tema Tampilan",
   "nav.waMessage": "Halo {brand}, saya ingin konsultasi pesanan.",
@@ -86,7 +86,7 @@ export const siteContentDefaults = {
   "home.ctaDesc":
     "Ceritakan kebutuhanmu lewat WhatsApp. {brand} akan bantu dari konsultasi desain sampai busana siap dipakai.",
   "home.ctaPrimary": "Chat WhatsApp",
-  "home.ctaSecondary": "Lacak pesanan",
+  "home.ctaSecondary": "Melacak pesanan",
 
   // ===== Halaman About =====
   "about.heroEyebrow": "Tentang {brand}",
@@ -192,14 +192,14 @@ export const siteContentDefaults = {
   "contact.formSubmit": "Kirim via WhatsApp",
   "contact.formWaMessage": "Halo {brand}, saya {name} ({phone}).\n\n{message}",
 
-  // ===== Halaman Lacak Pesanan =====
-  "track.eyebrow": "Lacak Pesanan",
+  // ===== Halaman Melacak Pesanan =====
+  "track.eyebrow": "Melacak Pesanan",
   "track.titleLead": "Cek progres",
   "track.titleItalic": "pesananmu.",
   "track.desc":
     "Masukkan kode pesanan (contoh: ACK-2026-001) untuk melihat status pengerjaan.",
   "track.placeholder": "Masukkan Order ID, mis. ACK-2026-001",
-  "track.searchButton": "Lacak",
+  "track.searchButton": "Cari",
   "track.searching": "Mencari...",
   "track.demoHint": "Coba demo: ACK-2026-001, ACK-2026-002, ACK-2026-003",
   "track.loading": "Mencari data pesanan...",
@@ -270,7 +270,7 @@ export const contentGroups: ContentGroup[] = [
       text("nav.fashionShow", "Menu: Fashion Show"),
       text("nav.services", "Menu: Services"),
       text("nav.contact", "Menu: Contact"),
-      text("nav.track", "Menu: Lacak Pesanan"),
+      text("nav.track", "Menu: Melacak Pesanan"),
       text("nav.orderWa", "Tombol: Order via WA"),
       text("nav.themeLabel", "Label tema tampilan"),
       text("nav.waMessage", "Pesan WhatsApp dari tombol Order", "Boleh pakai {brand}"),
@@ -509,14 +509,14 @@ export const contentGroups: ContentGroup[] = [
   },
   {
     id: "track",
-    title: "Halaman Lacak Pesanan",
+    title: "Halaman Melacak Pesanan",
     fields: [
       text("track.eyebrow", "Label kecil"),
       text("track.titleLead", "Judul — baris pertama"),
       text("track.titleItalic", "Judul — bagian miring"),
       area("track.desc", "Deskripsi"),
       text("track.placeholder", "Placeholder kolom kode"),
-      text("track.searchButton", "Tombol lacak"),
+      text("track.searchButton", "Tombol cari"),
       text("track.searching", "Tombol saat mencari"),
       text("track.demoHint", "Petunjuk kode demo"),
       text("track.loading", "Teks saat memuat"),
