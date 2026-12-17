@@ -188,8 +188,8 @@ export default function AdminOrders() {
                   {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
-              <div><label className="label">Total (Rp)</label><input type="number" className="input" value={form.total} onChange={(e) => setForm({ ...form, total: Number(e.target.value) })} /></div>
-              <div><label className="label">Sudah Dibayar (Rp)</label><input type="number" className="input" value={form.paid} onChange={(e) => setForm({ ...form, paid: Number(e.target.value) })} /></div>
+              <div><label className="label">Total (Rp)</label><input type="number" min={0} placeholder="0" className="input" value={form.total || ""} onChange={(e) => setForm({ ...form, total: Number(e.target.value) })} /></div>
+              <div><label className="label">Sudah Dibayar (Rp)</label><input type="number" min={0} placeholder="0" className="input" value={form.paid || ""} onChange={(e) => setForm({ ...form, paid: Number(e.target.value) })} /></div>
               <div><label className="label">Estimasi Selesai</label><input type="date" className="input" value={form.estimated_done || ""} onChange={(e) => setForm({ ...form, estimated_done: e.target.value })} /></div>
               <div className="sm:col-span-2"><label className="label">Deskripsi Pesanan</label><textarea className="input min-h-[100px]" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
             </div>

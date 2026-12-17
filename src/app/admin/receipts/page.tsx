@@ -135,7 +135,7 @@ export default function AdminReceipts() {
               </div>
               <div><label className="label">Kode Order</label><input className="input" value={form.order_code} onChange={(e) => setForm({ ...form, order_code: e.target.value })} /></div>
               <div><label className="label">Nama Customer</label><input className="input" value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} /></div>
-              <div><label className="label">Jumlah (Rp)</label><input type="number" className="input" value={form.amount} onChange={(e) => setForm({ ...form, amount: Number(e.target.value) })} /></div>
+              <div><label className="label">Jumlah (Rp)</label><input type="number" min={0} placeholder="0" className="input" value={form.amount || ""} onChange={(e) => setForm({ ...form, amount: Number(e.target.value) })} /></div>
               <div>
                 <label className="label">Metode</label>
                 <select className="input" value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>

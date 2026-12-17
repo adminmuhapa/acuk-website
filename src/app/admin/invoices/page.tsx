@@ -155,7 +155,7 @@ export default function AdminInvoices() {
                     <div key={idx} className="grid grid-cols-12 gap-2">
                       <input className="input col-span-12 sm:col-span-6" placeholder="Nama item" value={it.name} onChange={(e) => setItem(idx, "name", e.target.value)} />
                       <input className="input col-span-4 sm:col-span-2" type="number" placeholder="Qty" value={it.qty} onChange={(e) => setItem(idx, "qty", Number(e.target.value))} />
-                      <input className="input col-span-6 sm:col-span-3" type="number" placeholder="Harga" value={it.price} onChange={(e) => setItem(idx, "price", Number(e.target.value))} />
+                      <input className="input col-span-6 sm:col-span-3" type="number" min={0} placeholder="Harga" value={it.price || ""} onChange={(e) => setItem(idx, "price", Number(e.target.value))} />
                       <button className="col-span-2 sm:col-span-1 min-h-[48px] text-[#9b5165] hover:bg-[#fbf1f4] rounded-2xl" onClick={() => setForm({ ...form, items: form.items.filter((_, i) => i !== idx) })} disabled={form.items.length === 1}>×</button>
                     </div>
                   ))}
@@ -163,7 +163,7 @@ export default function AdminInvoices() {
                 <button className="mt-3 text-sm text-[#862543] font-medium hover:underline" onClick={() => setForm({ ...form, items: [...form.items, { name: "", qty: 1, price: 0 }] })}>+ Tambah item</button>
               </div>
 
-              <div><label className="label">Dibayar (Rp)</label><input type="number" className="input" value={form.paid} onChange={(e) => setForm({ ...form, paid: Number(e.target.value) })} /></div>
+              <div><label className="label">Dibayar (Rp)</label><input type="number" min={0} placeholder="0" className="input" value={form.paid || ""} onChange={(e) => setForm({ ...form, paid: Number(e.target.value) })} /></div>
               <div><label className="label">Total (otomatis)</label><input className="input bg-[#fbf7f9]" value={calcTotal(form.items)} readOnly /></div>
               <div className="sm:col-span-2"><label className="label">Catatan</label><textarea className="input min-h-[80px]" value={form.notes || ""} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             </div>
