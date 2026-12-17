@@ -98,13 +98,11 @@ export default function LoginClient({
             <Lock size={20} />
           </div>
           <h1 className="font-display text-xl sm:text-2xl text-[#29272c] text-center mt-4 sm:mt-5">Admin Login</h1>
-          <p className="text-xs sm:text-sm text-[#6a6368] text-center mt-2 leading-6">
-            {supabaseMode
-              ? "Masuk menggunakan akun admin yang terdaftar di Supabase Auth."
-              : demoMode
-                ? "Mode demo lokal (development): gunakan password demo untuk preview."
-                : "Login admin belum dikonfigurasi. Hubungi pengelola server."}
-          </p>
+          {!supabaseMode && !demoMode && (
+            <p className="text-xs sm:text-sm text-[#6a6368] text-center mt-2 leading-6">
+              Login admin belum dikonfigurasi. Hubungi pengelola server.
+            </p>
+          )}
 
           <form onSubmit={handleSubmit} className="mt-6 sm:mt-7 space-y-4 sm:space-y-5">
             {supabaseMode && (
